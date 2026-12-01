@@ -95,4 +95,26 @@ describe.skipIf(!configured)('canlı Supabase (anon / publishable key)', () => {
       sum('kayip_sayisi'),
     ]).toEqual([24, 12, 8, 4]);
   });
+
+  it('Sprint 3: teslim noktaları okunuyor, bekleyen her eşyanın noktası var', async () => {
+    const { data, error } = await db.from('v_teslim_noktasi_ozet').select('*');
+    expect(error).toBeNull();
+    expect(data).toHaveLength(3);
+    expect(data.reduce((n, r) => n + Number(r.bekleyen_sayisi), 0)).toBe(12);
+    const { count } = await db
+      .from('v_esya_detay')
+      .select('*', { count: 'exact', head: true })
+      .eq('durum', 'teslim_bekliyor')
+      .is('nokta_adi', null);
+    expect(count).toBe(0);
+  });
+
+  it('Sprint 3: anon teslim noktası ekleyemiyor', async () => {
+    const { error } = await db
+      .from('teslim_noktasi')
+      .insert({ yer_id: 1, ad: `canli-test-${Date.now()}`, calisma_saatleri: 'x' });
+    expect(error).not.toBeNull();
+    expect(error.code).toBe('42501');
+    expect(await countOf('teslim_noktasi')).toBe(3);
+  });
 });

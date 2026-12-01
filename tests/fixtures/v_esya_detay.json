@@ -11,7 +11,13 @@
     "bildirim_turu": "kayip",
     "durum": "araniyor",
     "olay_tarihi": "2026-11-27",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": null,
+    "nokta_adi": null,
+    "nokta_saatleri": null,
+    "nokta_telefon": null,
+    "nokta_yer_adi": null,
+    "nokta_bina": null
   },
   {
     "id": 23,
@@ -25,7 +31,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-11-26",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 22,
@@ -39,7 +51,13 @@
     "bildirim_turu": "kayip",
     "durum": "araniyor",
     "olay_tarihi": "2026-11-25",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": null,
+    "nokta_adi": null,
+    "nokta_saatleri": null,
+    "nokta_telefon": null,
+    "nokta_yer_adi": null,
+    "nokta_bina": null
   },
   {
     "id": 21,
@@ -53,7 +71,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-11-24",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 1,
+    "nokta_adi": "Kütüphane Danışma Bankosu",
+    "nokta_saatleri": "Hafta içi 08:30–20:00 · Cumartesi 10:00–16:00",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Kütüphane",
+    "nokta_bina": "Kütüphane Binası"
   },
   {
     "id": 20,
@@ -67,7 +91,13 @@
     "bildirim_turu": "kayip",
     "durum": "araniyor",
     "olay_tarihi": "2026-11-20",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": null,
+    "nokta_adi": null,
+    "nokta_saatleri": null,
+    "nokta_telefon": null,
+    "nokta_yer_adi": null,
+    "nokta_bina": null
   },
   {
     "id": 19,
@@ -81,7 +111,13 @@
     "bildirim_turu": "kayip",
     "durum": "araniyor",
     "olay_tarihi": "2026-11-18",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": null,
+    "nokta_adi": null,
+    "nokta_saatleri": null,
+    "nokta_telefon": null,
+    "nokta_yer_adi": null,
+    "nokta_bina": null
   },
   {
     "id": 18,
@@ -95,7 +131,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-11-16",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 17,
@@ -109,7 +151,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-11-12",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 16,
@@ -123,7 +171,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-11-10",
-    "teslim_tarihi": "2026-11-12T12:25:00+00:00"
+    "teslim_tarihi": "2026-11-12T12:25:00+00:00",
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 15,
@@ -137,7 +191,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-11-06",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 14,
@@ -151,7 +211,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-11-05",
-    "teslim_tarihi": "2026-11-07T09:10:00+00:00"
+    "teslim_tarihi": "2026-11-07T09:10:00+00:00",
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 13,
@@ -165,7 +231,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-11-03",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 12,
@@ -179,7 +251,13 @@
     "bildirim_turu": "kayip",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-11-02",
-    "teslim_tarihi": "2026-11-09T10:50:00+00:00"
+    "teslim_tarihi": "2026-11-09T10:50:00+00:00",
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 11,
@@ -193,7 +271,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-10-30",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 10,
@@ -207,7 +291,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-10-26",
-    "teslim_tarihi": "2026-10-27T06:30:00+00:00"
+    "teslim_tarihi": "2026-10-27T06:30:00+00:00",
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 9,
@@ -221,7 +311,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-10-23",
-    "teslim_tarihi": "2026-10-28T13:15:00+00:00"
+    "teslim_tarihi": "2026-10-28T13:15:00+00:00",
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 8,
@@ -235,7 +331,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-10-21",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 7,
@@ -249,7 +351,13 @@
     "bildirim_turu": "kayip",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-10-19",
-    "teslim_tarihi": "2026-10-24T07:40:00+00:00"
+    "teslim_tarihi": "2026-10-24T07:40:00+00:00",
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 6,
@@ -263,7 +371,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-10-16",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 5,
@@ -277,7 +391,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-10-14",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 3,
+    "nokta_adi": "Ana Giriş Güvenlik Noktası",
+    "nokta_saatleri": "Her gün, 24 saat",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Ana giriş",
+    "nokta_bina": "Kampüs Girişi"
   },
   {
     "id": 4,
@@ -291,7 +411,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-10-12",
-    "teslim_tarihi": "2026-10-13T11:05:00+00:00"
+    "teslim_tarihi": "2026-10-13T11:05:00+00:00",
+    "teslim_noktasi_id": 1,
+    "nokta_adi": "Kütüphane Danışma Bankosu",
+    "nokta_saatleri": "Hafta içi 08:30–20:00 · Cumartesi 10:00–16:00",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Kütüphane",
+    "nokta_bina": "Kütüphane Binası"
   },
   {
     "id": 3,
@@ -305,7 +431,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_edildi",
     "olay_tarihi": "2026-10-09",
-    "teslim_tarihi": "2026-10-10T08:20:00+00:00"
+    "teslim_tarihi": "2026-10-10T08:20:00+00:00",
+    "teslim_noktasi_id": 2,
+    "nokta_adi": "Öğrenci İşleri Kayıp Eşya Masası",
+    "nokta_saatleri": "Hafta içi 08:30–17:30",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Öğrenci işleri",
+    "nokta_bina": "İdari Bina"
   },
   {
     "id": 2,
@@ -319,7 +451,13 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-10-08",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 1,
+    "nokta_adi": "Kütüphane Danışma Bankosu",
+    "nokta_saatleri": "Hafta içi 08:30–20:00 · Cumartesi 10:00–16:00",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Kütüphane",
+    "nokta_bina": "Kütüphane Binası"
   },
   {
     "id": 1,
@@ -333,6 +471,12 @@
     "bildirim_turu": "bulunan",
     "durum": "teslim_bekliyor",
     "olay_tarihi": "2026-10-07",
-    "teslim_tarihi": null
+    "teslim_tarihi": null,
+    "teslim_noktasi_id": 1,
+    "nokta_adi": "Kütüphane Danışma Bankosu",
+    "nokta_saatleri": "Hafta içi 08:30–20:00 · Cumartesi 10:00–16:00",
+    "nokta_telefon": null,
+    "nokta_yer_adi": "Kütüphane",
+    "nokta_bina": "Kütüphane Binası"
   }
 ]
