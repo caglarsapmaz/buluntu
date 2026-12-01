@@ -1,6 +1,6 @@
 # Proje durumu
 
-_Son güncelleme: 2 Aralık 2026, 02:15_
+_Son güncelleme: 2 Aralık 2026, 02:45_
 
 ## Özet
 
@@ -8,6 +8,10 @@ Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de c
 (2 Aralık 2026). Jira ve daily kurulmadığı için sprintler süreç açısından henüz "bitti" değil.
 
 ## Tamamlanan
+
+- **Sprint 3 teknik kapsamı:** görevli yazma politikaları, Kayıp bildir / Buldum / "Bu benim", görevli paneli
+  (onay, talep, teslim, ekle/düzenle/kaldır), `teslim_et` tek transaction, tutarlılık tetikleyicisi; Supabase'de
+  18/18; canlı uçtan uca deneme bir saat dilimi hatası buldu ve 008 ile düzeltildi
 
 - **Sade kurumsal arayüz** (D22) ve **görevli rolü** (006: `gorevli`, `is_gorevli()`; Supabase'de 11/11);
   genel kayıt kapalı, görevli daveti gönderildi (canlı giriş, davet kabul edilince doğrulanacak)

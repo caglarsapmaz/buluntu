@@ -29,9 +29,9 @@ with kontroller (sira, kontrol, beklenen, gercek) as (
       (select count(distinct tablename)::text from pg_policies
         where schemaname = 'public' and cmd = 'SELECT'
           and tablename in ('kategori', 'yer', 'esya', 'teslim'))),
-  (10, 'Yazma politikası sayısı (Sprint 1''de 0 olmalı)', '0',
+  (10, 'anon''a açık yazma politikası sayısı (0 olmalı)', '0',
       (select count(*)::text from pg_policies
-        where schemaname = 'public' and cmd <> 'SELECT')),
+        where schemaname = 'public' and cmd <> 'SELECT' and 'anon' = any (roles))),
   (11, 'anon rolünün yazma yetkisi olan tablo sayısı', '0',
       (select count(distinct table_name)::text from information_schema.role_table_grants
         where grantee = 'anon' and table_schema = 'public'

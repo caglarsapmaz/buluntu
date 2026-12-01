@@ -2,6 +2,40 @@
 
 Yalnızca gerçekten çalıştırılmış testler yazılır. Çalıştırılmayanlar "ÇALIŞMADI" olarak işaretlenir.
 
+## 2 Aralık 2026, 02:15–02:45 — görevli işlemleri, başvurular, teslim
+
+### Supabase
+
+| İşlem                                       | Sonuç                                                                             |
+| ------------------------------------------- | --------------------------------------------------------------------------------- |
+| Görevli hesabı                              | ✅ Davet kabul edildi, e-posta onaylı, giriş yapıldı (`auth.users` sorgusu)       |
+| `migrations/007_sprint3_yazma.sql`          | ✅ `Success. No rows returned` (hash ile doğrulandı)                              |
+| `tests/sprint3_checks.sql`                  | ✅ **18/18 GEÇTİ**                                                                |
+| `tests/sprint1_checks.sql` (yeniden)        | ✅ **15/15 GEÇTİ** (#10 artık "anon'a açık yazma politikası = 0")                 |
+| `migrations/008_sprint3_tarih_duzeltme.sql` | ✅ Uygulandı; `bugun_tr()` = 2026-12-02, sunucu `current_date` = 2026-12-01 (UTC) |
+
+### Canlı uçtan uca deneme (Chrome, görevlinin açık oturumu; şifre girilmedi)
+
+| Adım                             | Sonuç                                                                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| "Buldum" formu (bugünün tarihi)  | ❌ İlk denemede "Tarih bugünden sonra…" → **hata bulundu** (sunucu UTC) → 008 ile düzeltildi → ✅ `B-0001` |
+| Görevli paneli: bekleyen başvuru | ✅ B-0001 gizli alanlarıyla listelendi → **Reddet** ✅ ("B-0001 reddedildi.")                              |
+| "Bu benim" talebi (BL-023)       | ✅ `T-0001`, nokta ve saatler gösterildi                                                                   |
+| Görevli paneli: talep            | ✅ Tarif + "Kayıtta yok" + iletişim listelendi → **Reddet** ✅                                             |
+| Onayla / Teslim et               | ⏸ Canlıda **denenmedi** (örnek veri kalıcı değişirdi); PGlite testleriyle doğrulandı                       |
+
+Canlı veritabanında kalan iz: `bildirim` 1 satır ve `sahiplik_talebi` 1 satır, ikisi de `reddedildi`
+(herkese açık listede görünmez). `esya` / `teslim` değişmedi.
+
+### Otomatik testler
+
+| Komut                          | Sonuç                                                                                                          |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `npm test` (unit + mock + SQL) | ✅ **102/102** (SQL 59; yeni `sprint3-yazma` 16)                                                               |
+| `npm run test:live`            | ✅ **11/11** (yeni: anon başvuru/talep tablolarını okuyamaz, geçersiz başvuru reddi, anon teslim/onay yapamaz) |
+| `npm run test:e2e` (mock)      | ✅ **50/50** (yeni: kayıp bildirimi + eşleşmeler, buldum, "Bu benim", panel kapısı)                            |
+| `E2E_LIVE=1 npm run test:e2e`  | ✅ 36 geçti, 14 atlandı (gönderim testleri canlıya kayıt bırakmasın diye yalnızca mock)                        |
+
 ## 2 Aralık 2026, 01:55–02:15 — sade arayüz + görevli rolü
 
 ### Supabase

@@ -81,8 +81,17 @@ describe('Sprint 1 · RLS ve yetkiler', () => {
   };
   for (const role of ['anon', 'authenticated']) {
     for (const [op, sql] of Object.entries(writes)) {
-      it(`${role} ${op} yapamıyor`, async () => {
-        await expect(asRole(db, role, () => db.query(sql))).rejects.toThrow(/permission denied/i);
+      // Sprint 3'ten itibaren authenticated'ın bazı yazma yetkileri var ama RLS yalnızca görevliye
+      // izin veriyor: görevli olmayan oturum ya yetki hatası alır ya da 0 satır değiştirebilir.
+      it(`${role} ${op} yapamıyor (yetki ya da RLS)`, async () => {
+        let result;
+        try {
+          result = await asRole(db, role, () => db.query(sql));
+        } catch (error) {
+          expect(error.message).toMatch(/permission denied|row-level security/i);
+          return;
+        }
+        expect(result.affectedRows ?? 0).toBe(0);
       });
     }
   }

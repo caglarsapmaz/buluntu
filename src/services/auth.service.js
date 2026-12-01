@@ -24,6 +24,9 @@ export const setSessionFromLink = async ({ accessToken, refreshToken }) =>
     await getClient().auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
   ).session;
 
+export const onAuthChange = (callback) =>
+  getClient().auth.onAuthStateChange((_event, session) => callback(session));
+
 export const isGorevli = async () => unwrap(await getClient().rpc('is_gorevli')) === true;
 
 // Davet veya şifre sıfırlama bağlantısından gelindi mi? Supabase belirteçleri hash'e yazar:

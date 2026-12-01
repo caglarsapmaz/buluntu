@@ -1,19 +1,18 @@
 # Oturum durumu
 
-_Son oturum: 2 Aralık 2026, 00:45–02:15_
+_Son oturum: 2 Aralık 2026, 00:45–02:45_
 
 - **Sprint / aşama:** Sprint 3 başladı (kullanıcı isteğiyle erken; sprint planı değişmedi, D18)
-- **Son tamamlanan:** Sade kurumsal arayüz (D22); 006 görevli rolü (yerel + Supabase, 11/11); Auth: Site URL
-  `http://localhost:5190`, genel kayıt kapalı; kullanıcının e-postasına görevli daveti, `gorevli` satırı; giriş ve
-  şifre belirleme ekranları
-- **Üzerinde çalışılan:** Kullanıcı daveti kabul edip şifre belirleyecek (dev sunucusu 5190'da açık olmalı)
+- **Son tamamlanan:** 007 (yazma, başvurular, talepler, `teslim_et`, tetikleyici) + 008 (tarih düzeltmesi), Supabase'de
+  18/18; Kayıp bildir, Buldum, "Bu benim", görevli paneli; canlı uçtan uca deneme (gönder → reddet)
+- **Üzerinde çalışılan:** Yok
 - **Yarım kalan:** Yok
-- **Son başarılı testler:** `npm test` 87/87, `test:live` 8/8, E2E mock 40/40, canlı 36 + 4 atlandı (02:10)
+- **Son başarılı testler:** `npm test` 102/102, `test:live` 11/11, E2E mock 50/50, canlı 36 + 14 atlandı (02:40)
 - **Çözülmemiş hata:** `npm run check` → `format:check` yalnızca takip edilmeyen " 2" kopyalar ve
   `NEXT_SESSION_PROMPT.md` yüzünden uyarı veriyor (D16)
 - **Onay bekleyen:** Görevli hesabı daveti; GitHub repo + push; Vercel
-- **Kullanıcıdan beklenen:** Davet e-postasındaki bağlantıyla şifre belirleme; veritabanı şifresinin
+- **Kullanıcıdan beklenen:** Sohbette paylaşılan görevli şifresini değiştirmek; veritabanı şifresinin
   parola yöneticisine kaydı; hocanın e-postası; Jira sitesi
 - **Not:** Supabase organizasyonundaki diğer proje `son-bilet`; dokunulmadı. Dev sunucusu
   (`npm run dev`) açıkken Playwright çalışmaz (Vite 8 command-lock) — testten önce kapat.
-- **Sonraki görev:** TASK_QUEUE.md #2 (yazma politikaları); görevli girişi canlıda doğrulanınca #1 tamam
+- **Sonraki görev:** TASK_QUEUE.md #1

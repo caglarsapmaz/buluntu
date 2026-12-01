@@ -358,6 +358,26 @@ function sideColumn({ items, noktalar }) {
     { class: 'side', 'aria-label': 'Yan bilgiler' },
     h(
       'section',
+      { class: 'box side__panel', 'aria-labelledby': 'yan-bildir' },
+      h('h2', { id: 'yan-bildir', class: 'side__title' }, 'Listede yok mu?'),
+      h(
+        'p',
+        { class: 'point__meta' },
+        'Kaybettiğin eşyayı bildir ya da bulduğun eşyayı teslim noktasına bırakıp kaydet.'
+      ),
+      h(
+        'div',
+        { class: 'side__actions' },
+        h('a', { href: '#/kayip', class: 'button button--small' }, 'Kayıp bildirimi yap'),
+        h(
+          'a',
+          { href: '#/buldum', class: 'button button--small button--secondary' },
+          'Bulduğumu bildir'
+        )
+      )
+    ),
+    h(
+      'section',
       { class: 'box side__panel', 'aria-labelledby': 'yan-noktalar' },
       h(
         'div',

@@ -3,21 +3,15 @@
 Öncelik sırasıyla. 👤 = kullanıcı işlemi. Sprint planı değişmiyor; yeni akış Sprint 3 story'leri içinde
 (D18). Her şey Jira'ya gerçek tarihle girer.
 
-1. REF-T22 görevli: ✅ tablo, `is_gorevli()`, giriş + şifre ekranı, davet gönderildi · 👤 kullanıcı daveti
-   kabul edip şifre belirleyince canlı giriş doğrulanacak
-2. REF-T23 yazma politikaları (`to authenticated using (is_gorevli())`); `sprint1_checks` #10
-   Sprint 1'e daraltılacak
-3. Başvurular: `bildirim` (Buldum / Kayıp bildir, onay bekler) + `sahiplik_talebi` (Bu benim) tabloları,
-   anon için yalnızca doğrulamalı RPC'ler; iletişim bilgisini yalnızca görevli görür
-4. Formlar: Buldum, Kayıp bildir (+ olası eşleşmeler sorgusu), Bu benim (talep numarası + nokta bilgisi)
-5. Görevli paneli: bekleyen başvuruları onayla/reddet, eşya düzenle/sil (REF-T26), `teslim_et` RPC (REF-T27)
-6. REF-T28 güvenlik testleri (anon / görevli / başka kullanıcı) — PGlite + canlı
-7. Yayına hazırlık: Vercel (👤 hesap + onay), Supabase Auth adres ayarları
-8. Gerçek veriyle ekran görüntüleri → `docs/screenshots/`
-9. 👤 Jira: site, issue'lar (CSV), sprintler gerçek tarihle, `issue-mapping.md`; daily formu
-10. Raporlardaki kalan `[BEKLİYOR]` alanları; tag'ler ve GitHub push (👤 onayıyla)
+1. Yayına hazırlık: Vercel (👤 hesap + onay), Supabase Auth Site URL'ini gerçek adrese çevirme,
+   e-posta için özel SMTP (Supabase'in varsayılan e-postası yalnızca proje ekibine gider)
+2. Eşleşme bildirimi e-postası (kayıp bildirimi sahibine) — şu an görevli elle ulaşıyor
+3. Gerçek veriyle ekran görüntüleri → `docs/screenshots/`
+4. 👤 Jira: site, issue'lar (CSV), sprintler gerçek tarihle, `issue-mapping.md`; daily formu
+5. Raporlar: Sprint 3 raporu (gerçek tarihlerle), kalan `[BEKLİYOR]` alanları; tag ve GitHub push (👤 onayıyla)
 
 Notlar: " 2" ekli kopya dosyalar kalacak, commit edilmez (D16).
 
-Bitti (2 Aralık 2026): Supabase + 001–005 + seed'ler + doğrulamalar · yeni arayüz (D17, D19) ·
-teslim noktaları (REF-T24 CHECK dahil) · `test:live` 8/8 · E2E mock 40/40, canlı 38 + 2 atlandı.
+Bitti (2 Aralık 2026): Supabase + 001–008 + seed'ler + doğrulamalar · sade arayüz (D22) · teslim noktaları ·
+görevli rolü ve girişi · REF-T23 yazma politikaları · REF-T25/T26 ekleme/düzenleme/kaldırma ·
+REF-T27 `teslim_et` · REF-T28 güvenlik testleri · Kayıp bildir / Buldum / Bu benim · görevli paneli.
