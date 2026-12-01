@@ -8,7 +8,7 @@ import { formatDateTime, formatKayitNo } from '../utils/format.js';
 export async function mount(root) {
   const content = h(
     'section',
-    { class: 'panel panel--tuck', 'aria-label': 'Teslim kayıtları listesi' },
+    { class: 'panel', 'aria-label': 'Teslim kayıtları listesi' },
     loadingState('Teslim kayıtları yükleniyor…')
   );
   root.replaceChildren(
@@ -18,7 +18,7 @@ export async function mount(root) {
       lead: 'Sahibine ulaştırılan eşyalar ve teslim bilgileri.',
       badge: { icon: 'handshake', text: 'sahibine ulaştı' },
     }),
-    h('div', { class: 'panels' }, content)
+    h('div', { class: 'page-body' }, content)
   );
 
   const load = async () => {

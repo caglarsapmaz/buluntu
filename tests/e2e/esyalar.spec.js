@@ -1,6 +1,7 @@
 import { expect, live, test } from './fixtures.js';
 
-const rows = (page) => page.locator('table tbody tr');
+// Eşyalar kart listesi olarak gösterilir (her kart bir liste öğesi).
+const rows = (page) => page.getByRole('list', { name: 'Eşya kayıtları' }).getByRole('listitem');
 
 test.beforeEach(async ({ page, api: _api }) => {
   await page.goto('/');
@@ -78,10 +79,42 @@ test('eşya detayı açılıyor ve Esc ile kapanınca odak geri dönüyor', asyn
   await expect(trigger).toBeFocused();
 });
 
-test('teslim edilmemiş eşyanın detayında teslim tarihi yok', async ({ page }) => {
+test('teslim edilmemiş eşyanın detayında teslim tarihi yok, bulunduğu nokta var', async ({
+  page,
+}) => {
   await page.getByLabel('Eşya adı').fill('termos');
   await page.getByRole('button', { name: 'Çelik termos detayını aç' }).click();
-  await expect(page.getByRole('dialog')).toContainText('Henüz teslim edilmedi');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('Henüz teslim edilmedi');
+  const where = dialog.getByRole('region', { name: 'Eşya şu an nerede' });
+  await expect(where).toContainText('Şu an burada bekliyor');
+  await expect(where).toContainText('Kütüphane Danışma Bankosu');
+  await expect(where).toContainText('Hafta içi 08:30–20:00');
+  await expect(where).toContainText('BL-002');
+});
+
+test('aranan eşyanın detayı teslim noktalarına yönlendiriyor', async ({ page }) => {
+  await page.getByLabel('Eşya adı').fill('bisiklet');
+  await page.getByRole('button', { name: 'Bisiklet kilidi detayını aç' }).click();
+  const where = page.getByRole('dialog').getByRole('region', { name: 'Eşya şu an nerede' });
+  await expect(where).toContainText('Sahibi bu eşyayı arıyor');
+  await where.getByRole('link', { name: 'Teslim noktalarını gör' }).click();
+  await expect(page).toHaveURL(/#\/noktalar$/);
+  await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('kategori hapı Kategori seçimini değiştiriyor', async ({ page }) => {
+  await page
+    .getByRole('group', { name: 'Hızlı seçim' })
+    .getByRole('button', { name: 'Elektronik' })
+    .click();
+  await expect(page.getByLabel('Kategori')).toHaveValue(/\d+/);
+  await expect(rows(page)).toHaveCount(6);
+  await page
+    .getByRole('group', { name: 'Hızlı seçim' })
+    .getByRole('button', { name: 'Tümü' })
+    .click();
+  await expect(rows(page)).toHaveCount(24);
 });
 
 test('klavye ile filtreye ve detaya ulaşılabiliyor', async ({ page }) => {

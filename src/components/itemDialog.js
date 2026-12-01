@@ -39,6 +39,7 @@ export function createItemDialog() {
     );
     body.replaceChildren(
       h('p', { class: 'dialog__desc' }, item.aciklama || 'Açıklama girilmemiş.'),
+      whereCard(item),
       h(
         'dl',
         { class: 'facts' },
@@ -58,6 +59,49 @@ export function createItemDialog() {
   }
 
   return { element: dialog, open };
+}
+
+// "Şu an nerede?" kartı: sahibinin eşyayı nereden ve nasıl alacağını söyler.
+function whereCard(item) {
+  if (item.durum === 'teslim_bekliyor' && item.nokta_adi) {
+    return h(
+      'section',
+      { class: 'where', 'aria-label': 'Eşya şu an nerede' },
+      h('span', { class: 'where__icon', 'aria-hidden': 'true' }, icon('mapPin', { size: 20 })),
+      h(
+        'div',
+        {},
+        h('p', { class: 'where__label' }, 'Şu an burada bekliyor'),
+        h('p', { class: 'where__title' }, item.nokta_adi),
+        h('p', { class: 'where__meta' }, `${item.nokta_yer_adi} · ${item.nokta_bina}`),
+        h('p', { class: 'where__meta' }, item.nokta_saatleri),
+        h(
+          'p',
+          { class: 'where__hint' },
+          `Senin mi? Kimliğinle bu noktaya git ve ${formatKayitNo(item.id)} numarasını söyle.`
+        )
+      )
+    );
+  }
+  if (item.durum === 'araniyor') {
+    return h(
+      'section',
+      { class: 'where where--muted', 'aria-label': 'Eşya şu an nerede' },
+      h('span', { class: 'where__icon', 'aria-hidden': 'true' }, icon('binoculars', { size: 20 })),
+      h(
+        'div',
+        {},
+        h('p', { class: 'where__label' }, 'Sahibi bu eşyayı arıyor'),
+        h(
+          'p',
+          { class: 'where__hint' },
+          'Bulduysan en yakın teslim noktasına bırak; görevli kaydeder ve sahibine ulaştırır.'
+        ),
+        h('a', { href: '#/noktalar', class: 'where__link' }, 'Teslim noktalarını gör')
+      )
+    );
+  }
+  return null;
 }
 
 const fact = (term, value) =>

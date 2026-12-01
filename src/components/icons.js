@@ -1,3 +1,12 @@
+import backpack from '@phosphor-icons/core/assets/regular/backpack.svg?raw';
+import bookOpen from '@phosphor-icons/core/assets/regular/book-open.svg?raw';
+import headphones from '@phosphor-icons/core/assets/regular/headphones.svg?raw';
+import info from '@phosphor-icons/core/assets/regular/info.svg?raw';
+import key from '@phosphor-icons/core/assets/regular/key.svg?raw';
+import mapPin from '@phosphor-icons/core/assets/regular/map-pin.svg?raw';
+import tShirt from '@phosphor-icons/core/assets/regular/t-shirt.svg?raw';
+import arrowRight from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
+import clock from '@phosphor-icons/core/assets/regular/clock.svg?raw';
 import arrowDown from '@phosphor-icons/core/assets/regular/arrow-down.svg?raw';
 import binoculars from '@phosphor-icons/core/assets/regular/binoculars.svg?raw';
 import clockCountdown from '@phosphor-icons/core/assets/regular/clock-countdown.svg?raw';
@@ -10,6 +19,15 @@ import warning from '@phosphor-icons/core/assets/regular/warning.svg?raw';
 import x from '@phosphor-icons/core/assets/regular/x.svg?raw';
 
 const ICONS = {
+  backpack,
+  bookOpen,
+  headphones,
+  info,
+  key,
+  mapPin,
+  tShirt,
+  arrowRight,
+  clock,
   arrowDown,
   binoculars,
   clockCountdown,

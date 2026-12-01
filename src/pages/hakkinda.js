@@ -18,10 +18,10 @@ export function mount(root) {
     }),
     h(
       'div',
-      { class: 'panels' },
+      { class: 'page-body' },
       h(
         'div',
-        { class: 'panel panel--tuck prose' },
+        { class: 'panel prose' },
         h(
           'section',
           {},

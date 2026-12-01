@@ -1,15 +1,17 @@
 import { icon } from './components/icons.js';
 import { mount as mountEsyalar } from './pages/esyalar.js';
 import { mount as mountHakkinda } from './pages/hakkinda.js';
+import { mount as mountNoktalar } from './pages/noktalar.js';
 import { mount as mountTeslimler } from './pages/teslimler.js';
 import { h } from './utils/dom.js';
 import { requestSearchFocus } from './utils/intent.js';
 
 // Hash tabanlı yönlendirme: statik barındırmada (Vercel) ek rewrite gerekmez.
 const ROUTES = {
-  '/': { title: 'Eşyalar', mount: mountEsyalar },
-  '/teslimler': { title: 'Teslim Kayıtları', mount: mountTeslimler },
-  '/hakkinda': { title: 'Hakkında', mount: mountHakkinda },
+  '/': { title: 'Eşyalar', icon: 'magnifyingGlass', mount: mountEsyalar },
+  '/noktalar': { title: 'Teslim Noktaları', icon: 'mapPin', mount: mountNoktalar },
+  '/teslimler': { title: 'Teslim Kayıtları', icon: 'handshake', mount: mountTeslimler },
+  '/hakkinda': { title: 'Hakkında', icon: 'info', mount: mountHakkinda },
 };
 
 const currentPath = () => {
@@ -17,23 +19,38 @@ const currentPath = () => {
   return ROUTES[path] ? path : '/';
 };
 
-export function startApp(root) {
-  const main = h('main', { id: 'icerik', class: 'site-main', tabindex: '-1' });
-  const nav = h(
-    'nav',
-    { 'aria-label': 'Ana menü' },
-    h(
-      'ul',
-      { class: 'nav' },
-      Object.entries(ROUTES).map(([path, route]) =>
+const brand = () =>
+  h(
+    'a',
+    { href: '#/', class: 'brand', 'aria-label': 'buluntu. ana sayfa' },
+    h('span', { class: 'brand__mark' }, 'buluntu', h('span', { class: 'brand__dot' }, '.')),
+    h('span', { class: 'brand__sub' }, 'Kampüs Kayıp Eşya Yönetim Sistemi')
+  );
+
+// Aynı menü iki yerde: masaüstünde sol kenar çubuğu, mobilde alt sekme çubuğu.
+// Görünmeyen menü CSS ile display:none olur; ekran okuyucu ve klavye onu atlar.
+const navList = (variant) =>
+  h(
+    'ul',
+    { class: `nav nav--${variant}` },
+    Object.entries(ROUTES).map(([path, route]) =>
+      h(
+        'li',
+        {},
         h(
-          'li',
-          {},
-          h('a', { href: `#${path}`, class: 'nav__link', dataset: { path } }, route.title)
+          'a',
+          { href: `#${path}`, class: 'nav__link', dataset: { path } },
+          icon(route.icon, { size: variant === 'tabs' ? 22 : 20 }),
+          h('span', { class: 'nav__text' }, route.title)
         )
       )
     )
   );
+
+export function startApp(root) {
+  const main = h('main', { id: 'icerik', class: 'app__main', tabindex: '-1' });
+  const sideNav = navList('side');
+  const tabNav = navList('tabs');
 
   root.replaceChildren(
     h(
@@ -50,20 +67,33 @@ export function startApp(root) {
     ),
     h(
       'div',
-      { class: 'shell' },
+      { class: 'app' },
       h(
-        'header',
-        { class: 'site-header' },
+        'aside',
+        { class: 'sidebar' },
+        brand(),
+        h('nav', { class: 'sidebar__nav', 'aria-label': 'Ana menü' }, sideNav),
         h(
-          'a',
-          { href: '#/', class: 'brand', 'aria-label': 'buluntu. ana sayfa' },
-          h('span', { class: 'brand__mark' }, 'buluntu', h('span', { class: 'brand__dot' }, '.')),
-          h('span', { class: 'brand__sub' }, 'Kampüs Kayıp Eşya Yönetim Sistemi')
-        ),
-        nav
+          'div',
+          { class: 'sidebar__help' },
+          h('span', { class: 'sidebar__help-icon', 'aria-hidden': 'true' }, icon('handshake')),
+          h('p', { class: 'sidebar__help-title' }, 'Bir şey mi buldun?'),
+          h(
+            'p',
+            { class: 'sidebar__help-text' },
+            'En yakın teslim noktasına bırak; görevli kaydeder ve sahibine ulaştırır.'
+          ),
+          h(
+            'a',
+            { href: '#/noktalar', class: 'sidebar__help-link' },
+            'Noktaları gör',
+            icon('arrowRight', { size: 16 })
+          )
+        )
       ),
-      main,
-      siteFooter()
+      h('header', { class: 'topbar' }, brand()),
+      h('div', { class: 'app__content' }, main, siteFooter()),
+      h('nav', { class: 'tabbar', 'aria-label': 'Ana menü' }, tabNav)
     )
   );
 
@@ -72,7 +102,7 @@ export function startApp(root) {
     const path = currentPath();
     const route = ROUTES[path];
     document.title = `${route.title} · buluntu.`;
-    for (const link of nav.querySelectorAll('a')) {
+    for (const link of root.querySelectorAll('.nav__link')) {
       if (link.dataset.path === path) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
@@ -110,17 +140,20 @@ function siteFooter() {
     h(
       'section',
       { class: 'cta', 'aria-labelledby': 'cta-baslik' },
-      h('span', { class: 'cta__icon', 'aria-hidden': 'true' }, icon('handshake', { size: 30 })),
       h(
-        'h2',
-        { id: 'cta-baslik', class: 'cta__title' },
-        'Bir eşyanı mı ',
-        h('span', { class: 'display__soft' }, 'kaybettin?')
-      ),
-      h(
-        'p',
-        { class: 'cta__text' },
-        'Önce listede ara. Eşyan bulunduysa kayıt numarasıyla görevliye başvurabilirsin.'
+        'div',
+        { class: 'cta__copy' },
+        h(
+          'h2',
+          { id: 'cta-baslik', class: 'cta__title' },
+          'Bir eşyanı mı ',
+          h('span', { class: 'display__soft' }, 'kaybettin?')
+        ),
+        h(
+          'p',
+          { class: 'cta__text' },
+          'Önce listede ara. Eşyan bir teslim noktasındaysa kayıt numarası ve kimliğinle oraya başvur.'
+        )
       ),
       h(
         'div',
