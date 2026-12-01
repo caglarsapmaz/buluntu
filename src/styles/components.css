@@ -1007,3 +1007,179 @@ select.input {
     font-size: 24px;
   }
 }
+
+/* Form yerleşimi (Kayıp bildir / Buldum) */
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-4);
+}
+
+.field__hint {
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+.input--area {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-note {
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+.plain-steps {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.notice--success {
+  background: var(--c-primary-tint);
+  border-left-color: var(--c-primary);
+}
+
+.notice__title {
+  font-weight: 600;
+}
+
+/* Olası eşleşmeler */
+.match-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.match__where {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-primary);
+  font-weight: 500;
+}
+
+/* Detaydaki "Bu benim" */
+.claim {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.claim .button {
+  justify-self: start;
+}
+
+.claim__lead {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+/* Görevli paneli */
+.count {
+  display: inline-block;
+  min-width: 26px;
+  margin-left: var(--s-2);
+  padding: 0 8px;
+  background: var(--c-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: 2px;
+}
+
+.work-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.work__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  font-size: 13px;
+}
+
+.work__title {
+  font-size: 17px;
+}
+
+.tag {
+  padding: 1px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tag--kayip {
+  background: var(--c-araniyor-bg);
+  color: var(--c-araniyor-fg);
+}
+
+.tag--bulunan {
+  background: var(--c-bekliyor-bg);
+  color: var(--c-bekliyor-fg);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s-3);
+}
+
+.inline-form .field {
+  flex: 1 1 260px;
+}
+
+.form-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1080px) {
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.side__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}

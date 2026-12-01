@@ -5,6 +5,19 @@ const live = process.env.E2E_LIVE === '1';
 const load = (name) =>
   JSON.parse(readFileSync(new URL(`../fixtures/${name}.json`, import.meta.url), 'utf8'));
 
+// Mock modda başvuru fonksiyonlarının cevabı (gerçek davranış PGlite SQL testlerinde doğrulanır).
+const RPC = {
+  bildirim_gonder: 42,
+  talep_gonder: [
+    {
+      talep_id: 7,
+      nokta_adi: 'Kütüphane Danışma Bankosu',
+      nokta_saatleri: 'Hafta içi 08:30–20:00 · Cumartesi 10:00–16:00',
+      nokta_yer: 'Kütüphane · Kütüphane Binası',
+    },
+  ],
+};
+
 // Her test sayfası: Supabase REST çağrıları fixture'dan cevaplanır ve
 // konsol hataları toplanır (testin sonunda boş olmalı).
 export const test = base.extend({
@@ -14,6 +27,7 @@ export const test = base.extend({
       await page.route('https://e2e-mock.supabase.co/rest/v1/**', (route) => {
         if (api.fail) return route.abort('failed');
         const name = new URL(route.request().url()).pathname.split('/').pop();
+        if (name in RPC) return route.fulfill({ json: RPC[name] });
         return route.fulfill({ json: load(name) });
       });
       // Auth: mock modda her giriş denemesi "hatalı bilgi" döner (gerçek şifre yok).

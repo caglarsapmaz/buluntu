@@ -1,4 +1,7 @@
+import { formatTalepNo, talepGonder } from '../services/basvuru.service.js';
 import { h } from '../utils/dom.js';
+import { toUserMessage } from '../utils/errors.js';
+import { field, formError, withBusy } from './form.js';
 import { bildirimLabel, formatDate, formatDateTime, formatKayitNo } from '../utils/format.js';
 import { icon } from './icons.js';
 import { statusBadge } from './statusBadge.js';
@@ -40,6 +43,7 @@ export function createItemDialog() {
     body.replaceChildren(
       h('p', { class: 'dialog__desc' }, item.aciklama || 'Açıklama girilmemiş.'),
       whereCard(item),
+      item.durum === 'teslim_bekliyor' && claimSection(item),
       h(
         'dl',
         { class: 'facts' },
@@ -102,6 +106,109 @@ function whereCard(item) {
     );
   }
   return null;
+}
+
+// "Bu benim": sahiplik talebi. Görevli, tarifi gizli ayırt edici özellikle karşılaştırır.
+function claimSection(item) {
+  const wrap = h('section', { class: 'claim', 'aria-label': 'Sahiplik talebi' });
+  const open = h(
+    'button',
+    {
+      type: 'button',
+      class: 'button button--secondary',
+      onclick: () => {
+        wrap.replaceChildren(claimForm(item, wrap));
+        wrap.querySelector('input')?.focus();
+      },
+    },
+    'Bu benim'
+  );
+  wrap.replaceChildren(
+    h(
+      'p',
+      { class: 'claim__lead' },
+      'Bu eşya senin mi? Talep bırak, teslim alırken işini hızlandırır.'
+    ),
+    open
+  );
+  return wrap;
+}
+
+function claimForm(item, wrap) {
+  const err = formError();
+  const submit = h('button', { type: 'submit', class: 'button' }, 'Talebi gönder');
+  const form = h(
+    'form',
+    {
+      class: 'form',
+      novalidate: true,
+      onsubmit: async (e) => {
+        e.preventDefault();
+        err.clear();
+        const d = Object.fromEntries(new FormData(form));
+        const eposta = String(d.eposta ?? '').trim();
+        const aciklama = String(d.aciklama ?? '').trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(eposta)) return err.show('Geçerli bir e-posta yaz.');
+        if (aciklama.length < 10)
+          return err.show('Eşyanı biraz daha ayrıntılı tarif et (en az 10 karakter).');
+        try {
+          await withBusy(submit, 'Gönderiliyor…', async () => {
+            const r = await talepGonder({ esyaId: item.id, eposta, aciklama });
+            const no = formatTalepNo(r.talep_id);
+            wrap.replaceChildren(
+              h(
+                'div',
+                { class: 'notice notice--success', role: 'status' },
+                h('p', { class: 'notice__title' }, `Talebin alındı: ${no}`),
+                h(
+                  'p',
+                  {},
+                  `Kimliğinle ${r.nokta_adi} (${r.nokta_yer}) noktasına git ve ${no} numarasını söyle. Çalışma saatleri: ${r.nokta_saatleri}.`
+                )
+              )
+            );
+          });
+        } catch (error) {
+          console.warn('[talep]', error);
+          err.show(toUserMessage(error));
+        }
+      },
+    },
+    h(
+      'p',
+      { class: 'claim__lead' },
+      'Görevli tarifini kayıttaki gizli bilgilerle karşılaştırır. Kişisel bilgi yazma.'
+    ),
+    err.el,
+    field(
+      't-eposta',
+      'E-posta',
+      h('input', {
+        id: 't-eposta',
+        name: 'eposta',
+        type: 'email',
+        class: 'input',
+        autocomplete: 'email',
+        maxlength: '254',
+        required: true,
+      })
+    ),
+    field(
+      't-aciklama',
+      'Eşyanı tarif et',
+      h('textarea', {
+        id: 't-aciklama',
+        name: 'aciklama',
+        class: 'input input--area',
+        rows: '3',
+        maxlength: '1000',
+        required: true,
+      }),
+      'Listede yazmayan bir ayrıntı: içindekiler, çizik, etiket, kılıf…'
+    ),
+    submit
+  );
+  return form;
 }
 
 const fact = (term, value) =>

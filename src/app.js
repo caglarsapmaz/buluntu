@@ -1,20 +1,25 @@
+import { mountBuldum, mountKayip } from './pages/bildir.js';
 import { mount as mountEsyalar } from './pages/esyalar.js';
 import { mount as mountGiris } from './pages/giris.js';
 import { mount as mountHakkinda } from './pages/hakkinda.js';
 import { mount as mountNoktalar } from './pages/noktalar.js';
+import { mount as mountPanel } from './pages/panel.js';
 import { mount as mountSifre } from './pages/sifre.js';
 import { mount as mountTeslimler } from './pages/teslimler.js';
-import { readAuthRedirect } from './services/auth.service.js';
+import { onAuthChange, readAuthRedirect } from './services/auth.service.js';
 import { h } from './utils/dom.js';
 
 // Hash tabanlı yönlendirme: statik barındırmada (Vercel) ek rewrite gerekmez.
 const ROUTES = {
   '/': { title: 'Eşyalar', mount: mountEsyalar, nav: true },
+  '/kayip': { title: 'Kayıp bildir', mount: mountKayip, nav: true },
+  '/buldum': { title: 'Buldum', mount: mountBuldum, nav: true },
   '/noktalar': { title: 'Teslim Noktaları', mount: mountNoktalar, nav: true },
   '/teslimler': { title: 'Teslim Kayıtları', mount: mountTeslimler, nav: true },
   '/hakkinda': { title: 'Hakkında', mount: mountHakkinda, nav: true },
   '/giris': { title: 'Görevli girişi', mount: mountGiris },
   '/sifre': { title: 'Şifre belirle', mount: mountSifre },
+  '/panel': { title: 'Görevli paneli', mount: mountPanel },
 };
 
 const currentPath = () => {
@@ -74,6 +79,17 @@ export function startApp(root) {
     main,
     siteFooter()
   );
+
+  // Oturum açıkken üstteki bağlantı doğrudan görevli paneline gider.
+  try {
+    onAuthChange((session) => {
+      staffLink.textContent = session ? 'Görevli paneli' : 'Görevli girişi';
+      staffLink.href = session ? '#/panel' : '#/giris';
+      staffLink.dataset.path = session ? '/panel' : '/giris';
+    });
+  } catch (error) {
+    console.warn('[app] oturum dinlenemedi', error);
+  }
 
   if (authRedirect) {
     history.replaceState(null, '', authRedirect.error ? '#/giris' : '#/sifre');

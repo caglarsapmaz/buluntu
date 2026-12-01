@@ -49,7 +49,7 @@ function loginForm(onDone, initialError) {
         submit.textContent = 'Giriş yapılıyor…';
         try {
           await signIn(email, password);
-          await onDone();
+          location.hash = '#/panel';
         } catch (err) {
           showError(
             err.code === 'invalid_credentials' || /invalid login/i.test(err.message)
@@ -97,6 +97,7 @@ async function accountView(session, onDone) {
     h(
       'div',
       { class: 'form-actions' },
+      h('a', { href: '#/panel', class: 'button' }, 'Görevli paneline git'),
       h(
         'button',
         {
