@@ -1,20 +1,22 @@
+import arrowDown from '@phosphor-icons/core/assets/regular/arrow-down.svg?raw';
+import binoculars from '@phosphor-icons/core/assets/regular/binoculars.svg?raw';
+import clockCountdown from '@phosphor-icons/core/assets/regular/clock-countdown.svg?raw';
+import handshake from '@phosphor-icons/core/assets/regular/handshake.svg?raw';
+import packageIcon from '@phosphor-icons/core/assets/regular/package.svg?raw';
 import arrowClockwise from '@phosphor-icons/core/assets/regular/arrow-clockwise.svg?raw';
-import arrowSquareOut from '@phosphor-icons/core/assets/regular/arrow-square-out.svg?raw';
-import githubLogo from '@phosphor-icons/core/assets/regular/github-logo.svg?raw';
-import linkedinLogo from '@phosphor-icons/core/assets/regular/linkedin-logo.svg?raw';
 import magnifyingGlass from '@phosphor-icons/core/assets/regular/magnifying-glass.svg?raw';
-import mapPin from '@phosphor-icons/core/assets/regular/map-pin.svg?raw';
 import tray from '@phosphor-icons/core/assets/regular/tray.svg?raw';
 import warning from '@phosphor-icons/core/assets/regular/warning.svg?raw';
 import x from '@phosphor-icons/core/assets/regular/x.svg?raw';
 
 const ICONS = {
+  arrowDown,
+  binoculars,
+  clockCountdown,
+  handshake,
+  package: packageIcon,
   arrowClockwise,
-  arrowSquareOut,
-  githubLogo,
-  linkedinLogo,
   magnifyingGlass,
-  mapPin,
   tray,
   warning,
   x,

@@ -1,22 +1,30 @@
 :root {
-  --c-primary: #254438;
-  --c-primary-strong: #1a3229;
-  --c-bg: #f5f4ef;
-  --c-surface: #fafaf6;
-  --c-text: #222a24;
-  --c-muted: #5b635d;
-  --c-border: #d6d8d0;
-  --c-rule: #222a24;
-  --c-accent: #c6a05b;
-  --c-focus: #254438;
+  /* Zemin katmanları: dış tuval → panel → beyaz yüzey (yeşil-gri, düşük doygunluk) */
+  --c-canvas: #dfe3dc;
+  --c-panel: #eef0eb;
+  --c-surface: #fbfbf9;
 
-  --c-bekliyor-bg: #f4e7c6;
-  --c-bekliyor-fg: #6a4c0e;
-  --c-edildi-bg: #dce9df;
-  --c-edildi-fg: #1e4a32;
-  --c-araniyor-bg: #ebe4da;
-  --c-araniyor-fg: #5a4636;
+  --c-primary: #22402f;
+  --c-primary-strong: #182f22;
+  --c-text: #1c231f;
+  --c-muted: #5d665f;
+  --c-soft: #78827a; /* başlığın ikinci tonu (büyük metin) */
+  --c-border: #dde1d9;
+  --c-border-strong: #c6ccc3;
+  --c-accent: #7c9a86; /* tek vurgu: adaçayı yeşili */
+  --c-focus: #22402f;
   --c-error-fg: #8a2c1d;
+
+  /* Durum rozetleri: tek renk ailesi, tonla ayrışır */
+  --c-araniyor-bg: #eceee9;
+  --c-araniyor-fg: #46504a;
+  --c-araniyor-dot: #9aa49d;
+  --c-bekliyor-bg: #e3ece5;
+  --c-bekliyor-fg: #2c4a3a;
+  --c-bekliyor-dot: #6f9a80;
+  --c-edildi-bg: #22402f;
+  --c-edildi-fg: #f2f5f1;
+  --c-edildi-dot: #a9c7b3;
 
   --f-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
   --f-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -30,7 +38,16 @@
   --s-6: 32px;
   --s-7: 48px;
   --s-8: 72px;
+  --s-9: 104px;
 
-  --radius: 4px;
-  --max-w: 1200px;
+  --radius: 12px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 1px 2px rgb(28 40 33 / 0.04), 0 24px 60px -28px rgb(28 40 33 / 0.18);
+  --shadow-pill: 0 1px 2px rgb(28 40 33 / 0.06), 0 6px 16px -8px rgb(28 40 33 / 0.2);
+
+  --max-w: 1240px;
+  --content-w: 1080px;
 }

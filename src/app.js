@@ -3,6 +3,7 @@ import { mount as mountEsyalar } from './pages/esyalar.js';
 import { mount as mountHakkinda } from './pages/hakkinda.js';
 import { mount as mountTeslimler } from './pages/teslimler.js';
 import { h } from './utils/dom.js';
+import { requestSearchFocus } from './utils/intent.js';
 
 // Hash tabanlı yönlendirme: statik barındırmada (Vercel) ek rewrite gerekmez.
 const ROUTES = {
@@ -17,7 +18,7 @@ const currentPath = () => {
 };
 
 export function startApp(root) {
-  const main = h('main', { id: 'icerik', class: 'container', tabindex: '-1' });
+  const main = h('main', { id: 'icerik', class: 'site-main', tabindex: '-1' });
   const nav = h(
     'nav',
     { 'aria-label': 'Ana menü' },
@@ -48,11 +49,11 @@ export function startApp(root) {
       'İçeriğe geç'
     ),
     h(
-      'header',
-      { class: 'site-header' },
+      'div',
+      { class: 'shell' },
       h(
-        'div',
-        { class: 'container site-header__inner' },
+        'header',
+        { class: 'site-header' },
         h(
           'a',
           { href: '#/', class: 'brand', 'aria-label': 'buluntu. ana sayfa' },
@@ -60,10 +61,10 @@ export function startApp(root) {
           h('span', { class: 'brand__sub' }, 'Kampüs Kayıp Eşya Yönetim Sistemi')
         ),
         nav
-      )
-    ),
-    main,
-    siteFooter()
+      ),
+      main,
+      siteFooter()
+    )
   );
 
   let first = true;
@@ -84,32 +85,70 @@ export function startApp(root) {
   render();
 }
 
+function goToSearch() {
+  const input = document.getElementById('f-q');
+  if (input) {
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+    return;
+  }
+  requestSearchFocus();
+  location.hash = '#/';
+}
+
 function siteFooter() {
-  const ext = (href, label, name) =>
+  const ext = (href, label) =>
     h(
       'a',
       { href, target: '_blank', rel: 'noopener noreferrer', class: 'footer__link' },
-      icon(name, { size: 18 }),
       label,
       h('span', { class: 'visually-hidden' }, ' (yeni sekmede açılır)')
     );
   return h(
     'footer',
-    { class: 'site-footer' },
+    { class: 'site-footer panel' },
+    h(
+      'section',
+      { class: 'cta', 'aria-labelledby': 'cta-baslik' },
+      h('span', { class: 'cta__icon', 'aria-hidden': 'true' }, icon('handshake', { size: 30 })),
+      h(
+        'h2',
+        { id: 'cta-baslik', class: 'cta__title' },
+        'Bir eşyanı mı ',
+        h('span', { class: 'display__soft' }, 'kaybettin?')
+      ),
+      h(
+        'p',
+        { class: 'cta__text' },
+        'Önce listede ara. Eşyan bulunduysa kayıt numarasıyla görevliye başvurabilirsin.'
+      ),
+      h(
+        'div',
+        { class: 'cta__actions' },
+        h(
+          'button',
+          { type: 'button', class: 'button', onclick: goToSearch },
+          icon('magnifyingGlass', { size: 16 }),
+          'Listede ara'
+        ),
+        h('a', { href: '#/hakkinda', class: 'button button--light' }, 'Proje hakkında')
+      )
+    ),
     h(
       'div',
-      { class: 'container site-footer__inner' },
+      { class: 'site-footer__bar' },
       h(
         'div',
         {},
         h('p', {}, '© 2026 Buluntu — Çağlar Sapmaz tarafından geliştirildi.'),
-        h('p', { class: 'muted' }, 'Veri Tabanı 2 · Dönem Projesi')
+        h('p', { class: 'muted' }, 'Veri Tabanı 2 · Dönem Projesi · eğitim amaçlı prototip')
       ),
       h(
-        'div',
+        'p',
         { class: 'footer__links' },
-        ext('https://github.com/caglarsapmaz', 'GitHub', 'githubLogo'),
-        ext('https://linkedin.com/in/caglarsapmaz', 'LinkedIn', 'linkedinLogo')
+        ext('https://github.com/caglarsapmaz', 'GitHub'),
+        h('span', { class: 'footer__sep', 'aria-hidden': 'true' }, '/'),
+        ext('https://linkedin.com/in/caglarsapmaz', 'LinkedIn')
       )
     )
   );

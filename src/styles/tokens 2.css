@@ -1,0 +1,36 @@
+:root {
+  --c-primary: #254438;
+  --c-primary-strong: #1a3229;
+  --c-bg: #f5f4ef;
+  --c-surface: #fafaf6;
+  --c-text: #222a24;
+  --c-muted: #5b635d;
+  --c-border: #d6d8d0;
+  --c-rule: #222a24;
+  --c-accent: #c6a05b;
+  --c-focus: #254438;
+
+  --c-bekliyor-bg: #f4e7c6;
+  --c-bekliyor-fg: #6a4c0e;
+  --c-edildi-bg: #dce9df;
+  --c-edildi-fg: #1e4a32;
+  --c-araniyor-bg: #ebe4da;
+  --c-araniyor-fg: #5a4636;
+  --c-error-fg: #8a2c1d;
+
+  --f-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --f-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  --radius: 4px;
+  --max-w: 1200px;
+}
