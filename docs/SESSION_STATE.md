@@ -11,7 +11,7 @@ _Son oturum: 2 Aralık 2026, 01:00–01:15_
   `npm test` 65/65, `npm run build` ✅ (01:07–01:09)
 - **Çözülmemiş hata:** `npm run check` → `format:check` takip edilmeyen " 2" kopyalarda ve
   `docs/handover/NEXT_SESSION_PROMPT.md`'de uyarı veriyor (bkz. TEST_RESULTS.md)
-- **Onay bekleyen:** " 2" kopya dosyaların silinmesi; GitHub repo + push; Vercel deploy (isteğe bağlı)
+- **Onay bekleyen:** GitHub repo + push; Vercel deploy (isteğe bağlı)
 - **Kullanıcıdan beklenen:** Veritabanı şifresini parola yöneticisine kaydetmek (Supabase'de
   üretildi, sohbete yazılmadı); hocanın e-postası; Jira sitesi
 - **Not:** Supabase organizasyonundaki diğer proje `son-bilet` (ap-southeast-1); ona dokunulmadı.

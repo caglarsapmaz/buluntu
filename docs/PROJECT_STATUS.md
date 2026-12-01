@@ -34,7 +34,7 @@ Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de c
 | Jira sitesi, issue'lar, sprintler                                          | 👤                                                               |
 | Daily formu                                                                | 👤                                                               |
 | Raporlardaki kalan `[BEKLİYOR]` alanları (Jira kodları, ekran görüntüleri) | Jira + ekran görüntüsü sonrası                                   |
-| " 2" ekli takip edilmeyen kopya dosyalar                                   | 👤 karar bekliyor (silinsin mi?)                                 |
+| " 2" ekli takip edilmeyen kopya dosyalar                                   | Kalacak (kullanıcı kararı, 2 Ara); dokunulmaz                    |
 | `npm run check` tam yeşil                                                  | " 2" kopyalar ve `NEXT_SESSION_PROMPT.md` format uyarısı veriyor |
 | GitHub repo + push                                                         | Kullanıcı onayı bekliyor                                         |
 | Sprint 1 / 2 tag'leri                                                      | Kullanıcı onayıyla                                               |

@@ -3,7 +3,8 @@
 Öncelik sırasıyla. 👤 = kullanıcı işlemi.
 
 1. Gerçek veriyle ekran görüntüleri → `docs/screenshots/sprint-1`, `sprint-2` (Playwright, canlı)
-2. 👤 " 2" ekli takip edilmeyen kopya dosyalar: silinsin mi? (sonra `npm run check` tam yeşil)
+2. " 2" ekli kopya dosyalar **kalacak** (kullanıcı kararı, 2 Aralık 2026). Dokunulmaz, commit edilmez;
+   `npm run check` bu yüzden format adımında uyarı verir
 3. 👤 Jira: site, issue'lar (CSV), Sprint 1–2 gerçek tarihle, `issue-mapping.md`
 4. Raporlardaki kalan `[BEKLİYOR]` alanları (Jira kodları, ekran görüntüleri)
 5. Tag: `v0.1.0-sprint1`, `v0.2.0-sprint2` (canlı doğrulama yapıldı; kullanıcı onayıyla)
