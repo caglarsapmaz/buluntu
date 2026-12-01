@@ -1,0 +1,85 @@
+Issue ID,Parent ID,Issue Type,Summary,Description,Priority,Story Points,Labels
+1,,Epic,Veritabanı ve Proje Altyapısı,"Supabase, şema, PK/FK, örnek veri, RLS (okuma), proje iskeleti. [REF-E1]",Medium,,buluntu
+2,,Epic,Eşya Keşfi ve Listeleme,"JOIN sorguları, View'lar, listeleme, arama/filtre, teslim kayıtları. [REF-E2]",Medium,,buluntu
+3,,Epic,Eşya ve Teslim Yönetimi,"CHECK kuralları, Auth, yazma politikaları, ekle/güncelle/sil, teslim işlemi. [REF-E3]",Medium,,buluntu
+4,,Epic,Raporlama ve Final Teslim,"Q06–Q08, rapor View'ları, rapor ekranı, deployment, demo. [REF-E4]",Medium,,buluntu
+10,1,Story,Güvenli eşya veritabanı,"Bir kayıp eşya bürosu görevlisi olarak, eşya kayıtlarının tek ve güvenli bir veritabanında tutulmasını istiyorum, böylece kayıtlar dağılmaz ve yetkisiz kişilerce değiştirilemez.
+
+Kabul kriterleri:
+- 4 tablo PK/FK ile oluşturulmuş, 46 örnek satır var
+- Publishable key ile yazma denemeleri reddediliyor
+- Uygulama en az bir gerçek satır okuyor
+
+[REF-US0]",Highest,3,buluntu
+100,10,Sub-task,Supabase projesi kurulumu,[REF-T01],Medium,,buluntu
+101,10,Sub-task,RLS ve salt okunur yetkiler,[REF-T02],Medium,,buluntu
+102,10,Sub-task,Sprint 1 doğrulama sorgusu,[REF-T03],Medium,,buluntu
+103,10,Sub-task,Canlı bağlantı ve yetki testi,[REF-T04],Medium,,buluntu
+104,10,Sub-task,"Proje iskeleti (Vite, ESLint, Vitest, Playwright)",[REF-T05],Medium,,buluntu
+11,2,Story,Bulunan eşyaları görmek,"Bir öğrenci olarak, kampüste bulunan eşyaları kategori ve konum bilgileriyle görmek istiyorum, böylece kaybettiğim eşyayı kolayca bulabilirim.
+
+Kabul kriterleri:
+- Kategori, konum ve tarih bilgileri görüntülenir
+- Kayıtlar gerçek Supabase veritabanından okunur
+- Teslim durumu her kayıt için açıkça belirtilir
+
+[REF-US1]",Highest,5,buluntu
+105,11,Sub-task,ER diyagramı,[REF-T06],Medium,,buluntu
+106,11,Sub-task,Veritabanı şeması,[REF-T07],Medium,,buluntu
+107,11,Sub-task,Örnek veri (46 satır),[REF-T08],Medium,,buluntu
+108,11,Sub-task,Supabase JS bağlantısı,[REF-T09],Medium,,buluntu
+109,11,Sub-task,"JOIN sorguları Q01, Q02, Q04",[REF-T10],Medium,,buluntu
+110,11,Sub-task,v_esya_detay View,[REF-T11],Medium,,buluntu
+111,11,Sub-task,Listeleme arayüzü ve detay penceresi,[REF-T12],Medium,,buluntu
+12,2,Story,Eşyaları aramak ve filtrelemek,"Bir öğrenci olarak, kayıp ve bulunan eşyaları isim, kategori, konum ve durum bilgilerine göre filtrelemek istiyorum, böylece aradığım eşyaya daha hızlı ulaşabilirim.
+
+Kabul kriterleri:
+- Eşya adına göre arama yapılabilir
+- Kategori, konum ve durum filtreleri birlikte kullanılabilir
+- Sonuç yoksa açıklayıcı mesaj gösterilir
+
+[REF-US2]",High,3,buluntu
+112,12,Sub-task,"Arama, filtre ve sıralama mantığı",[REF-T13],Medium,,buluntu
+113,12,Sub-task,Filtre formu ve boş sonuç durumu,[REF-T14],Medium,,buluntu
+114,12,Sub-task,Unit ve E2E testleri,[REF-T15],Medium,,buluntu
+13,2,Story,Teslim kayıtlarını görmek,"Bir kayıp eşya bürosu görevlisi olarak, sahibine teslim edilmiş eşyaların kayıtlarını görmek istiyorum, böylece hangi eşyanın ne zaman teslim edildiğini takip edebilirim.
+
+Kabul kriterleri:
+- Eşya adı ve teslim tarihiyle görüntülenir
+- Teslim edilmemiş eşyalar listede görünmez
+
+[REF-US3]",High,2,buluntu
+115,13,Sub-task,v_teslim_detay View,[REF-T16],Medium,,buluntu
+116,13,Sub-task,Teslim kayıtları ekranı,[REF-T17],Medium,,buluntu
+117,13,Sub-task,E2E testi,[REF-T18],Medium,,buluntu
+14,2,Story,Durum özetini görmek,"Bir kayıp eşya bürosu görevlisi olarak, toplam, teslim bekleyen, teslim edilen ve aranan eşya sayılarını bir bakışta görmek istiyorum, böylece büronun iş yükünü takip edebilirim.
+
+Kabul kriterleri:
+- Sayılar View'dan gelir, sabit yazılmaz
+- Eşyası olmayan kategori 0 ile görünür
+
+[REF-US4]",Medium,2,buluntu
+118,14,Sub-task,v_kategori_ozet View,[REF-T19],Medium,,buluntu
+119,14,Sub-task,Q03 (GROUP BY/HAVING) ve Q05 (alt sorgu),[REF-T20],Medium,,buluntu
+120,14,Sub-task,İstatistik şeridi,[REF-T21],Medium,,buluntu
+15,3,Story,Görevli girişi,"Bir görevli olarak, sisteme e-posta ve şifreyle giriş yapmak istiyorum, böylece yalnızca yetkili kişiler kayıt değiştirebilir.
+
+[REF-US5]",High,3,buluntu
+16,3,Story,Yeni eşya kaydı,"Bir görevli olarak, yeni bulunan bir eşyayı kaydetmek istiyorum, böylece öğrenciler listede görebilir.
+
+[REF-US6]",High,5,buluntu
+17,3,Story,Kaydı düzeltmek veya silmek,"Bir görevli olarak, hatalı bir kaydı düzeltmek veya silmek istiyorum, böylece liste doğru kalır.
+
+[REF-US7]",Medium,3,buluntu
+18,3,Story,Tek adımda teslim,"Bir görevli olarak, eşyayı sahibine teslim ettiğimde bunu tek adımda kaydetmek istiyorum, böylece durum ve teslim kaydı hiç çelişmez.
+
+[REF-US8]",High,5,buluntu
+19,4,Story,Kategori ve konum raporu,"Bir görevli olarak, kategori ve konuma göre kayıp/bulunan dağılımını görmek istiyorum, böylece hangi alanlarda önlem alınacağını bilirim.
+
+[REF-US9]",High,5,buluntu
+20,4,Story,Ortalama teslim süresi,"Bir görevli olarak, eşyaların ortalama kaç günde sahibine ulaştığını görmek istiyorum, böylece büronun hızını ölçebilirim.
+
+[REF-US10]",Medium,2,buluntu
+21,4,Story,Canlı demo adresi,"Bir öğretim görevlisi olarak, uygulamayı canlı bir adresten açmak istiyorum, böylece demoyu kurulum yapmadan izleyebilirim.
+
+[REF-US11]",High,3,buluntu
