@@ -13,7 +13,6 @@
 6. Raporlardaki kalan `[BEKLİYOR]` alanları (Jira kodları, ekran görüntüleri)
 7. Tag: `v0.1.0-sprint1`, `v0.2.0-sprint2` (canlı doğrulama yapıldı; kullanıcı onayıyla)
 8. 👤 onayıyla GitHub repo + push
-9. Sprint 3 başlangıcı: REF-T24 CHECK migration → REF-T22 Auth (`gorevli` tablosu) → REF-T27 `teslim_et` RPC
 
 Bitti (2 Aralık 2026): Supabase projesi + 001/002/seed/003 + doğrulama SQL'leri + Q01–Q05 ·
 `.env.local` · `test:live` 6/6 · canlı E2E · `query-results-supabase.md`.
