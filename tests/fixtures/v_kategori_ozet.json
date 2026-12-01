@@ -1,0 +1,50 @@
+[
+  {
+    "kategori_id": 6,
+    "kategori_adi": "Diğer",
+    "toplam": 2,
+    "kayip_sayisi": 1,
+    "teslim_bekleyen": 1,
+    "teslim_edilen": 0
+  },
+  {
+    "kategori_id": 1,
+    "kategori_adi": "Elektronik",
+    "toplam": 6,
+    "kayip_sayisi": 1,
+    "teslim_bekleyen": 3,
+    "teslim_edilen": 2
+  },
+  {
+    "kategori_id": 2,
+    "kategori_adi": "Giyim ve aksesuar",
+    "toplam": 4,
+    "kayip_sayisi": 1,
+    "teslim_bekleyen": 2,
+    "teslim_edilen": 1
+  },
+  {
+    "kategori_id": 5,
+    "kategori_adi": "Kişisel eşya",
+    "toplam": 4,
+    "kayip_sayisi": 1,
+    "teslim_bekleyen": 2,
+    "teslim_edilen": 1
+  },
+  {
+    "kategori_id": 3,
+    "kategori_adi": "Kırtasiye",
+    "toplam": 5,
+    "kayip_sayisi": 0,
+    "teslim_bekleyen": 3,
+    "teslim_edilen": 2
+  },
+  {
+    "kategori_id": 4,
+    "kategori_adi": "Çanta ve cüzdan",
+    "toplam": 3,
+    "kayip_sayisi": 0,
+    "teslim_bekleyen": 1,
+    "teslim_edilen": 2
+  }
+]

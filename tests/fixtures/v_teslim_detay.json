@@ -1,0 +1,90 @@
+[
+  {
+    "id": 8,
+    "esya_id": 16,
+    "baslik": "Numaralı gözlük",
+    "kategori_adi": "Kişisel eşya",
+    "yer_adi": "Derslik koridoru",
+    "bina": "B Blok",
+    "olay_tarihi": "2026-11-10",
+    "teslim_tarihi": "2026-11-12T12:25:00+00:00",
+    "teslim_notu": "Çerçeve modeli ve renk tarifi eşleşti."
+  },
+  {
+    "id": 7,
+    "esya_id": 12,
+    "baslik": "Bordo kartlık",
+    "kategori_adi": "Çanta ve cüzdan",
+    "yer_adi": "Öğrenci işleri",
+    "bina": "İdari Bina",
+    "olay_tarihi": "2026-11-02",
+    "teslim_tarihi": "2026-11-09T10:50:00+00:00",
+    "teslim_notu": "Kayıp bildirimi sonrası öğrenci işlerine teslim edilmişti."
+  },
+  {
+    "id": 6,
+    "esya_id": 14,
+    "baslik": "Kablolu fare",
+    "kategori_adi": "Elektronik",
+    "yer_adi": "Bilgisayar laboratuvarı",
+    "bina": "A Blok",
+    "olay_tarihi": "2026-11-05",
+    "teslim_tarihi": "2026-11-07T09:10:00+00:00",
+    "teslim_notu": "Laboratuvar görevlisi aracılığıyla teslim edildi."
+  },
+  {
+    "id": 5,
+    "esya_id": 9,
+    "baslik": "Siyah şemsiye",
+    "kategori_adi": "Giyim ve aksesuar",
+    "yer_adi": "Ana giriş",
+    "bina": "Kampüs Girişi",
+    "olay_tarihi": "2026-10-23",
+    "teslim_tarihi": "2026-10-28T13:15:00+00:00",
+    "teslim_notu": "Sap üzerindeki işaret tarif edildi."
+  },
+  {
+    "id": 4,
+    "esya_id": 10,
+    "baslik": "Siyah sırt çantası",
+    "kategori_adi": "Çanta ve cüzdan",
+    "yer_adi": "Öğrenci kafeteryası",
+    "bina": "Sosyal Tesis",
+    "olay_tarihi": "2026-10-26",
+    "teslim_tarihi": "2026-10-27T06:30:00+00:00",
+    "teslim_notu": "Çantanın içeriği doğru tarif edildi."
+  },
+  {
+    "id": 3,
+    "esya_id": 7,
+    "baslik": "Teknik çizim seti",
+    "kategori_adi": "Kırtasiye",
+    "yer_adi": "Derslik koridoru",
+    "bina": "B Blok",
+    "olay_tarihi": "2026-10-19",
+    "teslim_tarihi": "2026-10-24T07:40:00+00:00",
+    "teslim_notu": "Kayıp bildirimi sonrası derslikte bulundu, sahibine verildi."
+  },
+  {
+    "id": 2,
+    "esya_id": 4,
+    "baslik": "Veri tabanı ders kitabı",
+    "kategori_adi": "Kırtasiye",
+    "yer_adi": "Kütüphane",
+    "bina": "Kütüphane Binası",
+    "olay_tarihi": "2026-10-12",
+    "teslim_tarihi": "2026-10-13T11:05:00+00:00",
+    "teslim_notu": "Kitaptaki notlar sahibinin tarifiyle eşleşti."
+  },
+  {
+    "id": 1,
+    "esya_id": 3,
+    "baslik": "USB bellek (32 GB)",
+    "kategori_adi": "Elektronik",
+    "yer_adi": "Bilgisayar laboratuvarı",
+    "bina": "A Blok",
+    "olay_tarihi": "2026-10-09",
+    "teslim_tarihi": "2026-10-10T08:20:00+00:00",
+    "teslim_notu": "Sahibi bellekteki klasör adlarını doğru tarif etti."
+  }
+]
