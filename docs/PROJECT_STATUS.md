@@ -1,6 +1,6 @@
 # Proje durumu
 
-_Son güncelleme: 2 Aralık 2026, 01:55_
+_Son güncelleme: 2 Aralık 2026, 02:15_
 
 ## Özet
 
@@ -8,6 +8,9 @@ Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de c
 (2 Aralık 2026). Jira ve daily kurulmadığı için sprintler süreç açısından henüz "bitti" değil.
 
 ## Tamamlanan
+
+- **Sade kurumsal arayüz** (D22) ve **görevli rolü** (006: `gorevli`, `is_gorevli()`; Supabase'de 11/11);
+  genel kayıt kapalı, görevli daveti gönderildi (canlı giriş, davet kabul edilince doğrulanacak)
 
 - **Sprint 3 (kısmi):** 004 CHECK kuralları, 005 `teslim_noktasi` + `v_teslim_noktasi_ozet`, Supabase'de
   sprint3_checks 9/9; yeni uygulama düzeni (sol menü, kartlar, sağ sütun, mobil alt sekme), Teslim

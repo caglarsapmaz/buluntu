@@ -3,8 +3,8 @@
 Öncelik sırasıyla. 👤 = kullanıcı işlemi. Sprint planı değişmiyor; yeni akış Sprint 3 story'leri içinde
 (D18). Her şey Jira'ya gerçek tarihle girer.
 
-1. REF-T22 görevli: `gorevli` tablosu + `is_gorevli()` + Supabase Auth giriş ekranı
-   (👤 görevli olacak e-posta adresi; hesabı kullanıcı onayıyla davet ederek açıyorum, şifreyi kullanıcı belirler)
+1. REF-T22 görevli: ✅ tablo, `is_gorevli()`, giriş + şifre ekranı, davet gönderildi · 👤 kullanıcı daveti
+   kabul edip şifre belirleyince canlı giriş doğrulanacak
 2. REF-T23 yazma politikaları (`to authenticated using (is_gorevli())`); `sprint1_checks` #10
    Sprint 1'e daraltılacak
 3. Başvurular: `bildirim` (Buldum / Kayıp bildir, onay bekler) + `sahiplik_talebi` (Bu benim) tabloları,

@@ -17,7 +17,8 @@ Supabase → **SQL Editor → New query** içine dosyayı yapıştır → **Run*
 | 7    | `supabase/migrations/004_sprint3_checks.sql`         | 3      | CHECK kuralları: tür, durum, tür–durum uyumu, başlık         |
 | 8    | `supabase/migrations/005_sprint3_teslim_noktasi.sql` | 3      | `teslim_noktasi` tablosu, `esya.teslim_noktasi_id`, View'lar |
 | 9    | `supabase/seed_sprint3.sql`                          | 3      | 3 kurgusal teslim noktası, bekleyen eşyalara atama           |
-| 10   | `supabase/tests/sprint3_checks.sql`                  | 3      | Doğrulama: 9 satırın hepsi `GEÇTİ` olmalı                    |
+| 10   | `supabase/migrations/006_sprint3_gorevli.sql`        | 3      | `gorevli` tablosu, `is_gorevli()` (security definer)         |
+| 11   | `supabase/tests/sprint3_checks.sql`                  | 3      | Doğrulama: 11 satırın hepsi `GEÇTİ` olmalı                   |
 
 Migration dosyaları `if not exists` / `create or replace` / `drop policy if exists` kullandığı için
 yanlışlıkla iki kez çalıştırılırsa hata vermez ve veri silmez.
@@ -154,3 +155,13 @@ Sprint 3'te Supabase Auth ile yalnızca yetkili görevlinin yazabildiği politik
 Ayrıntılı açıklama ve gerçek çıktılar: [`queries.md`](queries.md).
 Yerel (PGlite) çalıştırma çıktısı: [`query-results-local.md`](query-results-local.md) ·
 Supabase SQL Editor çıktısı: [`query-results-supabase.md`](query-results-supabase.md).
+
+## Görevli hesabı ekleme (elle, SQL Editor)
+
+Görevli hesapları yalnızca davetle açılır (Supabase → Authentication → Sign In / Providers →
+"Allow new users to sign up" kapalı). Yeni görevli için:
+
+1. Authentication → Users → Add user → **Send invitation** (görevlinin e-postası).
+2. SQL Editor'da (e-posta adresi repoya yazılmaz):
+   `insert into gorevli (user_id, ad) select id, '<Ad Soyad>' from auth.users where email = '<e-posta>' on conflict (user_id) do nothing;`
+3. Görevli e-postadaki bağlantıyla siteye gelir, **Şifre belirle** ekranında kendi şifresini seçer.

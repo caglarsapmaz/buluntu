@@ -2,6 +2,27 @@
 
 Yalnızca gerçekten çalıştırılmış testler yazılır. Çalıştırılmayanlar "ÇALIŞMADI" olarak işaretlenir.
 
+## 2 Aralık 2026, 01:55–02:15 — sade arayüz + görevli rolü
+
+### Supabase
+
+| İşlem                                | Sonuç                                                                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `migrations/006_sprint3_gorevli.sql` | ✅ `Success. No rows returned` (hash ile doğrulandı)                                                                     |
+| `tests/sprint3_checks.sql`           | ✅ **11/11 GEÇTİ**                                                                                                       |
+| Auth → Site URL                      | `http://localhost:5190` (yayında gerçek adres girilecek)                                                                 |
+| Auth → "Allow new users to sign up"  | Kapatıldı ("Successfully updated settings")                                                                              |
+| Görevli daveti                       | Gönderildi ("Sent invite email"); `gorevli` satırı eklendi. **Davet henüz kabul edilmedi** → giriş canlıda test edilmedi |
+
+### Otomatik testler
+
+| Komut                          | Sonuç                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| `npm test` (unit + mock + SQL) | ✅ **87/87** (11 dosya; yeni: `sprint3-gorevli` 6, `auth` 3)            |
+| `npm run test:live`            | ✅ 8/8                                                                  |
+| `npm run test:e2e` (mock)      | ✅ **40/40** (yeni: görevli girişi hata mesajları)                      |
+| `E2E_LIVE=1 npm run test:e2e`  | ✅ 36 geçti, 4 atlandı (bağlantı hatası + görevli girişi yalnızca mock) |
+
 ## 2 Aralık 2026, 01:30–01:55 — Sprint 3 teslim noktaları + yeni arayüz
 
 ### Supabase SQL Editor (`buluntu`, eu-central-1)
