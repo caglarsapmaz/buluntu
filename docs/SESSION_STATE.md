@@ -1,19 +1,19 @@
 # Oturum durumu
 
-_Son oturum: 2 Aralık 2026, 01:00–01:45_
+_Son oturum: 2 Aralık 2026, 00:45–01:55_
 
-- **Sprint / aşama:** Sprint 1–2 telafi · canlı Supabase doğrulaması bitti
-- **Son tamamlanan:** Arayüz yenilendi (D17), `develop`'a birleştirildi; mock E2E 32/32 + yeni test, canlı E2E
-  30 geçti / 2 atlandı. Yanlışlıkla commit edilen " 2" kopyalar takipten çıkarıldı (diskte duruyor)
-- **Üzerinde çalışılan:** Sprint 3 başlangıcı (kullanıcıdan görevli e-postası ve tasarım onayı bekleniyor)
+- **Sprint / aşama:** Sprint 3 başladı (kullanıcı isteğiyle erken; sprint planı değişmedi, D18)
+- **Son tamamlanan:** 004 CHECK + 005 teslim noktaları + `seed_sprint3` (yerel ve Supabase'de),
+  uygulama düzeni (sol menü, kartlar, sağ sütun, mobil alt sekme), Teslim Noktaları sayfası,
+  detayda "Şu an nerede?" kartı
+- **Üzerinde çalışılan:** Yok (kullanıcıdan görevli e-postası bekleniyor)
 - **Yarım kalan:** Yok
-- **Son başarılı testler:** `test:live` 6/6, `E2E_LIVE=1 npm run test:e2e` 30 geçti / 2 atlandı,
-  `npm test` 65/65, `npm run build` ✅ (01:07–01:09)
-- **Çözülmemiş hata:** `npm run check` → `format:check` takip edilmeyen " 2" kopyalarda ve
-  `docs/handover/NEXT_SESSION_PROMPT.md`'de uyarı veriyor (bkz. TEST_RESULTS.md)
-- **Onay bekleyen:** GitHub repo + push; Vercel deploy (isteğe bağlı)
-- **Kullanıcıdan beklenen:** Veritabanı şifresini parola yöneticisine kaydetmek (Supabase'de
-  üretildi, sohbete yazılmadı); hocanın e-postası; Jira sitesi
-- **Not:** Supabase organizasyonundaki diğer proje `son-bilet` (ap-southeast-1); ona dokunulmadı.
-- **Sonraki komut:** `supabase/migrations/004_sprint3_checks.sql` + PGlite testi
+- **Son başarılı testler:** `npm test` 78/78, `test:live` 8/8, E2E mock 40/40, canlı 38 + 2 atlandı (01:50)
+- **Çözülmemiş hata:** `npm run check` → `format:check` yalnızca takip edilmeyen " 2" kopyalar ve
+  `NEXT_SESSION_PROMPT.md` yüzünden uyarı veriyor (D16)
+- **Onay bekleyen:** Görevli hesabı daveti; GitHub repo + push; Vercel
+- **Kullanıcıdan beklenen:** Görevli e-postası; veritabanı şifresinin parola yöneticisine kaydı;
+  hocanın e-postası; Jira sitesi
+- **Not:** Supabase organizasyonundaki diğer proje `son-bilet`; dokunulmadı. Dev sunucusu
+  (`npm run dev`) açıkken Playwright çalışmaz (Vite 8 command-lock) — testten önce kapat.
 - **Sonraki görev:** TASK_QUEUE.md #1

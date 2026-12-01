@@ -6,14 +6,18 @@ PostgreSQL (Supabase). Tüm SQL `supabase/` klasöründedir; bu dosya ne yaptı�
 
 Supabase → **SQL Editor → New query** içine dosyayı yapıştır → **Run**. Sırayı bozma.
 
-| Sıra | Dosya                                        | Sprint | Ne yapar                                                  |
-| ---- | -------------------------------------------- | ------ | --------------------------------------------------------- |
-| 1    | `supabase/migrations/001_sprint1_schema.sql` | 1      | 4 tablo, PK/FK, UNIQUE, FK index'leri                     |
-| 2    | `supabase/migrations/002_sprint1_rls.sql`    | 1      | RLS açar, yazma yetkilerini geri alır, okuma politikaları |
-| 3    | `supabase/seed.sql`                          | 1      | 46 satır kurgusal örnek veri (tekrar çalıştırılabilir)    |
-| 4    | `supabase/tests/sprint1_checks.sql`          | 1      | Doğrulama: 15 satırın hepsi `GEÇTİ` olmalı                |
-| 5    | `supabase/migrations/003_sprint2_views.sql`  | 2      | 3 View (`security_invoker = true`)                        |
-| 6    | `supabase/tests/sprint2_checks.sql`          | 2      | Doğrulama: 7 satırın hepsi `GEÇTİ` olmalı                 |
+| Sıra | Dosya                                                | Sprint | Ne yapar                                                     |
+| ---- | ---------------------------------------------------- | ------ | ------------------------------------------------------------ |
+| 1    | `supabase/migrations/001_sprint1_schema.sql`         | 1      | 4 tablo, PK/FK, UNIQUE, FK index'leri                        |
+| 2    | `supabase/migrations/002_sprint1_rls.sql`            | 1      | RLS açar, yazma yetkilerini geri alır, okuma politikaları    |
+| 3    | `supabase/seed.sql`                                  | 1      | 46 satır kurgusal örnek veri (tekrar çalıştırılabilir)       |
+| 4    | `supabase/tests/sprint1_checks.sql`                  | 1      | Doğrulama: 15 satırın hepsi `GEÇTİ` olmalı                   |
+| 5    | `supabase/migrations/003_sprint2_views.sql`          | 2      | 3 View (`security_invoker = true`)                           |
+| 6    | `supabase/tests/sprint2_checks.sql`                  | 2      | Doğrulama: 7 satırın hepsi `GEÇTİ` olmalı                    |
+| 7    | `supabase/migrations/004_sprint3_checks.sql`         | 3      | CHECK kuralları: tür, durum, tür–durum uyumu, başlık         |
+| 8    | `supabase/migrations/005_sprint3_teslim_noktasi.sql` | 3      | `teslim_noktasi` tablosu, `esya.teslim_noktasi_id`, View'lar |
+| 9    | `supabase/seed_sprint3.sql`                          | 3      | 3 kurgusal teslim noktası, bekleyen eşyalara atama           |
+| 10   | `supabase/tests/sprint3_checks.sql`                  | 3      | Doğrulama: 9 satırın hepsi `GEÇTİ` olmalı                    |
 
 Migration dosyaları `if not exists` / `create or replace` / `drop policy if exists` kullandığı için
 yanlışlıkla iki kez çalıştırılırsa hata vermez ve veri silmez.
