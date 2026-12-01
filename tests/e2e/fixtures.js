@@ -16,6 +16,17 @@ export const test = base.extend({
         const name = new URL(route.request().url()).pathname.split('/').pop();
         return route.fulfill({ json: load(name) });
       });
+      // Auth: mock modda her giriş denemesi "hatalı bilgi" döner (gerçek şifre yok).
+      await page.route('https://e2e-mock.supabase.co/auth/v1/**', (route) =>
+        route.fulfill({
+          status: 400,
+          json: {
+            code: 'invalid_credentials',
+            error_code: 'invalid_credentials',
+            msg: 'Invalid login credentials',
+          },
+        })
+      );
     }
     await use(api);
   },

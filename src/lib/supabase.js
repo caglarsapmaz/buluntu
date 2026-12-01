@@ -6,7 +6,9 @@ let client;
 export function getClient() {
   if (!client) {
     const { url, key } = readEnv();
-    client = createClient(url, key);
+    // Davet/sıfırlama belirteçleri app.js'te okunup setSession ile kurulur;
+    // istemcinin URL'yi kendiliğinden okuması yönlendirmeyle yarışmasın diye kapalı.
+    client = createClient(url, key, { auth: { detectSessionInUrl: false } });
   }
   return client;
 }

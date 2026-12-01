@@ -8,15 +8,13 @@ import { formatDateTime, formatKayitNo } from '../utils/format.js';
 export async function mount(root) {
   const content = h(
     'section',
-    { class: 'panel', 'aria-label': 'Teslim kayıtları listesi' },
+    { class: 'box', 'aria-label': 'Teslim kayıtları listesi' },
     loadingState('Teslim kayıtları yükleniyor…')
   );
   root.replaceChildren(
     pageHero({
-      title: 'Teslim ',
-      soft: 'kayıtları',
+      title: 'Teslim kayıtları',
       lead: 'Sahibine ulaştırılan eşyalar ve teslim bilgileri.',
-      badge: { icon: 'handshake', text: 'sahibine ulaştı' },
     }),
     h('div', { class: 'page-body' }, content)
   );

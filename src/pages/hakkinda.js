@@ -14,14 +14,13 @@ export function mount(root) {
     pageHero({
       title: 'Hakkında',
       lead: 'Buluntu, kampüste kaybolan ve bulunan eşyaların kaydını tutmak, teslim sürecini izlemek için hazırlanmış bir prototiptir.',
-      badge: { icon: 'binoculars', text: 'proje notları' },
     }),
     h(
       'div',
       { class: 'page-body' },
       h(
         'div',
-        { class: 'panel prose' },
+        { class: 'box prose' },
         h(
           'section',
           {},

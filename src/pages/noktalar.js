@@ -8,13 +8,12 @@ import { toUserMessage } from '../utils/errors.js';
 export async function mount(root) {
   const content = h(
     'section',
-    { class: 'panel', 'aria-label': 'Teslim noktaları listesi' },
+    { class: 'box', 'aria-label': 'Teslim noktaları listesi' },
     loadingState('Teslim noktaları yükleniyor…')
   );
   root.replaceChildren(
     pageHero({
-      title: 'Teslim ',
-      soft: 'noktaları',
+      title: 'Teslim noktaları',
       lead: 'Bulunan eşyalar bu noktalarda bekler. Bir şey bulduysan en yakın noktaya bırak; eşyan buradaysa kimliğinle başvur.',
     }),
     h('div', { class: 'page-body' }, content)
