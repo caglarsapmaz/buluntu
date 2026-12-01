@@ -1,3 +1,4 @@
+import { pageHero } from '../components/hero.js';
 import { emptyState, errorState, loadingState } from '../components/states.js';
 import { listTeslim } from '../services/teslim.service.js';
 import { h } from '../utils/dom.js';
@@ -5,15 +6,19 @@ import { toUserMessage } from '../utils/errors.js';
 import { formatDateTime, formatKayitNo } from '../utils/format.js';
 
 export async function mount(root) {
-  const content = h('div', {}, loadingState('Teslim kayıtları yükleniyor…'));
+  const content = h(
+    'section',
+    { class: 'panel panel--tuck', 'aria-label': 'Teslim kayıtları listesi' },
+    loadingState('Teslim kayıtları yükleniyor…')
+  );
   root.replaceChildren(
-    h(
-      'header',
-      { class: 'page-head' },
-      h('h1', { class: 'display' }, 'Teslim kayıtları'),
-      h('p', { class: 'lead' }, 'Sahibine ulaştırılan eşyalar ve teslim bilgileri.')
-    ),
-    content
+    pageHero({
+      title: 'Teslim ',
+      soft: 'kayıtları',
+      lead: 'Sahibine ulaştırılan eşyalar ve teslim bilgileri.',
+      badge: { icon: 'handshake', text: 'sahibine ulaştı' },
+    }),
+    h('div', { class: 'panels' }, content)
   );
 
   const load = async () => {
@@ -41,42 +46,46 @@ export async function mount(root) {
 
 function teslimTable(teslimler) {
   return h(
-    'table',
-    { class: 'table table--stack' },
-    h('caption', { class: 'visually-hidden' }, 'Teslim kayıtları'),
+    'div',
+    { class: 'table-wrap' },
     h(
-      'thead',
-      {},
+      'table',
+      { class: 'table table--stack' },
+      h('caption', { class: 'visually-hidden' }, 'Teslim kayıtları'),
       h(
-        'tr',
+        'thead',
         {},
-        ['Kayıt no', 'Eşya', 'Kategori', 'Konum', 'Teslim tarihi', 'Teslim notu'].map((t) =>
-          h('th', { scope: 'col' }, t)
-        )
-      )
-    ),
-    h(
-      'tbody',
-      {},
-      teslimler.map((t) =>
         h(
           'tr',
           {},
-          h('td', { class: 'mono', 'data-label': 'Kayıt no' }, formatKayitNo(t.esya_id)),
-          h('th', { scope: 'row', class: 'table__title', 'data-label': 'Eşya' }, t.baslik),
-          h('td', { 'data-label': 'Kategori' }, t.kategori_adi),
+          ['Kayıt no', 'Eşya', 'Kategori', 'Konum', 'Teslim tarihi', 'Teslim notu'].map((t) =>
+            h('th', { scope: 'col' }, t)
+          )
+        )
+      ),
+      h(
+        'tbody',
+        {},
+        teslimler.map((t) =>
           h(
-            'td',
-            { 'data-label': 'Konum' },
-            t.yer_adi,
-            h('span', { class: 'muted' }, ` · ${t.bina}`)
-          ),
-          h(
-            'td',
-            { 'data-label': 'Teslim tarihi' },
-            h('time', { datetime: t.teslim_tarihi }, formatDateTime(t.teslim_tarihi))
-          ),
-          h('td', { class: 'table__note', 'data-label': 'Teslim notu' }, t.teslim_notu || '—')
+            'tr',
+            {},
+            h('td', { class: 'mono', 'data-label': 'Kayıt no' }, formatKayitNo(t.esya_id)),
+            h('th', { scope: 'row', class: 'table__title', 'data-label': 'Eşya' }, t.baslik),
+            h('td', { 'data-label': 'Kategori' }, t.kategori_adi),
+            h(
+              'td',
+              { 'data-label': 'Konum' },
+              t.yer_adi,
+              h('span', { class: 'muted' }, ` · ${t.bina}`)
+            ),
+            h(
+              'td',
+              { 'data-label': 'Teslim tarihi' },
+              h('time', { datetime: t.teslim_tarihi }, formatDateTime(t.teslim_tarihi))
+            ),
+            h('td', { class: 'table__note', 'data-label': 'Teslim notu' }, t.teslim_notu || '—')
+          )
         )
       )
     )

@@ -30,3 +30,13 @@ test('bilinmeyen adres ana sayfaya düşüyor', async ({ page, api: _api }) => {
   await page.goto('/#/olmayan-sayfa');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kaybolanlar, bulunanlar.');
 });
+
+test('alt paneldeki "Listede ara" başka sayfadan arama kutusuna götürüyor', async ({
+  page,
+  api: _api,
+}) => {
+  await page.goto('/#/hakkinda');
+  await page.getByRole('button', { name: 'Listede ara' }).click();
+  await expect(page).toHaveURL(/#\/$/);
+  await expect(page.getByLabel('Eşya adı')).toBeFocused();
+});

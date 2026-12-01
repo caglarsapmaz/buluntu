@@ -1,3 +1,4 @@
+import { pageHero } from '../components/hero.js';
 import { createItemDialog } from '../components/itemDialog.js';
 import { icon } from '../components/icons.js';
 import { emptyState, errorState, loadingState } from '../components/states.js';
@@ -9,21 +10,37 @@ import { h } from '../utils/dom.js';
 import { toUserMessage } from '../utils/errors.js';
 import { applyFilters, EMPTY_FILTERS, hasActiveFilters } from '../utils/filter.js';
 import { DURUM, formatDate, formatKayitNo } from '../utils/format.js';
+import { consumeSearchFocus } from '../utils/intent.js';
 
 export async function mount(root) {
-  const content = h('div', { class: 'stack' }, loadingState());
+  const content = h('div', { class: 'panels' }, h('div', { class: 'panel' }, loadingState()));
+  const focusSearch = () => {
+    const input = document.getElementById('f-q');
+    if (!input) return;
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+  };
   root.replaceChildren(
-    h(
-      'header',
-      { class: 'page-head' },
-      h('h1', { class: 'display' }, 'Kaybolanlar, bulunanlar.'),
-      h('p', { class: 'lead' }, 'Kampüste bulunan eşyaları keşfet ve teslim durumlarını takip et.')
-    ),
+    pageHero({
+      title: 'Kaybolanlar, ',
+      soft: 'bulunanlar.',
+      lead: 'Kampüste bulunan eşyaları keşfet ve teslim durumlarını takip et.',
+      badge: { icon: 'package', text: 'kayıp & bulunan' },
+      actions: [
+        h(
+          'button',
+          { type: 'button', class: 'button', onclick: focusSearch },
+          'Eşyalarda ara',
+          icon('arrowDown', { size: 16 })
+        ),
+        h('a', { href: '#/teslimler', class: 'button button--light' }, 'Teslim edilenleri gör'),
+      ],
+    }),
     content
   );
 
   const load = async () => {
-    content.replaceChildren(loadingState());
+    content.replaceChildren(h('div', { class: 'panel' }, loadingState()));
     try {
       const [items, ozet, kategoriler, yerler] = await Promise.all([
         listEsya(),
@@ -33,9 +50,14 @@ export async function mount(root) {
       ]);
       if (!content.isConnected) return;
       content.replaceChildren(statsBar(ozet), itemBrowser({ items, kategoriler, yerler }));
+      if (consumeSearchFocus()) focusSearch();
     } catch (error) {
       console.warn('[esyalar]', error);
-      if (content.isConnected) content.replaceChildren(errorState(toUserMessage(error), load));
+      if (content.isConnected) {
+        content.replaceChildren(
+          h('div', { class: 'panel' }, errorState(toUserMessage(error), load))
+        );
+      }
     }
   };
   await load();
@@ -45,23 +67,40 @@ export async function mount(root) {
 function statsBar(ozet) {
   const sum = (key) => ozet.reduce((n, row) => n + Number(row[key] ?? 0), 0);
   const stats = [
-    ['Toplam eşya', sum('toplam')],
-    ['Teslim bekleyen', sum('teslim_bekleyen')],
-    ['Teslim edilen', sum('teslim_edilen')],
-    ['Aranan eşya', sum('kayip_sayisi')],
+    ['Toplam eşya', sum('toplam'), 'package', 'Sistemdeki bütün kayıtlar'],
+    ['Teslim bekleyen', sum('teslim_bekleyen'), 'clockCountdown', 'Bulundu, sahibini bekliyor'],
+    ['Teslim edilen', sum('teslim_edilen'), 'handshake', 'Sahibine ulaştı'],
+    ['Aranan eşya', sum('kayip_sayisi'), 'binoculars', 'Kayıp bildirildi, aranıyor'],
   ];
   return h(
     'section',
-    { class: 'stats', 'aria-label': 'Özet istatistikler' },
+    { class: 'panel panel--tuck stats', 'aria-labelledby': 'ozet-baslik' },
+    h(
+      'h2',
+      { id: 'ozet-baslik', class: 'stats__title' },
+      'Kampüste kaybolan her eşya ',
+      h('span', { class: 'display__soft' }, 'için tek bir kayıt.')
+    ),
+    h('div', { class: 'divider', 'aria-hidden': 'true' }, h('span', { class: 'chip' }, 'Özet')),
     h(
       'dl',
       { class: 'stats__list' },
-      stats.map(([label, value]) =>
+      stats.map(([label, value, iconName, hint]) =>
         h(
           'div',
           { class: 'stats__item' },
-          h('dt', {}, label),
-          h('dd', { class: 'mono', dataset: { stat: label } }, String(value))
+          h(
+            'dt',
+            {},
+            h(
+              'span',
+              { class: 'stats__icon', 'aria-hidden': 'true' },
+              icon(iconName, { size: 20 })
+            ),
+            label
+          ),
+          h('dd', { class: 'stats__value mono', dataset: { stat: label } }, String(value)),
+          h('dd', { class: 'stats__hint' }, hint)
         )
       )
     )
@@ -159,7 +198,7 @@ function itemBrowser({ items, kategoriler, yerler }) {
 
   return h(
     'section',
-    { class: 'browser', 'aria-labelledby': 'esya-baslik' },
+    { class: 'panel panel--muted browser', 'aria-labelledby': 'esya-baslik' },
     h('h2', { id: 'esya-baslik', class: 'section-title' }, 'Eşya kayıtları'),
     form,
     h('div', { class: 'results__bar' }, counter, clear),
@@ -170,54 +209,58 @@ function itemBrowser({ items, kategoriler, yerler }) {
 
 function itemTable(items, openDetail) {
   return h(
-    'table',
-    { class: 'table table--stack' },
-    h('caption', { class: 'visually-hidden' }, 'Eşya kayıtları'),
+    'div',
+    { class: 'table-wrap' },
     h(
-      'thead',
-      {},
+      'table',
+      { class: 'table table--stack' },
+      h('caption', { class: 'visually-hidden' }, 'Eşya kayıtları'),
       h(
-        'tr',
+        'thead',
         {},
-        ['Kayıt no', 'Eşya', 'Kategori', 'Konum', 'Tarih', 'Durum', ''].map((t) =>
-          h('th', { scope: 'col' }, t ? t : h('span', { class: 'visually-hidden' }, 'Detay'))
-        )
-      )
-    ),
-    h(
-      'tbody',
-      {},
-      items.map((item) =>
         h(
           'tr',
           {},
-          h('td', { class: 'mono', 'data-label': 'Kayıt no' }, formatKayitNo(item.id)),
-          h('th', { scope: 'row', class: 'table__title', 'data-label': 'Eşya' }, item.baslik),
-          h('td', { 'data-label': 'Kategori' }, item.kategori_adi),
+          ['Kayıt no', 'Eşya', 'Kategori', 'Konum', 'Tarih', 'Durum', ''].map((t) =>
+            h('th', { scope: 'col' }, t ? t : h('span', { class: 'visually-hidden' }, 'Detay'))
+          )
+        )
+      ),
+      h(
+        'tbody',
+        {},
+        items.map((item) =>
           h(
-            'td',
-            { 'data-label': 'Konum' },
-            item.yer_adi,
-            h('span', { class: 'muted' }, ` · ${item.bina}`)
-          ),
-          h(
-            'td',
-            { 'data-label': 'Tarih' },
-            h('time', { datetime: item.olay_tarihi }, formatDate(item.olay_tarihi))
-          ),
-          h('td', { 'data-label': 'Durum' }, statusBadge(item.durum)),
-          h(
-            'td',
-            { class: 'table__action' },
+            'tr',
+            {},
+            h('td', { class: 'mono', 'data-label': 'Kayıt no' }, formatKayitNo(item.id)),
+            h('th', { scope: 'row', class: 'table__title', 'data-label': 'Eşya' }, item.baslik),
+            h('td', { 'data-label': 'Kategori' }, item.kategori_adi),
             h(
-              'button',
-              {
-                type: 'button',
-                class: 'link-button',
-                'aria-label': `${item.baslik} detayını aç`,
-                onclick: (e) => openDetail(item, e.currentTarget),
-              },
-              'Detay'
+              'td',
+              { 'data-label': 'Konum' },
+              item.yer_adi,
+              h('span', { class: 'muted' }, ` · ${item.bina}`)
+            ),
+            h(
+              'td',
+              { 'data-label': 'Tarih' },
+              h('time', { datetime: item.olay_tarihi }, formatDate(item.olay_tarihi))
+            ),
+            h('td', { 'data-label': 'Durum' }, statusBadge(item.durum)),
+            h(
+              'td',
+              { class: 'table__action' },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'link-button',
+                  'aria-label': `${item.baslik} detayını aç`,
+                  onclick: (e) => openDetail(item, e.currentTarget),
+                },
+                'Detay'
+              )
             )
           )
         )

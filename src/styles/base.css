@@ -10,7 +10,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--c-bg);
+  background: var(--c-canvas);
   color: var(--c-text);
   font-family: var(--f-body);
   font-size: 16px;
