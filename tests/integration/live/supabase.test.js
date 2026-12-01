@@ -1,0 +1,98 @@
+// CANLI entegrasyon testi: .env.local'daki gerçek Supabase projesine bağlanır.
+// Ayarlar yoksa testler atlanır (skip) ve "geçti" sayılmaz.
+// Çalıştırma: npm run test:live
+import { createClient } from '@supabase/supabase-js';
+import { readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+function loadEnv() {
+  try {
+    const text = readFileSync(new URL('../../../.env.local', import.meta.url), 'utf8');
+    return Object.fromEntries(
+      text
+        .split('\n')
+        .map((l) => l.match(/^\s*(VITE_[A-Z_]+)\s*=\s*(.*)\s*$/))
+        .filter(Boolean)
+        .map(([, k, v]) => [k, v.replace(/^["']|["']$/g, '')])
+    );
+  } catch {
+    return {};
+  }
+}
+
+const env = loadEnv();
+const configured = Boolean(env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY);
+let db;
+
+describe.skipIf(!configured)('canlı Supabase (anon / publishable key)', () => {
+  beforeAll(() => {
+    db = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: false },
+    });
+  });
+
+  const countOf = async (table) => {
+    const { count, error } = await db.from(table).select('*', { count: 'exact', head: true });
+    if (error) throw new Error(`${table}: ${error.message}`);
+    return count;
+  };
+
+  it('Sprint 1: dört tablo okunuyor ve 46 örnek satır var', async () => {
+    const counts = {
+      kategori: await countOf('kategori'),
+      yer: await countOf('yer'),
+      esya: await countOf('esya'),
+      teslim: await countOf('teslim'),
+    };
+    expect(counts).toEqual({ kategori: 6, yer: 8, esya: 24, teslim: 8 });
+  });
+
+  it('Sprint 1: en az bir gerçek satır okunuyor', async () => {
+    const { data, error } = await db.from('kategori').select('id, ad').limit(1);
+    expect(error).toBeNull();
+    expect(data[0]).toMatchObject({ id: expect.any(Number), ad: expect.any(String) });
+  });
+
+  it('Sprint 1: anon INSERT reddediliyor', async () => {
+    const { error } = await db.from('kategori').insert({ ad: `canli-test-${Date.now()}` });
+    expect(error).not.toBeNull();
+    expect(error.code).toBe('42501');
+  });
+
+  it('Sprint 1: anon UPDATE hiçbir satırı değiştirmiyor', async () => {
+    const { data, error } = await db
+      .from('esya')
+      .update({ durum: 'teslim_edildi' })
+      .eq('durum', 'araniyor')
+      .select();
+    // Yetki geri alındığı için hata beklenir; hata yoksa en azından 0 satır dönmeli.
+    if (!error) expect(data).toEqual([]);
+    expect(await countOf('esya')).toBe(24);
+    const { count } = await db
+      .from('esya')
+      .select('*', { count: 'exact', head: true })
+      .eq('durum', 'araniyor');
+    expect(count).toBe(4);
+  });
+
+  it('Sprint 1: anon DELETE hiçbir satırı silmiyor', async () => {
+    const { data, error } = await db.from('teslim').delete().gt('id', 0).select();
+    if (!error) expect(data).toEqual([]);
+    expect(await countOf('teslim')).toBe(8);
+  });
+
+  it("Sprint 2: View'lar okunuyor ve tablolarla tutarlı", async () => {
+    expect(await countOf('v_esya_detay')).toBe(24);
+    expect(await countOf('v_teslim_detay')).toBe(8);
+    const { data, error } = await db.from('v_kategori_ozet').select('*');
+    expect(error).toBeNull();
+    expect(data).toHaveLength(6);
+    const sum = (k) => data.reduce((n, r) => n + Number(r[k]), 0);
+    expect([
+      sum('toplam'),
+      sum('teslim_bekleyen'),
+      sum('teslim_edilen'),
+      sum('kayip_sayisi'),
+    ]).toEqual([24, 12, 8, 4]);
+  });
+});
