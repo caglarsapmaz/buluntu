@@ -1,6 +1,6 @@
 # Proje durumu
 
-_Son güncelleme: 2 Aralık 2026, 01:15_
+_Son güncelleme: 2 Aralık 2026, 01:55_
 
 ## Özet
 
@@ -8,6 +8,10 @@ Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de c
 (2 Aralık 2026). Jira ve daily kurulmadığı için sprintler süreç açısından henüz "bitti" değil.
 
 ## Tamamlanan
+
+- **Sprint 3 (kısmi):** 004 CHECK kuralları, 005 `teslim_noktasi` + `v_teslim_noktasi_ozet`, Supabase'de
+  sprint3_checks 9/9; yeni uygulama düzeni (sol menü, kartlar, sağ sütun, mobil alt sekme), Teslim
+  Noktaları sayfası, detayda "Şu an nerede?" kartı · `test:live` 8/8 · E2E mock 40/40, canlı 38 + 2 atlandı
 
 - Proje iskeleti: Vite 8.4, supabase-js 2.120, Vitest 5.1, Playwright 1.65, ESLint 10, Prettier 3.10
 - SQL: 001 şema, 002 RLS, 003 View'lar, seed (46 satır), doğrulama SQL'leri, Q01–Q05
@@ -24,7 +28,8 @@ Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de c
 
 ## Devam eden
 
-- Yok
+- **Sprint 3** (erken başladı, plan değişmedi — D18): teslim noktaları ve CHECK kuralları bitti;
+  sırada görevli girişi, yazma politikaları, Buldum / Kayıp bildir / Bu benim akışı
 
 ## Bekleyen
 

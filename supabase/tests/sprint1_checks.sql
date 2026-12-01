@@ -14,10 +14,13 @@ with kontroller (sira, kontrol, beklenen, gercek) as (
   (6, 'Toplam örnek veri',     '46',
       (select ((select count(*) from kategori) + (select count(*) from yer)
              + (select count(*) from esya) + (select count(*) from teslim))::text)),
-  (7, 'Foreign key sayısı', '3',
-      (select count(*)::text from information_schema.table_constraints
-        where table_schema = 'public' and constraint_type = 'FOREIGN KEY'
-          and table_name in ('esya', 'teslim'))),
+  (7, 'Sprint 1 foreign key sayısı (esya.kategori_id, esya.yer_id, teslim.esya_id)', '3',
+      (select count(*)::text from information_schema.table_constraints tc
+        join information_schema.key_column_usage k
+          on k.constraint_name = tc.constraint_name and k.table_schema = tc.table_schema
+        where tc.table_schema = 'public' and tc.constraint_type = 'FOREIGN KEY'
+          and (tc.table_name, k.column_name) in
+              (('esya', 'kategori_id'), ('esya', 'yer_id'), ('teslim', 'esya_id')))),
   (8, 'RLS açık tablo sayısı', '4',
       (select count(*)::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
         where n.nspname = 'public' and c.relname in ('kategori', 'yer', 'esya', 'teslim')

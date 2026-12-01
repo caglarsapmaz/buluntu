@@ -2,6 +2,33 @@
 
 Yalnızca gerçekten çalıştırılmış testler yazılır. Çalıştırılmayanlar "ÇALIŞMADI" olarak işaretlenir.
 
+## 2 Aralık 2026, 01:30–01:55 — Sprint 3 teslim noktaları + yeni arayüz
+
+### Supabase SQL Editor (`buluntu`, eu-central-1)
+
+| Dosya                                       | Sonuç                                                                                                      |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `migrations/004_sprint3_checks.sql`         | ✅ `Success. No rows returned`                                                                             |
+| `migrations/005_sprint3_teslim_noktasi.sql` | ✅ `Success. No rows returned` ("destructive" uyarısı: `drop constraint/policy if exists`; veri silinmedi) |
+| `seed_sprint3.sql`                          | ✅ `Success. No rows returned`                                                                             |
+| `tests/sprint3_checks.sql`                  | ✅ **9/9 GEÇTİ**                                                                                           |
+| `tests/sprint1_checks.sql` (yeniden)        | ✅ **15/15 GEÇTİ** (#7 Sprint 1 FK'lerine daraltıldı, bkz. D21)                                            |
+| `tests/sprint2_checks.sql` (yeniden)        | ✅ **7/7 GEÇTİ**                                                                                           |
+
+Gönderilen SQL'in repodaki dosyalarla aynı olduğu SHA-256 ile doğrulandı.
+
+### Otomatik testler
+
+| Komut                                 | Sonuç                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| `npm run lint`                        | ✅                                                                                   |
+| `npm test` (unit + mock + SQL/PGlite) | ✅ **78/78** (9 dosya; yeni `sprint3-rules.test.js` 13 test)                         |
+| `npm run test:live`                   | ✅ **8/8** (yeni: teslim noktaları okunuyor, anon nokta ekleyemiyor)                 |
+| `npm run test:e2e` (mock)             | ✅ **40/40** (masaüstü + mobil; yeni: nokta sayfası, "Şu an nerede?", kategori hapı) |
+| `E2E_LIVE=1 npm run test:e2e`         | ✅ **38 geçti, 2 atlandı** (bağlantı hatası senaryosu yalnızca mock)                 |
+
+Mobil görünüm 390 px'te Playwright ekran görüntüsüyle ayrıca gözle kontrol edildi.
+
 ## 2 Aralık 2026, 01:00–01:10 — canlı Supabase + yerel (macOS 27, Node 26.13.1, Chrome 158)
 
 Supabase projesi: `buluntu` · Central EU (Frankfurt) `eu-central-1` · Free plan · Nano.

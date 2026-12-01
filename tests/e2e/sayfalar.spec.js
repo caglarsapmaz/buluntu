@@ -40,3 +40,19 @@ test('alt paneldeki "Listede ara" başka sayfadan arama kutusuna götürüyor', 
   await expect(page).toHaveURL(/#\/$/);
   await expect(page.getByLabel('Eşya adı')).toBeFocused();
 });
+
+test('teslim noktaları sayfası 3 noktayı saatleri ve bekleyen sayısıyla gösteriyor', async ({
+  page,
+  api: _api,
+  consoleErrors,
+}) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Teslim Noktaları', exact: true }).click();
+  await expect(page).toHaveURL(/#\/noktalar$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Teslim noktaları');
+  const cards = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2 }) });
+  await expect(cards).toHaveCount(3);
+  await expect(page.getByText('Her gün, 24 saat')).toBeVisible();
+  await expect(cards.filter({ hasText: 'Ana Giriş Güvenlik Noktası' })).toContainText('6 eşya');
+  expect(consoleErrors).toEqual([]);
+});

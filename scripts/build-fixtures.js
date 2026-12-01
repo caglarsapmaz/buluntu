@@ -13,6 +13,7 @@ const sources = {
   v_teslim_detay: 'select * from v_teslim_detay order by teslim_tarihi desc',
   kategori: 'select id, ad from kategori order by ad',
   yer: 'select id, ad, bina from yer order by ad',
+  v_teslim_noktasi_ozet: 'select * from v_teslim_noktasi_ozet order by ad',
 };
 
 const out = new URL('../tests/fixtures/', import.meta.url).pathname;

@@ -1,0 +1,36 @@
+-- Buluntu · Sprint 3 doğrulama sorgusu (salt okunur)
+-- 004 + 005 + seed_sprint3 sonrası SQL Editor'da çalıştır; her satır GEÇTİ olmalı.
+
+with kontroller (sira, kontrol, beklenen, gercek) as (
+  values
+  (1, 'esya CHECK kısıtı sayısı', '6',
+      (select count(*)::text from pg_constraint
+        where conrelid = 'public.esya'::regclass and contype = 'c')),
+  (2, 'teslim_noktasi satır sayısı', '3', (select count(*)::text from teslim_noktasi)),
+  (3, 'Teslim noktası olmayan, bekleyen eşya', '0',
+      (select count(*)::text from esya
+        where durum = 'teslim_bekliyor' and teslim_noktasi_id is null)),
+  (4, 'Teslim noktası olan, aranan eşya', '0',
+      (select count(*)::text from esya
+        where durum = 'araniyor' and teslim_noktasi_id is not null)),
+  (5, 'teslim_noktasi RLS açık', 'true',
+      (select relrowsecurity::text from pg_class where oid = 'public.teslim_noktasi'::regclass)),
+  (6, 'v_teslim_noktasi_ozet bekleyen toplamı = bekleyen eşya',
+      (select count(*)::text from esya where durum = 'teslim_bekliyor'),
+      (select sum(bekleyen_sayisi)::text from v_teslim_noktasi_ozet)),
+  (7, 'v_esya_detay nokta adı dolu satır = noktası olan eşya',
+      (select count(*)::text from esya where teslim_noktasi_id is not null),
+      (select count(*)::text from v_esya_detay where nokta_adi is not null)),
+  (8, 'security_invoker açık View sayısı', '4',
+      (select count(*)::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
+        where n.nspname = 'public' and c.relkind = 'v'
+          and 'security_invoker=true' = any (c.reloptions))),
+  (9, 'anon rolünün yazma yetkisi olan tablo sayısı', '0',
+      (select count(distinct table_name)::text from information_schema.role_table_grants
+        where grantee = 'anon' and table_schema = 'public'
+          and privilege_type not in ('SELECT', 'REFERENCES', 'TRIGGER')))
+)
+select sira, kontrol, beklenen, gercek,
+       case when beklenen = gercek then 'GEÇTİ' else 'KALDI' end as sonuc
+from kontroller
+order by sira;

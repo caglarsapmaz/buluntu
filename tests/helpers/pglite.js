@@ -22,7 +22,10 @@ export async function createDatabase({ seed = true } = {}) {
   for (const file of migrationFiles()) {
     await db.exec(readSql(`migrations/${file}`));
   }
-  if (seed) await db.exec(readSql('seed.sql'));
+  if (seed) {
+    await db.exec(readSql('seed.sql'));
+    await db.exec(readSql('seed_sprint3.sql'));
+  }
   return db;
 }
 
