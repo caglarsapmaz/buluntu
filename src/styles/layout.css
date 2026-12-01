@@ -1,3 +1,14 @@
+/* Kısa sayfalarda alt bilgi ekranın dibinde kalsın */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#app > .site-main {
+  flex: 1 0 auto;
+}
+
 .container {
   width: 100%;
   max-width: var(--max-w);
