@@ -1,5 +1,5 @@
 -- Buluntu · Sprint 3 doğrulama sorgusu (salt okunur)
--- 004 + 005 + seed_sprint3 sonrası SQL Editor'da çalıştır; her satır GEÇTİ olmalı.
+-- 004 + 005 + seed_sprint3 + 006 sonrası SQL Editor'da çalıştır; her satır GEÇTİ olmalı.
 
 with kontroller (sira, kontrol, beklenen, gercek) as (
   values
@@ -28,7 +28,12 @@ with kontroller (sira, kontrol, beklenen, gercek) as (
   (9, 'anon rolünün yazma yetkisi olan tablo sayısı', '0',
       (select count(distinct table_name)::text from information_schema.role_table_grants
         where grantee = 'anon' and table_schema = 'public'
-          and privilege_type not in ('SELECT', 'REFERENCES', 'TRIGGER')))
+          and privilege_type not in ('SELECT', 'REFERENCES', 'TRIGGER'))),
+  (10, 'gorevli RLS açık', 'true',
+      (select relrowsecurity::text from pg_class where oid = 'public.gorevli'::regclass)),
+  (11, 'is_gorevli() security definer ve search_path sabit', 'true',
+      (select (prosecdef and proconfig is not null)::text from pg_proc
+        where oid = 'public.is_gorevli'::regproc))
 )
 select sira, kontrol, beklenen, gercek,
        case when beklenen = gercek then 'GEÇTİ' else 'KALDI' end as sonuc

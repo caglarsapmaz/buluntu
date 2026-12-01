@@ -26,19 +26,19 @@ const KATEGORI_IKON = {
 
 export async function mount(root) {
   const searchSlot = h('div', { class: 'hero__search' });
-  const content = h('div', { class: 'page-body' }, h('div', { class: 'panel' }, loadingState()));
+  const content = h('div', { class: 'page-body' }, h('div', { class: 'box' }, loadingState()));
   root.replaceChildren(
     pageHero({
-      title: 'Kaybolanlar, ',
-      soft: 'bulunanlar.',
-      lead: 'Kampüste bulunan eşyaları ara, hangi teslim noktasında beklediğini gör.',
+      title: 'Kaybolanlar, bulunanlar.',
+      lead: 'Kampüste bulunan eşyaları ara; eşyan bulunduysa hangi teslim noktasında beklediğini gör.',
       children: searchSlot,
     }),
+    howItWorks(),
     content
   );
 
   const load = async () => {
-    content.replaceChildren(h('div', { class: 'panel' }, loadingState()));
+    content.replaceChildren(h('div', { class: 'box' }, loadingState()));
     try {
       const [items, ozet, kategoriler, yerler, noktalar] = await Promise.all([
         listEsya(),
@@ -58,9 +58,7 @@ export async function mount(root) {
     } catch (error) {
       console.warn('[esyalar]', error);
       if (content.isConnected) {
-        content.replaceChildren(
-          h('div', { class: 'panel' }, errorState(toUserMessage(error), load))
-        );
+        content.replaceChildren(h('div', { class: 'box' }, errorState(toUserMessage(error), load)));
       }
     }
   };
@@ -74,14 +72,51 @@ function focusSearch() {
   input.focus({ preventScroll: true });
 }
 
+// Ziyaretçiye süreci üç adımda anlatır; gerçek hayattaki teslim akışının özeti.
+function howItWorks() {
+  const steps = [
+    ['Ara', 'Eşyanı adına ya da kategorisine göre listede ara.'],
+    [
+      'Noktayı bul',
+      'Bulunan eşya kampüsteki bir teslim noktasında bekler; adres ve saatler kayıtta yazar.',
+    ],
+    [
+      'Teslim al',
+      'Kimliğinle noktaya git, kayıt numarasını söyle; görevli doğrulayıp teslim eder.',
+    ],
+  ];
+  return h(
+    'section',
+    { class: 'steps', 'aria-labelledby': 'nasil-baslik' },
+    h('h2', { id: 'nasil-baslik', class: 'visually-hidden' }, 'Nasıl çalışır?'),
+    h(
+      'ol',
+      { class: 'steps__list' },
+      steps.map(([title, text], i) =>
+        h(
+          'li',
+          { class: 'steps__item' },
+          h('span', { class: 'steps__no', 'aria-hidden': 'true' }, String(i + 1)),
+          h(
+            'div',
+            {},
+            h('p', { class: 'steps__title' }, title),
+            h('p', { class: 'steps__text' }, text)
+          )
+        )
+      )
+    )
+  );
+}
+
 // Sayılar v_kategori_ozet View'ından toplanır; JS içinde sabit değer yok.
 function statsRow(ozet) {
   const sum = (key) => ozet.reduce((n, row) => n + Number(row[key] ?? 0), 0);
   const stats = [
-    ['Toplam eşya', sum('toplam'), 'package'],
-    ['Teslim bekleyen', sum('teslim_bekleyen'), 'clockCountdown'],
-    ['Teslim edilen', sum('teslim_edilen'), 'handshake'],
-    ['Aranan eşya', sum('kayip_sayisi'), 'binoculars'],
+    ['Toplam eşya', sum('toplam')],
+    ['Teslim bekleyen', sum('teslim_bekleyen')],
+    ['Teslim edilen', sum('teslim_edilen')],
+    ['Aranan eşya', sum('kayip_sayisi')],
   ];
   return h(
     'section',
@@ -89,21 +124,12 @@ function statsRow(ozet) {
     h(
       'dl',
       { class: 'stats__list' },
-      stats.map(([label, value, iconName]) =>
+      stats.map(([label, value]) =>
         h(
           'div',
           { class: 'stats__item' },
-          h(
-            'dt',
-            {},
-            h(
-              'span',
-              { class: 'stats__icon', 'aria-hidden': 'true' },
-              icon(iconName, { size: 18 })
-            ),
-            label
-          ),
-          h('dd', { class: 'stats__value mono', dataset: { stat: label } }, String(value))
+          h('dt', {}, label),
+          h('dd', { class: 'stats__value', dataset: { stat: label } }, String(value))
         )
       )
     )
@@ -122,7 +148,7 @@ function itemBrowser({ items, kategoriler, yerler }) {
     name: 'q',
     form: FORM_ID,
     autocomplete: 'off',
-    placeholder: 'Ne kaybettin? Örn. termos, şemsiye',
+    placeholder: 'Ne kaybettin? Örn. termos, şemsiye, kulaklık',
     class: 'input input--search',
   });
   const kategori = select(
@@ -225,13 +251,13 @@ function itemBrowser({ items, kategoriler, yerler }) {
     'div',
     { class: 'search' },
     h('label', { for: 'f-q', class: 'visually-hidden' }, 'Eşya adı'),
-    h('div', { class: 'input-icon' }, icon('magnifyingGlass', { size: 20 }), search),
+    h('div', { class: 'input-icon' }, icon('magnifyingGlass', { size: 18 }), search),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Hızlı seçim' }, chips)
   );
 
   const section = h(
     'section',
-    { class: 'panel browser', 'aria-labelledby': 'esya-baslik' },
+    { class: 'box browser', 'aria-labelledby': 'esya-baslik' },
     h(
       'div',
       { class: 'browser__head' },
@@ -258,13 +284,17 @@ function itemCards(items, openDetail) {
         h(
           'div',
           { class: 'card__media', 'aria-hidden': 'true' },
-          icon(KATEGORI_IKON[item.kategori_adi] ?? 'package', { size: 40 }),
-          h('span', { class: 'card__no mono' }, formatKayitNo(item.id))
+          icon(KATEGORI_IKON[item.kategori_adi] ?? 'package', { size: 24 })
         ),
         h(
           'div',
           { class: 'card__body' },
-          statusBadge(item.durum),
+          h(
+            'div',
+            { class: 'card__top' },
+            h('span', { class: 'card__no mono' }, formatKayitNo(item.id)),
+            statusBadge(item.durum)
+          ),
           h(
             'h3',
             { class: 'card__title' },
@@ -282,8 +312,7 @@ function itemCards(items, openDetail) {
           h(
             'p',
             { class: 'card__meta' },
-            `${item.kategori_adi} · ${item.yer_adi}`,
-            h('br'),
+            `${item.kategori_adi} · ${item.yer_adi}, ${item.bina} · `,
             h('time', { datetime: item.olay_tarihi }, formatDate(item.olay_tarihi))
           ),
           cardWhere(item)
@@ -329,7 +358,7 @@ function sideColumn({ items, noktalar }) {
     { class: 'side', 'aria-label': 'Yan bilgiler' },
     h(
       'section',
-      { class: 'panel side__panel', 'aria-labelledby': 'yan-noktalar' },
+      { class: 'box side__panel', 'aria-labelledby': 'yan-noktalar' },
       h(
         'div',
         { class: 'side__head' },
@@ -372,7 +401,7 @@ function sideColumn({ items, noktalar }) {
     sonTeslimler.length > 0 &&
       h(
         'section',
-        { class: 'panel side__panel', 'aria-labelledby': 'yan-teslimler' },
+        { class: 'box side__panel', 'aria-labelledby': 'yan-teslimler' },
         h(
           'div',
           { class: 'side__head' },

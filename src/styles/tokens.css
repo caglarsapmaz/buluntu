@@ -1,32 +1,32 @@
 :root {
-  /* Zemin katmanları: dış tuval → panel → beyaz yüzey (yeşil-gri, düşük doygunluk) */
-  --c-canvas: #dfe3dc;
-  --c-panel: #eef0eb;
-  --c-surface: #fbfbf9;
-
+  /* Sade, kurumsal palet: düz yüzeyler, ince çizgiler, tek marka rengi */
+  --c-bg: #f6f6f3;
+  --c-surface: #ffffff;
+  --c-subtle: #f0f1ed;
   --c-primary: #22402f;
-  --c-primary-strong: #182f22;
-  --c-text: #1c231f;
-  --c-muted: #5d665f;
-  --c-soft: #78827a; /* başlığın ikinci tonu (büyük metin) */
-  --c-border: #dde1d9;
-  --c-border-strong: #c6ccc3;
-  --c-accent: #7c9a86; /* tek vurgu: adaçayı yeşili */
-  --c-focus: #22402f;
+  --c-primary-strong: #17301f;
+  --c-primary-tint: #e7eee9;
+  --c-text: #1b211d;
+  --c-muted: #5a625c;
+  --c-border: #e0e3dc;
+  --c-border-strong: #c3c9c0;
+  --c-accent: #7c9a86;
+  --c-focus: #2f6b4c;
   --c-error-fg: #8a2c1d;
+  --c-error-bg: #f8ece9;
 
-  /* Durum rozetleri: tek renk ailesi, tonla ayrışır */
-  --c-araniyor-bg: #eceee9;
+  /* Durum rozetleri: tek renk ailesi, tonla ayrışır; metin her zaman yazılı */
+  --c-araniyor-bg: #eef0ec;
   --c-araniyor-fg: #46504a;
-  --c-araniyor-dot: #9aa49d;
-  --c-bekliyor-bg: #e3ece5;
-  --c-bekliyor-fg: #2c4a3a;
-  --c-bekliyor-dot: #6f9a80;
+  --c-araniyor-dot: #98a19a;
+  --c-bekliyor-bg: #e4eee7;
+  --c-bekliyor-fg: #234a35;
+  --c-bekliyor-dot: #4f8a68;
   --c-edildi-bg: #22402f;
-  --c-edildi-fg: #f2f5f1;
+  --c-edildi-fg: #f3f6f2;
   --c-edildi-dot: #a9c7b3;
 
-  --f-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --f-brand: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
   --f-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
@@ -38,16 +38,13 @@
   --s-6: 32px;
   --s-7: 48px;
   --s-8: 72px;
-  --s-9: 104px;
 
-  --radius: 12px;
-  --radius-lg: 24px;
-  --radius-xl: 40px;
-  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
 
-  --shadow-panel: 0 1px 2px rgb(28 40 33 / 0.04), 0 24px 60px -28px rgb(28 40 33 / 0.18);
-  --shadow-pill: 0 1px 2px rgb(28 40 33 / 0.06), 0 6px 16px -8px rgb(28 40 33 / 0.2);
+  --shadow-sm: 0 1px 2px rgb(27 33 29 / 0.06);
+  --shadow-pop: 0 18px 48px -16px rgb(27 33 29 / 0.28);
 
-  --max-w: 1240px;
-  --content-w: 1080px;
+  --max-w: 1200px;
 }

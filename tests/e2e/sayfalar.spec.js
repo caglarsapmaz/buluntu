@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures.js';
+import { expect, live, test } from './fixtures.js';
 
 test('teslim kayıtları sayfası yalnızca 8 gerçek teslimi gösteriyor', async ({
   page,
@@ -31,16 +31,6 @@ test('bilinmeyen adres ana sayfaya düşüyor', async ({ page, api: _api }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kaybolanlar, bulunanlar.');
 });
 
-test('alt paneldeki "Listede ara" başka sayfadan arama kutusuna götürüyor', async ({
-  page,
-  api: _api,
-}) => {
-  await page.goto('/#/hakkinda');
-  await page.getByRole('button', { name: 'Listede ara' }).click();
-  await expect(page).toHaveURL(/#\/$/);
-  await expect(page.getByLabel('Eşya adı')).toBeFocused();
-});
-
 test('teslim noktaları sayfası 3 noktayı saatleri ve bekleyen sayısıyla gösteriyor', async ({
   page,
   api: _api,
@@ -55,4 +45,21 @@ test('teslim noktaları sayfası 3 noktayı saatleri ve bekleyen sayısıyla gö
   await expect(page.getByText('Her gün, 24 saat')).toBeVisible();
   await expect(cards.filter({ hasText: 'Ana Giriş Güvenlik Noktası' })).toContainText('6 eşya');
   expect(consoleErrors).toEqual([]);
+});
+
+test.describe('görevli girişi', () => {
+  test.skip(live, 'Canlı modda gerçek şifre kullanılmaz');
+  test('yanlış bilgide hata gösteriyor, şifre alanı gizli', async ({ page, api: _api }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Görevli girişi' }).click();
+    await expect(page).toHaveURL(/#\/giris$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Görevli girişi');
+    await expect(page.getByLabel('Şifre')).toHaveAttribute('type', 'password');
+    await page.getByRole('button', { name: 'Giriş yap' }).click();
+    await expect(page.getByRole('alert')).toHaveText('E-posta ve şifre gerekli.');
+    await page.getByLabel('E-posta').fill('gorevli@example.test');
+    await page.getByLabel('Şifre').fill('yanlis-sifre-123');
+    await page.getByRole('button', { name: 'Giriş yap' }).click();
+    await expect(page.getByRole('alert')).toHaveText('E-posta ya da şifre hatalı.');
+  });
 });
