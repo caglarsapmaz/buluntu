@@ -1,5 +1,5 @@
 -- Buluntu · Sprint 3 doğrulama sorgusu (salt okunur)
--- 004 + 005 + seed_sprint3 + 006 sonrası SQL Editor'da çalıştır; her satır GEÇTİ olmalı.
+-- 004 + 005 + seed_sprint3 + 006 + 007 sonrası SQL Editor'da çalıştır; her satır GEÇTİ olmalı.
 
 with kontroller (sira, kontrol, beklenen, gercek) as (
   values
@@ -21,7 +21,7 @@ with kontroller (sira, kontrol, beklenen, gercek) as (
   (7, 'v_esya_detay nokta adı dolu satır = noktası olan eşya',
       (select count(*)::text from esya where teslim_noktasi_id is not null),
       (select count(*)::text from v_esya_detay where nokta_adi is not null)),
-  (8, 'security_invoker açık View sayısı', '4',
+  (8, 'security_invoker açık View sayısı', '6',
       (select count(*)::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
         where n.nspname = 'public' and c.relkind = 'v'
           and 'security_invoker=true' = any (c.reloptions))),
@@ -33,7 +33,32 @@ with kontroller (sira, kontrol, beklenen, gercek) as (
       (select relrowsecurity::text from pg_class where oid = 'public.gorevli'::regclass)),
   (11, 'is_gorevli() security definer ve search_path sabit', 'true',
       (select (prosecdef and proconfig is not null)::text from pg_proc
-        where oid = 'public.is_gorevli'::regproc))
+        where oid = 'public.is_gorevli'::regproc)),
+  (12, 'anon''a açık yazma politikası', '0',
+      (select count(*)::text from pg_policies
+        where schemaname = 'public' and cmd <> 'SELECT' and 'anon' = any (roles))),
+  (13, 'Görevli yazma politikası (esya 3, teslim 2, bildirim 1, talep 1)', '7',
+      (select count(*)::text from pg_policies
+        where schemaname = 'public' and cmd <> 'SELECT'
+          and tablename in ('esya', 'teslim', 'bildirim', 'sahiplik_talebi'))),
+  (14, 'bildirim ve sahiplik_talebi RLS açık', '2',
+      (select count(*)::text from pg_class
+        where oid in ('public.bildirim'::regclass, 'public.sahiplik_talebi'::regclass)
+          and relrowsecurity)),
+  (15, 'anon bildirim / talep tablosunu okuyamaz', 'false',
+      (select (has_table_privilege('anon', 'public.bildirim', 'select')
+            or has_table_privilege('anon', 'public.sahiplik_talebi', 'select'))::text)),
+  (16, 'Başvuru fonksiyonları security definer', '2',
+      (select count(*)::text from pg_proc
+        where oid in ('public.bildirim_gonder'::regproc, 'public.talep_gonder'::regproc)
+          and prosecdef)),
+  (17, 'Görevli fonksiyonları security invoker', '2',
+      (select count(*)::text from pg_proc
+        where oid in ('public.bildirim_onayla'::regproc, 'public.teslim_et'::regproc)
+          and not prosecdef)),
+  (18, 'Teslim tutarlılık tetikleyicisi', '1',
+      (select count(*)::text from pg_trigger
+        where tgrelid = 'public.esya'::regclass and tgname = 'esya_teslim_tutarlilik'))
 )
 select sira, kontrol, beklenen, gercek,
        case when beklenen = gercek then 'GEÇTİ' else 'KALDI' end as sonuc

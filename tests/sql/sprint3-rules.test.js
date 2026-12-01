@@ -26,7 +26,7 @@ const insertEsya = (cols) => `
 describe('Sprint 3 · CHECK kuralları (004)', () => {
   it('sprint3_checks.sql: tüm kontroller geçiyor', async () => {
     const { rows } = await db.query(readSql('tests/sprint3_checks.sql'));
-    expect(rows).toHaveLength(11);
+    expect(rows).toHaveLength(18);
     expect(rows.filter((r) => r.sonuc !== 'GEÇTİ')).toEqual([]);
   });
 

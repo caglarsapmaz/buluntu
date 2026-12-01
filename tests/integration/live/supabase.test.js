@@ -117,4 +117,49 @@ describe.skipIf(!configured)('canlı Supabase (anon / publishable key)', () => {
     expect(error.code).toBe('42501');
     expect(await countOf('teslim_noktasi')).toBe(3);
   });
+
+  // Aşağıdaki denemelerin hepsi reddedilmeli; canlı veritabanında kayıt bırakmaz.
+  it("Sprint 3: anon başvuru ve talep tablolarını / panel View'larını okuyamıyor", async () => {
+    for (const table of [
+      'bildirim',
+      'sahiplik_talebi',
+      'v_bildirim_detay',
+      'v_talep_detay',
+      'gorevli',
+    ]) {
+      const { error } = await db.from(table).select('*').limit(1);
+      expect(error, table).not.toBeNull();
+      expect(error.code, table).toBe('42501');
+    }
+  });
+
+  it('Sprint 3: geçersiz başvuru ve talep reddediliyor', async () => {
+    const kayip = await db.rpc('bildirim_gonder', {
+      p_tur: 'kayip',
+      p_baslik: 'Canlı test',
+      p_kategori_id: 1,
+      p_yer_id: 1,
+      p_olay_tarihi: '2026-11-01',
+    });
+    expect(kayip.error?.message).toMatch(/e-posta gerekli/);
+    const { data: araniyor } = await db
+      .from('v_esya_detay')
+      .select('id')
+      .eq('durum', 'araniyor')
+      .limit(1);
+    const talep = await db.rpc('talep_gonder', {
+      p_esya_id: araniyor[0].id,
+      p_eposta: 'canli-test@example.test',
+      p_aciklama: 'Bu talep reddedilmeli',
+    });
+    expect(talep.error?.message).toMatch(/teslim beklemiyor/);
+  });
+
+  it('Sprint 3: anon teslim edemiyor ve başvuru onaylayamıyor', async () => {
+    const teslim = await db.rpc('teslim_et', { p_esya_id: 1 });
+    expect(teslim.error).not.toBeNull();
+    const onay = await db.rpc('bildirim_onayla', { p_bildirim_id: 1 });
+    expect(onay.error).not.toBeNull();
+    expect(await countOf('teslim')).toBe(8);
+  });
 });
