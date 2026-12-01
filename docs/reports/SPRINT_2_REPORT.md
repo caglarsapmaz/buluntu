@@ -7,12 +7,16 @@ responsive listeleme ekranlarında göstermek.
 > **Durum notu:** Sprint 2 de **2 Aralık 2026'da telafi çalışması** olarak, Sprint 1 ile aynı gün
 > yapıldı. Tek kişilik çalışma hocanın onayına sunulmuştur.
 >
-> ⚠️ TASLAK — `[BEKLİYOR]` işaretli yerler Supabase/Jira kurulumu sonrası doldurulacak.
+> ⚠️ TASLAK — Supabase doğrulaması 2 Aralık 2026'da yapıldı ve işlendi. Kalan `[BEKLİYOR]`
+> yerler (Jira kodları, ekran görüntüleri) Jira kurulumu ve ekran görüntüleri sonrası doldurulacak.
 
 ## 1. Sprint hedefi tuttu mu?
 
-**Kısmen — [BEKLİYOR].** Sorgular, View'lar ve ekranlar tamam; yerel PostgreSQL ve mock API ile
-test edildi. Gerçek Supabase verisiyle uçtan uca doğrulama bekleniyor.
+**Evet (teknik hedef), 2 Aralık 2026'da canlı doğrulandı.** 003 View'ları Supabase'de
+çalıştırıldı; `sprint2_checks.sql` 7/7 GEÇTİ (3 View, hepsi `security_invoker=true`). Q01–Q05
+SQL Editor'da çalıştı ve çıktıları yerel PGlite ile aynı (`docs/database/query-results-supabase.md`).
+Ekranlar gerçek Supabase verisiyle E2E'den geçti: 30 test geçti, 2'si (bağlantı hatası senaryosu,
+yalnızca mock modda üretilebilir) bilerek atlandı. Süreç tarafı (Jira, daily) henüz eksik.
 
 ## 2. Biten işler
 
@@ -29,15 +33,17 @@ test edildi. Gerçek Supabase verisiyle uçtan uca doğrulama bekleniyor.
 
 ## 3. Bitmeyen işler ve nedeni
 
-- Sorguların Supabase SQL Editor'da çalıştırılıp ekran görüntüsünün alınması — Supabase bekleniyor.
-- Gerçek veriyle ekran görüntüleri ve `E2E_LIVE=1` testi — aynı neden.
+- SQL Editor sonuçlarının ve gerçek veriyle ekranların ekran görüntüleri — henüz alınmadı.
+- Jira panosu — site henüz açılmadı.
 
 ## 4. Demo
 
 Otomatik test sonuçları (2 Aralık 2026, yerel): unit + mock entegrasyon 40/40,
 SQL (PGlite) 25/25, Playwright E2E 32/32 (masaüstü 1440 px + mobil 390 px).
-`[BEKLİYOR]` gerçek Supabase verisiyle: liste, arama, filtre, detay, teslim kayıtları, mobil,
-SQL Editor sonuçları, Jira Sprint 2 panosu.
+Canlı (2 Aralık 2026, gerçek Supabase): `sprint2_checks.sql` 7/7, Q01–Q05 çıktıları
+(`docs/database/query-results-supabase.md`), `test:live` 6/6, `E2E_LIVE=1` E2E 30 geçti / 2 atlandı:
+liste, arama, filtre, sıralama, detay, teslim kayıtları ve mobil senaryolar gerçek veriyle geçti.
+`[BEKLİYOR]` ekran görüntüleri ve Jira Sprint 2 panosu.
 
 ## 5. Veritabanında ne değişti? (SQL)
 

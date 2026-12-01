@@ -14,12 +14,12 @@ aracılığıyla okunur.
 
 ## Durum
 
-| Sprint | Hedef | Durum |
-| --- | --- | --- |
-| 1 · Temel | 4 tablo, örnek veri, Supabase bağlantısı | Kod ve SQL hazır, yerelde test edildi · **Supabase'de doğrulama bekliyor** |
-| 2 · Görmek | JOIN sorguları, View'lar, listeleme ekranları | Kod ve SQL hazır, yerelde test edildi · **Supabase'de doğrulama bekliyor** |
-| 3 · Değiştirmek | CHECK, Auth, ekle/güncelle/sil | Planlandı |
-| 4 · Parlatmak | Rapor ekranı, Q06–Q08, deployment, demo | Planlandı |
+| Sprint          | Hedef                                         | Durum                                                                  |
+| --------------- | --------------------------------------------- | ---------------------------------------------------------------------- |
+| 1 · Temel       | 4 tablo, örnek veri, Supabase bağlantısı      | Supabase'de çalıştırıldı ve doğrulandı (2 Aralık 2026) · Jira bekliyor |
+| 2 · Görmek      | JOIN sorguları, View'lar, listeleme ekranları | Supabase'de çalıştırıldı ve doğrulandı (2 Aralık 2026) · Jira bekliyor |
+| 3 · Değiştirmek | CHECK, Auth, ekle/güncelle/sil                | Planlandı                                                              |
+| 4 · Parlatmak   | Rapor ekranı, Q06–Q08, deployment, demo       | Planlandı                                                              |
 
 Ayrıntı: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) ·
 gereksinimler: [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md)
@@ -49,9 +49,9 @@ npm run dev                  # http://localhost:5190
 
 ### Ortam değişkenleri
 
-| Değişken | Nereden |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Supabase → Connect / Project Settings → Data API |
+| Değişken                        | Nereden                                                     |
+| ------------------------------- | ----------------------------------------------------------- |
+| `VITE_SUPABASE_URL`             | Supabase → Connect / Project Settings → Data API            |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys (`sb_publishable_…`) |
 
 Publishable key tarayıcıda görünür; güvenliği PostgreSQL yetkileri ve RLS sağlar.
@@ -59,14 +59,14 @@ Publishable key tarayıcıda görünür; güvenliği PostgreSQL yetkileri ve RLS
 
 ## Komutlar
 
-| Komut | |
-| --- | --- |
-| `npm run dev` · `npm run build` · `npm run preview` | Geliştirme / üretim paketi / önizleme |
-| `npm run lint` · `npm run format:check` | Kod kalitesi |
-| `npm test` | Unit + mock entegrasyon + SQL (PGlite) |
-| `npm run test:e2e` | Playwright, masaüstü + mobil (mock API) |
-| `npm run test:live` · `E2E_LIVE=1 npm run test:e2e` | Gerçek Supabase'e karşı |
-| `npm run check` | Hepsi bir arada |
+| Komut                                               |                                         |
+| --------------------------------------------------- | --------------------------------------- |
+| `npm run dev` · `npm run build` · `npm run preview` | Geliştirme / üretim paketi / önizleme   |
+| `npm run lint` · `npm run format:check`             | Kod kalitesi                            |
+| `npm test`                                          | Unit + mock entegrasyon + SQL (PGlite)  |
+| `npm run test:e2e`                                  | Playwright, masaüstü + mobil (mock API) |
+| `npm run test:live` · `E2E_LIVE=1 npm run test:e2e` | Gerçek Supabase'e karşı                 |
+| `npm run check`                                     | Hepsi bir arada                         |
 
 Son sonuçlar: [`docs/handover/TEST_RESULTS.md`](docs/handover/TEST_RESULTS.md).
 

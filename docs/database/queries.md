@@ -8,8 +8,8 @@ Q06–Q08 Sprint 4 backlog'unda.
 - **Yerel:** Sorgular `migrations` + `seed.sql` üzerinde PGlite (gerçek PostgreSQL, WASM) ile
   çalıştırıldı ve `tests/sql/sprint2-queries.test.js` ile doğrulandı. Çıktılar:
   [`query-results-local.md`](query-results-local.md).
-- **Supabase:** SQL Editor'da çalıştırma sonucu ve ekran görüntüsü — _kullanıcı işlemi bekliyor_
-  (bkz. `docs/handover/MANUAL_STEPS.md`).
+- **Supabase:** 2 Aralık 2026'da SQL Editor'da çalıştırıldı; çıktılar yerelle aynı:
+  [`query-results-supabase.md`](query-results-supabase.md). Ekran görüntüsü henüz alınmadı.
 
 | No  | Konu                   | Dosya                                                         | Durum              |
 | --- | ---------------------- | ------------------------------------------------------------- | ------------------ |

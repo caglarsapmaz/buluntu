@@ -2,13 +2,13 @@
 
 Öncelik sırasıyla. 👤 = kullanıcı işlemi.
 
-1. 👤 Supabase projesi → SQL Editor'da 001, 002, seed, sprint1_checks, 003, sprint2_checks, Q01–Q05
-2. 👤 `.env.local` (veya değerleri Claude'a ver)
-3. `npm run test:live` → 6/6 · `E2E_LIVE=1 npm run test:e2e`
-4. Gerçek veriyle ekran görüntüleri → `docs/screenshots/sprint-1`, `sprint-2` (Playwright)
-5. `docs/database/query-results-supabase.md` — kullanıcının SQL Editor çıktılarıyla
-6. 👤 Jira: site, issue'lar (CSV), Sprint 1–2 gerçek tarihle, `issue-mapping.md`
-7. Raporlardaki `[BEKLİYOR]` alanları → REQUIREMENTS/PROJECT_STATUS güncelle
-8. Tag: `v0.1.0-sprint1`, `v0.2.0-sprint2` (yalnızca canlı doğrulamadan sonra)
-9. 👤 onayıyla GitHub repo + push
-10. Sprint 3 başlangıcı: REF-T24 CHECK migration → REF-T22 Auth (`gorevli` tablosu) → REF-T27 `teslim_et` RPC
+1. Gerçek veriyle ekran görüntüleri → `docs/screenshots/sprint-1`, `sprint-2` (Playwright, canlı)
+2. 👤 " 2" ekli takip edilmeyen kopya dosyalar: silinsin mi? (sonra `npm run check` tam yeşil)
+3. 👤 Jira: site, issue'lar (CSV), Sprint 1–2 gerçek tarihle, `issue-mapping.md`
+4. Raporlardaki kalan `[BEKLİYOR]` alanları (Jira kodları, ekran görüntüleri)
+5. Tag: `v0.1.0-sprint1`, `v0.2.0-sprint2` (canlı doğrulama yapıldı; kullanıcı onayıyla)
+6. 👤 onayıyla GitHub repo + push
+7. Sprint 3 başlangıcı: REF-T24 CHECK migration → REF-T22 Auth (`gorevli` tablosu) → REF-T27 `teslim_et` RPC
+
+Bitti (2 Aralık 2026): Supabase projesi + 001/002/seed/003 + doğrulama SQL'leri + Q01–Q05 ·
+`.env.local` · `test:live` 6/6 · canlı E2E · `query-results-supabase.md`.

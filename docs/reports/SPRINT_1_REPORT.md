@@ -9,13 +9,17 @@ uygulamanın gerçek veritabanından veri okuyabildiğini kanıtlamak.
 > **2 Aralık 2026'da telafi çalışması** olarak yapıldı. Ekip tek kişiden oluşuyor; bu uyarlama
 > öğretim görevlisinin onayına sunulmuştur, henüz onaylanmamıştır.
 >
-> ⚠️ TASLAK — `[BEKLİYOR]` işaretli yerler Supabase/Jira kurulumu sonrası doldurulacak.
+> ⚠️ TASLAK — Supabase doğrulaması 2 Aralık 2026'da yapıldı ve işlendi. Kalan `[BEKLİYOR]`
+> yerler (Jira kodları, ekran görüntüleri) Jira kurulumu ve ekran görüntüleri sonrası doldurulacak.
 
 ## 1. Sprint hedefi tuttu mu?
 
-**Kısmen — [BEKLİYOR].** Şema, RLS, örnek veri ve uygulama bağlantı kodu hazır ve yerelde
-(PostgreSQL/PGlite) test edildi. Gerçek Supabase projesinde çalıştırma ve uygulamadan ilk satırı
-okuma, Supabase hesabı açıldıktan sonra doğrulanacak.
+**Evet (teknik hedef), 2 Aralık 2026'da canlı doğrulandı.** Supabase'de `buluntu` projesi
+(Frankfurt, `eu-central-1`) açıldı; 001 şema, 002 RLS ve seed SQL Editor'da hatasız çalıştı.
+`sprint1_checks.sql` 15/15 GEÇTİ: 4 tablo, 46 satır, 3 FK, 4 tabloda RLS, anon'un yazma yetkisi
+yok. Uygulama publishable key ile gerçek veritabanından okuyor: `npm run test:live` 6/6, canlı
+E2E 30 geçti / 2 bilerek atlandı (bkz. `docs/handover/TEST_RESULTS.md`).
+Süreç tarafı (Jira, daily) henüz eksik; bkz. madde 3.
 
 ## 2. Biten işler (Jira kodlarıyla)
 
@@ -28,18 +32,22 @@ okuma, Supabase hesabı açıldıktan sonra doğrulanacak.
 - RLS + salt okunur yetkiler — erken güvenlik (REF-T02)
 - Sprint 1 doğrulama sorgusu, 15 kontrol (REF-T03)
 - Proje iskeleti: Vite, ESLint, Prettier, Vitest, Playwright (REF-T05)
+- Supabase projesi `buluntu` + migration'lar + seed (REF-T01) — 2 Aralık 2026
+- Canlı bağlantı + yetki testi, 6/6 (REF-T04) — 2 Aralık 2026
 
 ## 3. Bitmeyen işler ve nedeni
 
-- Supabase projesinin açılması ve migration'ların çalıştırılması (REF-T01) — hesap işlemi kullanıcıda.
-- Canlı bağlantı testi (REF-T04) — Supabase URL/anahtarı bekleniyor.
 - Jira panosu — site henüz açılmadı.
+- Supabase Table Editor ekran görüntüsü — henüz alınmadı.
 - REF-US1 story'si plan gereği Sprint 2'ye devrediyor.
 
 ## 4. Demo
 
 - ER diyagramı: `docs/database/er-diagram.png`
-- `[BEKLİYOR]` Supabase Table Editor (4 tablo), `sprint1_checks.sql` sonucu, uygulamadan ilk okuma.
+- `sprint1_checks.sql` Supabase SQL Editor sonucu: 15/15 GEÇTİ (`docs/handover/TEST_RESULTS.md`).
+- Uygulamadan ilk okuma: `test:live` "en az bir gerçek satır okunuyor" ✅; canlı E2E'de ana sayfa
+  24 kaydı gerçek Supabase'den listeledi ✅.
+- `[BEKLİYOR]` Supabase Table Editor (4 tablo) ve SQL Editor ekran görüntüleri.
 
 ## 5. Veritabanında ne değişti? (SQL)
 

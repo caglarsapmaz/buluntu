@@ -148,4 +148,5 @@ Sprint 3'te Supabase Auth ile yalnızca yetkili görevlinin yazabildiği politik
 ## Sorgular
 
 Ayrıntılı açıklama ve gerçek çıktılar: [`queries.md`](queries.md).
-Yerel (PGlite) çalıştırma çıktısı: [`query-results-local.md`](query-results-local.md).
+Yerel (PGlite) çalıştırma çıktısı: [`query-results-local.md`](query-results-local.md) ·
+Supabase SQL Editor çıktısı: [`query-results-supabase.md`](query-results-supabase.md).

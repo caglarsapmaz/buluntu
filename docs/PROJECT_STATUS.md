@@ -1,43 +1,54 @@
 # Proje durumu
 
-_Son güncelleme: 2 Aralık 2026, 00:40_
+_Son güncelleme: 2 Aralık 2026, 01:15_
 
 ## Özet
-Sprint 1 ve 2'nin bütün kod, SQL, test ve dokümanları hazır; yerelde doğrulandı.
-**Supabase ve Jira hesapları açılmadığı için hiçbir sprint "bitti" olarak işaretlenmedi.**
 
-## Tamamlanan (yerelde doğrulandı)
+Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de canlı doğrulandı**
+(2 Aralık 2026). Jira ve daily kurulmadığı için sprintler süreç açısından henüz "bitti" değil.
+
+## Tamamlanan
+
 - Proje iskeleti: Vite 8.4, supabase-js 2.120, Vitest 5.1, Playwright 1.65, ESLint 10, Prettier 3.10
 - SQL: 001 şema, 002 RLS, 003 View'lar, seed (46 satır), doğrulama SQL'leri, Q01–Q05
 - Uygulama: eşya listesi, arama/filtre/sıralama, detay penceresi, istatistikler, teslim kayıtları,
   hakkında, yükleniyor/boş/hata durumları, responsive
-- Testler: lint ✅ · format ✅ · unit+mock 40/40 · SQL 25/25 · build ✅ · E2E 32/32
-- ER diyagramı (SVG/PNG/Mermaid), veri sözlüğü, sorgu belgeleri, SQL çalışma rehberi
-- Jira rehberi, backlog (MD + CSV), sprint planı, daily form rehberi, Sprint 1–2 rapor taslakları
+- **Supabase projesi `buluntu`** (Frankfurt `eu-central-1`, Free plan): 001 → 002 → seed →
+  sprint1_checks **15/15** → 003 → sprint2_checks **7/7** → Q01–Q05 (çıktılar yerelle aynı)
+- `.env.local` (URL + publishable key; Git dışında)
+- Testler: `test:live` **6/6** · canlı E2E **30 geçti, 2 bilerek atlandı** · unit+mock+SQL 65/65 ·
+  lint ✅ · build ✅
+- ER diyagramı, veri sözlüğü, sorgu belgeleri (`query-results-local.md`,
+  `query-results-supabase.md`), SQL çalışma rehberi, Jira rehberi, backlog, sprint planı, daily
+  rehberi, Sprint 1–2 raporları (Supabase kısmı işlendi)
 
 ## Devam eden
-- Yok (kullanıcı işlemi bekleniyor)
+
+- Yok
 
 ## Bekleyen
-| İş | Durum |
-| --- | --- |
-| Supabase projesi + migration'lar | 👤 Kullanıcı işlemi bekliyor |
-| `.env.local` + `npm run test:live` | 👤 → sonra Claude |
-| Gerçek veriyle ekran görüntüleri | Supabase sonrası (Claude, Playwright) |
-| Jira sitesi, issue'lar, sprintler | 👤 |
-| Daily formu | 👤 |
-| Raporlardaki `[BEKLİYOR]` alanları | Supabase + Jira sonrası |
-| GitHub repo + push | Kullanıcı onayı bekliyor |
-| Sprint 1 / 2 tag'leri | Canlı doğrulamadan sonra |
+
+| İş                                                                         | Durum                                                            |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Gerçek veriyle ekran görüntüleri                                           | Claude (Playwright) — sıradaki                                   |
+| Jira sitesi, issue'lar, sprintler                                          | 👤                                                               |
+| Daily formu                                                                | 👤                                                               |
+| Raporlardaki kalan `[BEKLİYOR]` alanları (Jira kodları, ekran görüntüleri) | Jira + ekran görüntüsü sonrası                                   |
+| " 2" ekli takip edilmeyen kopya dosyalar                                   | 👤 karar bekliyor (silinsin mi?)                                 |
+| `npm run check` tam yeşil                                                  | " 2" kopyalar ve `NEXT_SESSION_PROMPT.md` format uyarısı veriyor |
+| GitHub repo + push                                                         | Kullanıcı onayı bekliyor                                         |
+| Sprint 1 / 2 tag'leri                                                      | Kullanıcı onayıyla                                               |
 
 ## Gerçek test sonuçları
+
 `docs/handover/TEST_RESULTS.md`
 
 ## Engeller
-1. Supabase hesabı/proje yok → canlı doğrulama yapılamıyor.
-2. Hocanın e-postası bilinmiyor → davetler yapılamıyor.
-3. Tek kişilik ekip için hoca onayı yok.
+
+1. Hocanın e-postası bilinmiyor → davetler yapılamıyor.
+2. Tek kişilik ekip için hoca onayı yok.
 
 ## Sıradaki adım
-Kullanıcı Supabase'i açıp `.env.local` verince: `npm run test:live` → `E2E_LIVE=1 npm run test:e2e`
-→ ekran görüntüleri → raporları güncelle → `v0.1.0-sprint1`, `v0.2.0-sprint2` tag'leri.
+
+Gerçek veriyle ekran görüntüleri (`docs/screenshots/sprint-1`, `sprint-2`) → kopya dosyalar
+hakkında kullanıcı kararı → Jira kurulumu (👤).
