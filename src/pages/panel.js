@@ -10,7 +10,7 @@ import {
 import { pageHero } from '../components/hero.js';
 import { errorState, loadingState } from '../components/states.js';
 import { statusBadge } from '../components/statusBadge.js';
-import { getSession, isGorevli } from '../services/auth.service.js';
+import { getSession, isGorevli, signOut } from '../services/auth.service.js';
 import { formatBildirimNo, formatTalepNo } from '../services/basvuru.service.js';
 import { listEsya } from '../services/esya.service.js';
 import { listKategori } from '../services/kategori.service.js';
@@ -32,12 +32,31 @@ import { toUserMessage } from '../utils/errors.js';
 import { bildirimLabel, formatDate, formatDateTime, formatKayitNo } from '../utils/format.js';
 
 export async function mount(root) {
+  // Oturum ve görevli yetkisi doğrulanınca görünür.
+  const logout = h(
+    'button',
+    {
+      type: 'button',
+      class: 'button button--secondary button--small panel-logout',
+      hidden: true,
+      onclick: async (e) => {
+        e.currentTarget.disabled = true;
+        try {
+          await signOut();
+        } finally {
+          location.hash = '#/giris';
+        }
+      },
+    },
+    'Çıkış yap'
+  );
   const body = h('div', { class: 'page-body' }, h('div', { class: 'box' }, loadingState()));
   const flash = h('p', { class: 'notice notice--success', role: 'status', hidden: true });
   root.replaceChildren(
     pageHero({
       title: 'Görevli paneli',
       lead: 'Bekleyen başvuruları onayla, sahiplik taleplerini sonuçlandır, masaya getirilen eşyaları kaydet ve teslim et.',
+      children: logout,
     }),
     flash,
     body
@@ -55,6 +74,7 @@ export async function mount(root) {
       if (!(await isGorevli())) {
         return body.replaceChildren(gate('Bu hesabın görevli yetkisi yok.'));
       }
+      logout.hidden = false;
       const [bildirimler, talepler, items, kategoriler, yerler, noktalar] = await Promise.all([
         listBekleyenBildirim(),
         listBekleyenTalep(),

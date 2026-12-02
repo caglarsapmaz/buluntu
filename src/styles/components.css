@@ -1183,3 +1183,8 @@ select.input {
   gap: var(--s-2);
   margin-top: var(--s-3);
 }
+
+.panel-logout {
+  justify-self: start;
+  margin-top: var(--s-2);
+}
