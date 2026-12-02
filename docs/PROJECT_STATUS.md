@@ -57,7 +57,7 @@ Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de c
 
 ## Engeller
 
-1. Hocanın e-postası bilinmiyor → davetler yapılamıyor.
+1. ~~Hocanın e-postası bilinmiyor~~ → 2 Aralık 2026'da Jira'ya davet edildi (Member).
 2. Tek kişilik ekip için hoca onayı yok.
 
 ## Sıradaki adım

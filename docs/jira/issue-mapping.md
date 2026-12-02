@@ -51,3 +51,6 @@ Sprint 3–4 işleri henüz Jira'ya girilmedi.
 
 Not: Jira kayıtları 2 Aralık 13:23'te girildi; iş aynı gün 00:05–02:45 arasında yapılmıştı.
 Jira'ya geçmiş saat girilmedi.
+
+Öğretim görevlisi 2 Aralık 2026'da Jira sitesine eklendi; Buluntu projesinde rolü **Member**
+(e-posta adresi repoya yazılmaz).

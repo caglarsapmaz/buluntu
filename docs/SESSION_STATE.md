@@ -12,7 +12,7 @@ _Son oturum: 2 Aralık 2026, 00:45–02:45_
   `NEXT_SESSION_PROMPT.md` yüzünden uyarı veriyor (D16)
 - **Onay bekleyen:** Görevli hesabı daveti; GitHub repo + push; Vercel
 - **Kullanıcıdan beklenen:** Sohbette paylaşılan görevli şifresini değiştirmek; veritabanı şifresinin
-  parola yöneticisine kaydı; hocanın e-postası; Jira sitesi
+  parola yöneticisine kaydı; Jira sitesi
 - **Not:** Supabase organizasyonundaki diğer proje `son-bilet`; dokunulmadı. Dev sunucusu
   (`npm run dev`) açıkken Playwright çalışmaz (Vite 8 command-lock) — testten önce kapat.
 - **Sonraki görev:** TASK_QUEUE.md #1
