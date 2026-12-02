@@ -3,15 +3,40 @@
 Jira'da issue oluşturdukça sağ kolonu doldur. Daily ve haftalık raporlarda **yalnızca gerçek
 Jira kodları** kullanılır; `REF-…` kodları rapora yazılmaz.
 
-| Geçici ref        | Tür      | Başlık                         | Jira kodu |
-| ----------------- | -------- | ------------------------------ | --------- |
-| REF-E1            | Epic     | Veritabanı ve Proje Altyapısı  |           |
-| REF-E2            | Epic     | Eşya Keşfi ve Listeleme        |           |
-| REF-E3            | Epic     | Eşya ve Teslim Yönetimi        |           |
-| REF-E4            | Epic     | Raporlama ve Final Teslim      |           |
-| REF-US0           | Story    | Güvenli eşya veritabanı        |           |
-| REF-US1           | Story    | Bulunan eşyaları görmek        |           |
-| REF-US2           | Story    | Eşyaları aramak ve filtrelemek |           |
-| REF-US3           | Story    | Teslim kayıtlarını görmek      |           |
-| REF-US4           | Story    | Durum özetini görmek           |           |
-| REF-T01 … REF-T21 | Sub-task | bkz. backlog.md                |           |
+| Geçici ref | Tür      | Başlık                         | Jira kodu |
+| ---------- | -------- | ------------------------------ | --------- |
+| REF-E1     | Epic     | Veritabanı ve Proje Altyapısı  | BLT-5     |
+| REF-E2     | Epic     | Eşya Keşfi ve Listeleme        | BLT-6     |
+| REF-E3     | Epic     | Eşya ve Teslim Yönetimi        |           |
+| REF-E4     | Epic     | Raporlama ve Final Teslim      |           |
+| REF-US0    | Story    | Güvenli eşya veritabanı        | BLT-7     |
+| REF-US1    | Story    | Bulunan eşyaları görmek        | BLT-13    |
+| REF-US2    | Story    | Eşyaları aramak ve filtrelemek | BLT-21    |
+| REF-US3    | Story    | Teslim kayıtlarını görmek      | BLT-25    |
+| REF-US4    | Story    | Durum özetini görmek           | BLT-29    |
+| REF-T01    | Sub-task | bkz. backlog.md                | BLT-8     |
+| REF-T02    | Sub-task | bkz. backlog.md                | BLT-9     |
+| REF-T03    | Sub-task | bkz. backlog.md                | BLT-10    |
+| REF-T04    | Sub-task | bkz. backlog.md                | BLT-11    |
+| REF-T05    | Sub-task | bkz. backlog.md                | BLT-12    |
+| REF-T06    | Sub-task | bkz. backlog.md                | BLT-14    |
+| REF-T07    | Sub-task | bkz. backlog.md                | BLT-15    |
+| REF-T08    | Sub-task | bkz. backlog.md                | BLT-16    |
+| REF-T09    | Sub-task | bkz. backlog.md                | BLT-17    |
+| REF-T10    | Sub-task | bkz. backlog.md                | BLT-18    |
+| REF-T11    | Sub-task | bkz. backlog.md                | BLT-19    |
+| REF-T12    | Sub-task | bkz. backlog.md                | BLT-20    |
+| REF-T13    | Sub-task | bkz. backlog.md                | BLT-22    |
+| REF-T14    | Sub-task | bkz. backlog.md                | BLT-23    |
+| REF-T15    | Sub-task | bkz. backlog.md                | BLT-24    |
+| REF-T16    | Sub-task | bkz. backlog.md                | BLT-26    |
+| REF-T17    | Sub-task | bkz. backlog.md                | BLT-27    |
+| REF-T18    | Sub-task | bkz. backlog.md                | BLT-28    |
+| REF-T19    | Sub-task | bkz. backlog.md                | BLT-30    |
+| REF-T20    | Sub-task | bkz. backlog.md                | BLT-31    |
+| REF-T21    | Sub-task | bkz. backlog.md                | BLT-32    |
+
+Jira: `buluntu.atlassian.net`, proje **Buluntu (BLT)** (ekip tarafından yönetilen Scrum). Şablonun
+örnek işleri ve "Sprint 0" kullanıcı onayıyla silindi. `BLT Sprint 1` ve `BLT Sprint 2` 2 Aralık 2026'da
+gerçek tarihle başlatılıp tamamlandı (telafi). US1 (BLT-13) Sprint 1'de bitmedi, Sprint 2'ye devretti.
+Sprint 3–4 işleri henüz Jira'ya girilmedi.
