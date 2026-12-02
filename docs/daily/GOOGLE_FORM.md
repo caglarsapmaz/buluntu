@@ -5,8 +5,9 @@
 
 ## Form: "Daily Raporu — Buluntu"
 
-> **Durum (2 Aralık 2026):** Form kullanıcının Google hesabında oluşturuldu (6 soru, hepsi zorunlu).
-> Henüz **Yayınla** düğmesine basılmadı; yanıt toplamak için kullanıcı yayınlamalı.
+> **Durum (2 Aralık 2026):** Form `caglarsapmaz43@gmail.com` hesabında oluşturuldu ve yayınlandı
+> (6 soru, hepsi zorunlu; bağlantıya sahip olan herkes yanıt verebilir).
+> Katılımcı bağlantısı: https://docs.google.com/forms/d/e/1FAIpQLSeyPffu7x9VJz9yMCkkYXdGJ8ptPydfohJxvB847wVMy872jA/viewform
 
 forms.google.com → **Boş form** → başlık `Daily Raporu — Buluntu`.
 
