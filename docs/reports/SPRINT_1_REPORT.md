@@ -5,12 +5,13 @@
 **Sprint hedefi:** Dört ilişkisel tabloyu, örnek verileri ve Supabase bağlantısını oluşturarak
 uygulamanın gerçek veritabanından veri okuyabildiğini kanıtlamak.
 
-> **Durum notu:** Şehir dışında olduğum için Sprint 1 zamanında başlamadı. İşler
+> **Durum notu:** Önceki haftalarda COP31 nedeniyle şehir dışında olduğum için Sprint 1 zamanında
+> başlamadı. İşler
 > **2 Aralık 2026'da telafi çalışması** olarak yapıldı. Ekip tek kişiden oluşuyor; bu uyarlama
 > öğretim görevlisinin onayına sunulmuştur, henüz onaylanmamıştır.
 >
-> ⚠️ TASLAK — Supabase doğrulaması 2 Aralık 2026'da yapıldı ve işlendi. Kalan `[BEKLİYOR]`
-> yerler (Jira kodları, ekran görüntüleri) Jira kurulumu ve ekran görüntüleri sonrası doldurulacak.
+> ⚠️ TASLAK — Supabase doğrulaması 2 Aralık 2026'da yapıldı ve işlendi. Jira kodları işlendi. Kalan `[BEKLİYOR]` yer:
+> ekran görüntüleri.
 
 ## 1. Sprint hedefi tuttu mu?
 
@@ -19,27 +20,26 @@ uygulamanın gerçek veritabanından veri okuyabildiğini kanıtlamak.
 `sprint1_checks.sql` 15/15 GEÇTİ: 4 tablo, 46 satır, 3 FK, 4 tabloda RLS, anon'un yazma yetkisi
 yok. Uygulama publishable key ile gerçek veritabanından okuyor: `npm run test:live` 6/6, canlı
 E2E 30 geçti / 2 bilerek atlandı (bkz. `docs/handover/TEST_RESULTS.md`).
-Süreç tarafı (Jira, daily) henüz eksik; bkz. madde 3.
+Jira'da `BLT Sprint 1` 2 Aralık 2026'da açılıp kapatıldı; bu rapor Jira'da kart olarak (BLT-33) incelemeye gönderildi.
 
 ## 2. Biten işler (Jira kodlarıyla)
 
-`[BEKLİYOR: Jira kodları]` — geçici referanslarla:
+Jira: `BLT Sprint 1` (story BLT-7 ✓; BLT-13 kısmen, Sprint 2'ye devretti).
 
-- ER diyagramı (REF-T06)
-- 4 tablolu şema, PK/FK, UNIQUE, FK index'leri (REF-T07)
-- 46 satır kurgusal örnek veri, tekrar çalıştırılabilir (REF-T08)
-- Supabase JS bağlantı katmanı (REF-T09)
-- RLS + salt okunur yetkiler — erken güvenlik (REF-T02)
-- Sprint 1 doğrulama sorgusu, 15 kontrol (REF-T03)
-- Proje iskeleti: Vite, ESLint, Prettier, Vitest, Playwright (REF-T05)
-- Supabase projesi `buluntu` + migration'lar + seed (REF-T01) — 2 Aralık 2026
-- Canlı bağlantı + yetki testi, 6/6 (REF-T04) — 2 Aralık 2026
+- ER diyagramı (BLT-14)
+- 4 tablolu şema, PK/FK, UNIQUE, FK index'leri (BLT-15)
+- 46 satır kurgusal örnek veri, tekrar çalıştırılabilir (BLT-16)
+- Supabase JS bağlantı katmanı (BLT-17)
+- RLS + salt okunur yetkiler — erken güvenlik (BLT-9)
+- Sprint 1 doğrulama sorgusu, 15 kontrol (BLT-10)
+- Proje iskeleti: Vite, ESLint, Prettier, Vitest, Playwright (BLT-12)
+- Supabase projesi `buluntu` + migration'lar + seed (BLT-8) — 2 Aralık 2026
+- Canlı bağlantı + yetki testi, 6/6 (BLT-11) — 2 Aralık 2026
 
 ## 3. Bitmeyen işler ve nedeni
 
-- Jira panosu — site henüz açılmadı.
 - Supabase Table Editor ekran görüntüsü — henüz alınmadı.
-- REF-US1 story'si plan gereği Sprint 2'ye devrediyor.
+- BLT-13 story'si plan gereği Sprint 2'ye devrediyor.
 
 ## 4. Demo
 
@@ -78,7 +78,7 @@ create policy "Herkes eşyaları okuyabilir" on esya for select to anon, authent
 
 - **Devam:** Her SQL değişikliğini önce yerel testle doğrulamak; doğrulama sorgusunu SQL Editor'da da çalıştırmak.
 - **Bırak:** İşi sprint sonuna yığmak (bu sprintte olan buydu).
-- **Başla:** Her gün daily formunu doldurmak; Jira'yı gün içinde güncellemek.
+- **Başla:** Her gün daily'yi Jira'da kart olarak göndermek; Jira'yı gün içinde güncellemek.
 
 ## 7. Gelecek sprintin hedefi
 

@@ -36,9 +36,22 @@ Jira kodları** kullanılır; `REF-…` kodları rapora yazılmaz.
 | REF-T20    | Sub-task | bkz. backlog.md                | BLT-31    |
 | REF-T21    | Sub-task | bkz. backlog.md                | BLT-32    |
 
+## Raporlar (Jira kartı, İnceleme)
+
+| Kart                                     | Kod    |
+| ---------------------------------------- | ------ |
+| Sprint 1 Raporu (ek: SPRINT_1_REPORT.md) | BLT-33 |
+| Sprint 2 Raporu (ek: SPRINT_2_REPORT.md) | BLT-34 |
+| Daily Report — 2 Aralık 2026             | BLT-35 |
+
+Rapor göndermek = kartı açıp açıklamaya raporu yazmak, dosyayı eklemek ve **İnceleme**'ye taşımak.
+Hoca okuyunca Done'a alır.
+
 Jira: `buluntu.atlassian.net`, proje **Buluntu (BLT)** (ekip tarafından yönetilen Scrum). Şablonun
 örnek işleri ve "Sprint 0" kullanıcı onayıyla silindi. `BLT Sprint 1` ve `BLT Sprint 2` 2 Aralık 2026'da
-gerçek tarihle başlatılıp tamamlandı (telafi). US1 (BLT-13) Sprint 1'de bitmedi, Sprint 2'ye devretti.
+gerçek tarihle açıldı (telafi). Rapor kartları kapanmış sprinte eklenemediği için iki sprint kaydı
+silinip aynı gün yeniden kuruldu: Sprint 1 kapandı; Sprint 2 **aktif**, raporlar onun içinde
+İnceleme'de — hoca inceledikten sonra kapatılacak. US1 (BLT-13) Sprint 1'de bitmedi, Sprint 2'ye devretti.
 Sprint 3–4 işleri henüz Jira'ya girilmedi.
 
 ## Hocaya gösterilecek yerler (2 Aralık 2026)
