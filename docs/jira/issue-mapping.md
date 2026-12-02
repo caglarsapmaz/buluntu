@@ -40,3 +40,14 @@ Jira: `buluntu.atlassian.net`, proje **Buluntu (BLT)** (ekip tarafından yöneti
 örnek işleri ve "Sprint 0" kullanıcı onayıyla silindi. `BLT Sprint 1` ve `BLT Sprint 2` 2 Aralık 2026'da
 gerçek tarihle başlatılıp tamamlandı (telafi). US1 (BLT-13) Sprint 1'de bitmedi, Sprint 2'ye devretti.
 Sprint 3–4 işleri henüz Jira'ya girilmedi.
+
+## Hocaya gösterilecek yerler (2 Aralık 2026)
+
+- **Tüm işler:** `buluntu.atlassian.net` → Buluntu → Kapsam / Liste (BLT-5 … BLT-32)
+- **Raporlar → Sprint burndown grafiği:** Sprint seçiminde `BLT Sprint 1` ve `BLT Sprint 2`
+  (tarih 2–9 Aralık 2026, sprint hedefi görünür; işler aynı gün kapandığı için grafik tek adımda düşer)
+- **Raporlar → Hız raporu:** iki sprintin tamamlanan story puanları
+- **Zaman çizelgesi:** 2 epic ve altındaki story'ler
+
+Not: Jira kayıtları 2 Aralık 13:23'te girildi; iş aynı gün 00:05–02:45 arasında yapılmıştı.
+Jira'ya geçmiş saat girilmedi.

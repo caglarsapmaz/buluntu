@@ -5,6 +5,9 @@
 
 ## Form: "Daily Raporu — Buluntu"
 
+> **Durum (2 Aralık 2026):** Form kullanıcının Google hesabında oluşturuldu (6 soru, hepsi zorunlu).
+> Henüz **Yayınla** düğmesine basılmadı; yanıt toplamak için kullanıcı yayınlamalı.
+
 forms.google.com → **Boş form** → başlık `Daily Raporu — Buluntu`.
 
 | #   | Soru                     | Tür                                  | Zorunlu |
