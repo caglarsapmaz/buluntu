@@ -136,7 +136,9 @@ describe('Sprint 3 · görevli işlemleri', () => {
   });
 
   it('bildirim_onayla: bulunan → teslim_bekliyor + nokta; kayıp → araniyor; ikinci onay reddedilir', async () => {
-    const ids = (await db.query(`select id from bildirim where durum = 'beklemede' order by id`)).rows.map((r) => r.id);
+    const ids = (
+      await db.query(`select id from bildirim where durum = 'beklemede' order by id`)
+    ).rows.map((r) => r.id);
     const esyaIds = await asUser(db, GOREVLI, async () => {
       const out = [];
       for (const id of ids) out.push((await one('select bildirim_onayla($1) as id', [id])).id);
