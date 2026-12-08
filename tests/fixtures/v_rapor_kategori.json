@@ -1,0 +1,50 @@
+[
+  {
+    "kategori_id": 4,
+    "kategori": "Çanta ve cüzdan",
+    "toplam": 3,
+    "teslim_edilen": 2,
+    "teslim_orani": 66.7,
+    "ortalama_teslim_gun": 4
+  },
+  {
+    "kategori_id": 3,
+    "kategori": "Kırtasiye",
+    "toplam": 5,
+    "teslim_edilen": 2,
+    "teslim_orani": 40,
+    "ortalama_teslim_gun": 3
+  },
+  {
+    "kategori_id": 1,
+    "kategori": "Elektronik",
+    "toplam": 6,
+    "teslim_edilen": 2,
+    "teslim_orani": 33.3,
+    "ortalama_teslim_gun": 1.5
+  },
+  {
+    "kategori_id": 2,
+    "kategori": "Giyim ve aksesuar",
+    "toplam": 4,
+    "teslim_edilen": 1,
+    "teslim_orani": 25,
+    "ortalama_teslim_gun": 5
+  },
+  {
+    "kategori_id": 5,
+    "kategori": "Kişisel eşya",
+    "toplam": 4,
+    "teslim_edilen": 1,
+    "teslim_orani": 25,
+    "ortalama_teslim_gun": 2
+  },
+  {
+    "kategori_id": 6,
+    "kategori": "Diğer",
+    "toplam": 2,
+    "teslim_edilen": 0,
+    "teslim_orani": 0,
+    "ortalama_teslim_gun": null
+  }
+]

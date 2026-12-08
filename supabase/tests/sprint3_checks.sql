@@ -21,9 +21,11 @@ with kontroller (sira, kontrol, beklenen, gercek) as (
   (7, 'v_esya_detay nokta adı dolu satır = noktası olan eşya',
       (select count(*)::text from esya where teslim_noktasi_id is not null),
       (select count(*)::text from v_esya_detay where nokta_adi is not null)),
-  (8, 'security_invoker açık View sayısı', '6',
+  (8, 'Sprint 1–3 View''larında security_invoker açık', '6',
       (select count(*)::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
         where n.nspname = 'public' and c.relkind = 'v'
+          and c.relname in ('v_esya_detay', 'v_kategori_ozet', 'v_teslim_detay',
+                            'v_teslim_noktasi_ozet', 'v_bildirim_detay', 'v_talep_detay')
           and 'security_invoker=true' = any (c.reloptions))),
   (9, 'anon rolünün yazma yetkisi olan tablo sayısı', '0',
       (select count(distinct table_name)::text from information_schema.role_table_grants

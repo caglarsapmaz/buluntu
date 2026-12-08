@@ -14,6 +14,9 @@ const sources = {
   kategori: 'select id, ad from kategori order by ad',
   yer: 'select id, ad, bina from yer order by ad',
   v_teslim_noktasi_ozet: 'select * from v_teslim_noktasi_ozet order by ad',
+  v_rapor_konum: 'select * from v_rapor_konum order by toplam desc, konum',
+  v_rapor_kategori:
+    'select * from v_rapor_kategori order by teslim_orani desc nulls last, kategori',
 };
 
 const out = new URL('../tests/fixtures/', import.meta.url).pathname;
