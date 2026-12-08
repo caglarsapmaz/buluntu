@@ -1,0 +1,276 @@
+/* Kısa sayfalarda alt bilgi ekranın dibinde kalsın */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#app > .site-main {
+  flex: 1 0 auto;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--s-5);
+}
+
+.site-main {
+  display: grid;
+  gap: var(--s-5);
+  min-height: 60vh;
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-8);
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s-4);
+  top: -56px;
+  z-index: 50;
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-primary);
+  color: #fff;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--s-3);
+}
+
+/* Üst bant */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.brand__mark {
+  font-family: var(--f-brand);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--c-primary);
+}
+
+.brand__dot {
+  color: var(--c-accent);
+}
+
+.brand__sub {
+  padding-left: var(--s-2);
+  border-left: 1px solid var(--c-border);
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+.site-nav {
+  flex: 1;
+}
+
+.nav {
+  display: flex;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: block;
+  padding: 22px var(--s-3);
+  color: var(--c-muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  color: var(--c-text);
+}
+
+.nav__link[aria-current='page'] {
+  color: var(--c-primary);
+}
+
+.nav__link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: -1px;
+  height: 3px;
+  background: var(--c-primary);
+}
+
+.staff-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--radius);
+  color: var(--c-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.staff-link:hover,
+.staff-link[aria-current='page'] {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+/* Sayfa başlığı */
+.page-head {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 760px;
+}
+
+.page-title {
+  font-size: clamp(28px, 3.4vw, 36px);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--c-muted);
+}
+
+.page-body {
+  display: grid;
+  gap: var(--s-5);
+}
+
+/* Çerçeveli içerik kutusu */
+.box {
+  padding: var(--s-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+}
+
+.narrow {
+  max-width: 520px;
+}
+
+.section-title {
+  font-size: 20px;
+}
+
+.stack {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* Alt bilgi */
+.site-footer {
+  padding: var(--s-6) 0;
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+  font-size: 14px;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__links a {
+  color: var(--c-text);
+}
+
+@media (max-width: 860px) {
+  .container {
+    padding: 0 var(--s-4);
+  }
+
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 0 var(--s-4);
+    min-height: 0;
+    padding-top: var(--s-3);
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  .site-nav {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0 calc(-1 * var(--s-4));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav {
+    padding: 0 var(--s-1);
+  }
+
+  .nav__link {
+    padding: var(--s-3) var(--s-3) 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .site-main {
+    gap: var(--s-4);
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-7);
+  }
+
+  .box {
+    padding: var(--s-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .brand__sub {
+    display: none;
+  }
+
+  .staff-link {
+    min-height: 34px;
+    padding: 0 var(--s-3);
+    font-size: 13px;
+  }
+}

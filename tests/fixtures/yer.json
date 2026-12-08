@@ -1,0 +1,42 @@
+[
+  {
+    "id": 5,
+    "ad": "Ana giriş",
+    "bina": "Kampüs Girişi"
+  },
+  {
+    "id": 7,
+    "ad": "Bahçe",
+    "bina": "Merkez Avlu"
+  },
+  {
+    "id": 3,
+    "ad": "Bilgisayar laboratuvarı",
+    "bina": "A Blok"
+  },
+  {
+    "id": 6,
+    "ad": "Derslik koridoru",
+    "bina": "B Blok"
+  },
+  {
+    "id": 4,
+    "ad": "Konferans salonu",
+    "bina": "Kültür Merkezi"
+  },
+  {
+    "id": 1,
+    "ad": "Kütüphane",
+    "bina": "Kütüphane Binası"
+  },
+  {
+    "id": 8,
+    "ad": "Öğrenci işleri",
+    "bina": "İdari Bina"
+  },
+  {
+    "id": 2,
+    "ad": "Öğrenci kafeteryası",
+    "bina": "Sosyal Tesis"
+  }
+]

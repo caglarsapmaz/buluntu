@@ -1,0 +1,35 @@
+[
+  {
+    "id": 3,
+    "ad": "Ana Giriş Güvenlik Noktası",
+    "calisma_saatleri": "Her gün, 24 saat",
+    "telefon": null,
+    "aciklama": "Ana kapıdaki güvenlik kulübesi.",
+    "yer_adi": "Ana giriş",
+    "bina": "Kampüs Girişi",
+    "bekleyen_sayisi": 6,
+    "teslim_edilen_sayisi": 2
+  },
+  {
+    "id": 1,
+    "ad": "Kütüphane Danışma Bankosu",
+    "calisma_saatleri": "Hafta içi 08:30–20:00 · Cumartesi 10:00–16:00",
+    "telefon": null,
+    "aciklama": "Giriş katında, turnikelerin yanında.",
+    "yer_adi": "Kütüphane",
+    "bina": "Kütüphane Binası",
+    "bekleyen_sayisi": 3,
+    "teslim_edilen_sayisi": 1
+  },
+  {
+    "id": 2,
+    "ad": "Öğrenci İşleri Kayıp Eşya Masası",
+    "calisma_saatleri": "Hafta içi 08:30–17:30",
+    "telefon": null,
+    "aciklama": "Zemin kat, 3 numaralı banko.",
+    "yer_adi": "Öğrenci işleri",
+    "bina": "İdari Bina",
+    "bekleyen_sayisi": 3,
+    "teslim_edilen_sayisi": 5
+  }
+]

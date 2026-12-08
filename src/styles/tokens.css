@@ -1,0 +1,50 @@
+:root {
+  /* Sade, kurumsal palet: düz yüzeyler, ince çizgiler, tek marka rengi */
+  --c-bg: #f6f6f3;
+  --c-surface: #ffffff;
+  --c-subtle: #f0f1ed;
+  --c-primary: #22402f;
+  --c-primary-strong: #17301f;
+  --c-primary-tint: #e7eee9;
+  --c-text: #1b211d;
+  --c-muted: #5a625c;
+  --c-border: #e0e3dc;
+  --c-border-strong: #c3c9c0;
+  --c-accent: #7c9a86;
+  --c-focus: #2f6b4c;
+  --c-error-fg: #8a2c1d;
+  --c-error-bg: #f8ece9;
+
+  /* Durum rozetleri: tek renk ailesi, tonla ayrışır; metin her zaman yazılı */
+  --c-araniyor-bg: #eef0ec;
+  --c-araniyor-fg: #46504a;
+  --c-araniyor-dot: #98a19a;
+  --c-bekliyor-bg: #e4eee7;
+  --c-bekliyor-fg: #234a35;
+  --c-bekliyor-dot: #4f8a68;
+  --c-edildi-bg: #22402f;
+  --c-edildi-fg: #f3f6f2;
+  --c-edildi-dot: #a9c7b3;
+
+  --f-brand: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --f-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  --shadow-sm: 0 1px 2px rgb(27 33 29 / 0.06);
+  --shadow-pop: 0 18px 48px -16px rgb(27 33 29 / 0.28);
+
+  --max-w: 1200px;
+}
