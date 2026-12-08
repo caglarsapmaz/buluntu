@@ -69,7 +69,13 @@ Tasarım kararları:
 - Tür ve durum için CHECK kuralları bilerek Sprint 3'e bırakıldı (PDF planı); bu sprintte kurallar
   doğrulama sorgusuyla kontrol edildi (karar D3).
 
-ER diyagramı `docs/database/er-diagram.png`, veri sözlüğü `docs/database/README.md`.
+**ER diyagramı (Sprint 1 şeması, 2 Aralık 2026):**
+
+![Sprint 1 ER diyagramı: kategori, yer, esya, teslim](../database/er-diagram-sprint1.png)
+
+`kategori` 1:N `esya` · `yer` 1:N `esya` · `esya` 1:0..1 `teslim`. Sonraki sprintlerde eklenen
+tablolarla birlikte güncel diyagram `docs/database/er-diagram.png`; veri sözlüğü
+`docs/database/README.md`.
 
 ### 3.2 Örnek veri (BLT-16)
 
@@ -144,7 +150,7 @@ Ayrıntı: `docs/handover/TEST_RESULTS.md`.
 
 ## 6. Demo
 
-- ER diyagramı: `docs/database/er-diagram.png`
+- ER diyagramı: `docs/database/er-diagram-sprint1.png` (yukarıda, 3.1)
 - Gerçek veriyle eşya listesi: `docs/screenshots/sprint-1/01-esyalar-gercek-veri.png`
   (görüntü 8 Aralık 2026'da, güncel arayüzle canlı Supabase verisinden alındı)
 - `sprint1_checks.sql` SQL Editor sonucu: 15/15 GEÇTİ
