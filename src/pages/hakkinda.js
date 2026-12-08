@@ -2,7 +2,8 @@ import { pageHero } from '../components/hero.js';
 import { h } from '../utils/dom.js';
 
 const STACK = [
-  ['Veritabanı', 'PostgreSQL (Supabase) · 4 tablo, 3 View, RLS'],
+  ['Veritabanı', 'PostgreSQL (Supabase) · 8 tablo, 8 View, CHECK, tetikleyici, RLS'],
+  ['Kimlik', 'Supabase Auth · davetle açılan görevli hesapları'],
   ['Uygulama', 'HTML, CSS, Vanilla JavaScript (ES Modules), Vite'],
   ['Veri erişimi', '@supabase/supabase-js v2, publishable key'],
   ['Test', 'Vitest, PGlite, Playwright'],
