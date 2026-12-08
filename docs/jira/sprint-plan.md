@@ -11,8 +11,8 @@ tarihli sprint açılmaz.
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------- |
 | 1 · Temel       | Dört ilişkisel tabloyu, örnek verileri ve Supabase bağlantısını oluşturarak uygulamanın gerçek veritabanından veri okuyabildiğini kanıtlamak. | REF-US0, REF-US1 (T06–T09)       | Telafi çalışması, 2 Aralık 2026 |
 | 2 · Görmek      | İlişkisel verileri JOIN sorguları ve View'lar üzerinden, kullanılabilir ve responsive listeleme ekranlarında göstermek.                       | REF-US1 (T10–T12), US2, US3, US4 | Telafi çalışması, 2 Aralık 2026 |
-| 3 · Değiştirmek | Yetkili görevlinin eşya ve teslim kaydı ekleyip değiştirebilmesi; kuralların veritabanında zorunlu olması.                                    | US5–US8                          | Planlandı                       |
-| 4 · Parlatmak   | View'lardan beslenen rapor ekranı, son sorgular, canlı yayın ve demo.                                                                         | US9–US11                         | Planlandı                       |
+| 3 · Değiştirmek | Yetkili görevlinin eşya ve teslim kaydı ekleyip değiştirebilmesi; kuralların veritabanında zorunlu olması.                                    | US5–US8                          | Bitti (kod 2 Ara, Jira 8 Ara)   |
+| 4 · Parlatmak   | View'lardan beslenen rapor ekranı, son sorgular, canlı yayın ve demo.                                                                         | US9–US11                         | Aktif (8 Aralık 2026)           |
 
 ## Telafi notu
 

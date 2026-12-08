@@ -1,18 +1,18 @@
 # Oturum durumu
 
-_Son oturum: 2 Aralık 2026, 00:45–02:45_
+_Son oturum: 8 Aralık 2026_
 
-- **Sprint / aşama:** Sprint 3 başladı (kullanıcı isteğiyle erken; sprint planı değişmedi, D18)
-- **Son tamamlanan:** 007 (yazma, başvurular, talepler, `teslim_et`, tetikleyici) + 008 (tarih düzeltmesi), Supabase'de
-  18/18; Kayıp bildir, Buldum, "Bu benim", görevli paneli; canlı uçtan uca deneme (gönder → reddet)
+- **Sprint / aşama:** Sprint 4 (Jira'da 8 Aralık'ta açıldı); Sprint 1–3 bitti
+- **Son tamamlanan:** 009 + Q06–Q08 + Raporlar ekranı (Supabase 7/7); ER diyagramı 8 tablo; ekran
+  görüntüleri; Sprint 1–4 raporları; Jira'da BLT-36…62 (Sprint 3–4 işleri, rapor kartları, daily)
 - **Üzerinde çalışılan:** Yok
 - **Yarım kalan:** Yok
-- **Son başarılı testler:** `npm test` 102/102, `test:live` 11/11, E2E mock 50/50, canlı 36 + 14 atlandı (02:40)
+- **Son başarılı testler:** `npm test` 107/107, `test:live` 12/12, E2E mock 52/52, canlı 38 + 14 atlandı
 - **Çözülmemiş hata:** `npm run check` → `format:check` yalnızca takip edilmeyen " 2" kopyalar ve
   `NEXT_SESSION_PROMPT.md` yüzünden uyarı veriyor (D16)
-- **Onay bekleyen:** Görevli hesabı daveti; GitHub repo + push; Vercel
+- **Onay bekleyen:** GitHub repo + push; Vercel (hesap); sprint tag'leri
 - **Kullanıcıdan beklenen:** Sohbette paylaşılan görevli şifresini değiştirmek; veritabanı şifresinin
-  parola yöneticisine kaydı; Jira sitesi
-- **Not:** Supabase organizasyonundaki diğer proje `son-bilet`; dokunulmadı. Dev sunucusu
-  (`npm run dev`) açıkken Playwright çalışmaz (Vite 8 command-lock) — testten önce kapat.
+  parola yöneticisine kaydı
+- **Not:** Dev sunucusu (`npm run dev`) açıkken Playwright çalışmaz (Vite 8 command-lock).
+  Jira'da Sprint 2–4 paralel aktif; rapor kartları hoca Done'a alınca sprintler kapatılır.
 - **Sonraki görev:** TASK_QUEUE.md #1

@@ -2,6 +2,28 @@
 
 Yalnızca gerçekten çalıştırılmış testler yazılır. Çalıştırılmayanlar "ÇALIŞMADI" olarak işaretlenir.
 
+## 8 Aralık 2026 — Sprint 4 (rapor View'ları, Q06–Q08, Raporlar ekranı)
+
+### Supabase (`buluntu`, eu-central-1)
+
+| İşlem                                         | Sonuç                                                |
+| --------------------------------------------- | ---------------------------------------------------- |
+| `migrations/009_sprint4_rapor.sql`            | ✅ `Success. No rows returned` (hash ile doğrulandı) |
+| `tests/sprint4_checks.sql`                    | ✅ **7/7 GEÇTİ**                                     |
+| `tests/sprint3_checks.sql` (yeniden, #8 dar.) | ✅ **18/18 GEÇTİ**                                   |
+| Q06, Q07, Q08                                 | ✅ Çıktılar yerel PGlite ile birebir aynı            |
+
+### Otomatik testler
+
+| Komut                          | Sonuç                                                             |
+| ------------------------------ | ----------------------------------------------------------------- |
+| `npm test` (unit + mock + SQL) | ✅ **107/107** (yeni `sprint4-rapor` 5)                           |
+| `npm run test:live`            | ✅ **12/12** (yeni: rapor View'ları gerçek Supabase'den okunuyor) |
+| `npm run test:e2e` (mock)      | ✅ **52/52** (yeni: Raporlar sayfası)                             |
+| `E2E_LIVE=1 npm run test:e2e`  | ✅ 38 geçti, 14 atlandı (gönderim testleri yalnızca mock)         |
+
+Ekran görüntüleri (Sprint 1–4) aynı gün canlı Supabase verisiyle alındı: `docs/screenshots/`.
+
 ## 2 Aralık 2026, 02:15–02:45 — görevli işlemleri, başvurular, teslim
 
 ### Supabase
