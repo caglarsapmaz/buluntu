@@ -4,6 +4,7 @@ import { mount as mountGiris } from './pages/giris.js';
 import { mount as mountHakkinda } from './pages/hakkinda.js';
 import { mount as mountNoktalar } from './pages/noktalar.js';
 import { mount as mountPanel } from './pages/panel.js';
+import { mount as mountRapor } from './pages/rapor.js';
 import { mount as mountSifre } from './pages/sifre.js';
 import { mount as mountTeslimler } from './pages/teslimler.js';
 import { onAuthChange, readAuthRedirect } from './services/auth.service.js';
@@ -16,6 +17,7 @@ const ROUTES = {
   '/buldum': { title: 'Buldum', mount: mountBuldum, nav: true },
   '/noktalar': { title: 'Teslim Noktaları', mount: mountNoktalar, nav: true },
   '/teslimler': { title: 'Teslim Kayıtları', mount: mountTeslimler, nav: true },
+  '/raporlar': { title: 'Raporlar', mount: mountRapor, nav: true },
   '/hakkinda': { title: 'Hakkında', mount: mountHakkinda, nav: true },
   '/giris': { title: 'Görevli girişi', mount: mountGiris },
   '/sifre': { title: 'Şifre belirle', mount: mountSifre },
