@@ -116,6 +116,47 @@ Satır sayısı: 2
 | Elektronik | 6 |
 | Kırtasiye | 5 |
 
+## q06_konum_yogunlugu_cte.sql
+
+Satır sayısı: 8
+
+| konum | bina | kayit | kayip | bulunan | yuzde |
+| --- | --- | --- | --- | --- | --- |
+| Ana giriş | Kampüs Girişi | 4 | 3 | 1 | 16.7 |
+| Bahçe | Merkez Avlu | 4 | 0 | 4 | 16.7 |
+| Derslik koridoru | B Blok | 4 | 1 | 3 | 16.7 |
+| Kütüphane | Kütüphane Binası | 4 | 0 | 4 | 16.7 |
+| Öğrenci kafeteryası | Sosyal Tesis | 3 | 0 | 3 | 12.5 |
+| Bilgisayar laboratuvarı | A Blok | 2 | 0 | 2 | 8.3 |
+| Konferans salonu | Kültür Merkezi | 2 | 1 | 1 | 8.3 |
+| Öğrenci işleri | İdari Bina | 1 | 1 | 0 | 4.2 |
+
+## q07_teslim_orani.sql
+
+Satır sayısı: 6
+
+| kategori | toplam | teslim_edilen | teslim_orani_yuzde |
+| --- | --- | --- | --- |
+| Çanta ve cüzdan | 3 | 2 | 66.7 |
+| Kırtasiye | 5 | 2 | 40.0 |
+| Elektronik | 6 | 2 | 33.3 |
+| Giyim ve aksesuar | 4 | 1 | 25.0 |
+| Kişisel eşya | 4 | 1 | 25.0 |
+| Diğer | 2 | 0 | 0.0 |
+
+## q08_ortalama_teslim_suresi.sql
+
+Satır sayısı: 6
+
+| kategori | teslim_sayisi | ortalama_gun | en_kisa_gun | en_uzun_gun |
+| --- | --- | --- | --- | --- |
+| Elektronik | 2 | 1.5 | 1 | 2 |
+| Kişisel eşya | 1 | 2.0 | 2 | 2 |
+| Kırtasiye | 2 | 3.0 | 1 | 5 |
+| Çanta ve cüzdan | 2 | 4.0 | 1 | 7 |
+| Giyim ve aksesuar | 1 | 5.0 | 5 | 5 |
+| Tümü | 8 | 3.0 | 1 | 7 |
+
 ## v_kategori_ozet
 
 Satır sayısı: 6
@@ -143,4 +184,32 @@ Satır sayısı: 8
 | 6 | 14 | Kablolu fare | Elektronik | Bilgisayar laboratuvarı | A Blok | 2026-11-05 | 2026-11-07T09:10:00Z | Laboratuvar görevlisi aracılığıyla teslim edildi. |
 | 7 | 12 | Bordo kartlık | Çanta ve cüzdan | Öğrenci işleri | İdari Bina | 2026-11-02 | 2026-11-09T10:50:00Z | Kayıp bildirimi sonrası öğrenci işlerine teslim edilmişti. |
 | 8 | 16 | Numaralı gözlük | Kişisel eşya | Derslik koridoru | B Blok | 2026-11-10 | 2026-11-12T12:25:00Z | Çerçeve modeli ve renk tarifi eşleşti. |
+
+## v_rapor_konum
+
+Satır sayısı: 8
+
+| yer_id | konum | bina | toplam | kayip_sayisi | bulunan_sayisi | teslim_edilen | yuzde |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Kütüphane | Kütüphane Binası | 4 | 0 | 4 | 1 | 16.7 |
+| 2 | Öğrenci kafeteryası | Sosyal Tesis | 3 | 0 | 3 | 1 | 12.5 |
+| 3 | Bilgisayar laboratuvarı | A Blok | 2 | 0 | 2 | 2 | 8.3 |
+| 4 | Konferans salonu | Kültür Merkezi | 2 | 1 | 1 | 0 | 8.3 |
+| 5 | Ana giriş | Kampüs Girişi | 4 | 3 | 1 | 1 | 16.7 |
+| 6 | Derslik koridoru | B Blok | 4 | 1 | 3 | 2 | 16.7 |
+| 7 | Bahçe | Merkez Avlu | 4 | 0 | 4 | 0 | 16.7 |
+| 8 | Öğrenci işleri | İdari Bina | 1 | 1 | 0 | 1 | 4.2 |
+
+## v_rapor_kategori
+
+Satır sayısı: 6
+
+| kategori_id | kategori | toplam | teslim_edilen | teslim_orani | ortalama_teslim_gun |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Elektronik | 6 | 2 | 33.3 | 1.5 |
+| 2 | Giyim ve aksesuar | 4 | 1 | 25.0 | 5.0 |
+| 3 | Kırtasiye | 5 | 2 | 40.0 | 3.0 |
+| 4 | Çanta ve cüzdan | 3 | 2 | 66.7 | 4.0 |
+| 5 | Kişisel eşya | 4 | 1 | 25.0 | 2.0 |
+| 6 | Diğer | 2 | 0 | 0.0 | NULL |
 

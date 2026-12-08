@@ -1188,3 +1188,32 @@ select.input {
   justify-self: start;
   margin-top: var(--s-2);
 }
+
+/* Rapor çubukları */
+.bar-cell {
+  min-width: 160px;
+}
+
+.bar {
+  display: inline-block;
+  width: calc(100% - 56px);
+  height: 8px;
+  vertical-align: middle;
+  background: var(--c-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--c-primary);
+}
+
+.bar__value {
+  display: inline-block;
+  min-width: 48px;
+  margin-left: var(--s-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}

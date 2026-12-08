@@ -162,4 +162,15 @@ describe.skipIf(!configured)('canlı Supabase (anon / publishable key)', () => {
     expect(onay.error).not.toBeNull();
     expect(await countOf('teslim')).toBe(8);
   });
+
+  it("Sprint 4: rapor View'ları okunuyor ve tablolarla tutarlı", async () => {
+    const konum = await db.from('v_rapor_konum').select('*');
+    expect(konum.error).toBeNull();
+    expect(konum.data).toHaveLength(8);
+    expect(konum.data.reduce((n, r) => n + Number(r.toplam), 0)).toBe(24);
+    const kategori = await db.from('v_rapor_kategori').select('*');
+    expect(kategori.error).toBeNull();
+    expect(kategori.data).toHaveLength(6);
+    expect(kategori.data.reduce((n, r) => n + Number(r.teslim_edilen), 0)).toBe(8);
+  });
 });

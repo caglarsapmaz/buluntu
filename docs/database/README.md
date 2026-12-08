@@ -21,6 +21,8 @@ Supabase → **SQL Editor → New query** içine dosyayı yapıştır → **Run*
 | 11   | `supabase/migrations/007_sprint3_yazma.sql`          | 3      | Görevli yazma politikaları, `bildirim`, `sahiplik_talebi`, `bildirim_gonder`, `talep_gonder`, `bildirim_onayla`, `teslim_et`, tutarlılık tetikleyicisi, panel View'ları |
 | 12   | `supabase/migrations/008_sprint3_tarih_duzeltme.sql` | 3      | `bugun_tr()`: "bugün" Europe/Istanbul'a göre (sunucu UTC)                                                                                                               |
 | 13   | `supabase/tests/sprint3_checks.sql`                  | 3      | Doğrulama: 18 satırın hepsi `GEÇTİ` olmalı                                                                                                                              |
+| 14   | `supabase/migrations/009_sprint4_rapor.sql`          | 4      | Rapor View'ları: `v_rapor_konum` (CTE), `v_rapor_kategori`                                                                                                              |
+| 15   | `supabase/tests/sprint4_checks.sql`                  | 4      | Doğrulama: 7 satırın hepsi `GEÇTİ` olmalı                                                                                                                               |
 
 Migration dosyaları `if not exists` / `create or replace` / `drop policy if exists` kullandığı için
 yanlışlıkla iki kez çalıştırılırsa hata vermez ve veri silmez.
@@ -35,6 +37,14 @@ erDiagram
   kategori ||--o{ esya : "1:N"
   yer      ||--o{ esya : "1:N"
   esya     ||--o| teslim : "1:0..1"
+  yer      ||--o{ teslim_noktasi : "1:N"
+  teslim_noktasi |o--o{ esya : "0..1:N"
+  teslim_noktasi |o--o{ gorevli : "0..1:N"
+  esya     ||--o{ sahiplik_talebi : "1:N"
+  esya     |o--o| bildirim : "onaylanınca 0..1"
+  kategori ||--o{ bildirim : "1:N"
+  yer      ||--o{ bildirim : "1:N"
+  teslim_noktasi |o--o{ bildirim : "0..1:N"
 
   kategori {
     bigint id PK
@@ -112,6 +122,65 @@ kısıtı olarak **Sprint 3'te** eklenecek (BL-S3-01).
 | teslim_tarihi | timestamptz | NOT NULL                       | Olay tarihinden önce olamaz (test edilir) |
 | teslim_notu   | text        | —                              | Doğrulama notu, kişi adı içermez          |
 
+### teslim_noktasi — eşyaların beklediği noktalar (Sprint 3)
+
+| Kolon            | Tip    | Kısıt                 | Açıklama                                       |
+| ---------------- | ------ | --------------------- | ---------------------------------------------- |
+| id               | bigint | PK, identity          |                                                |
+| yer_id           | bigint | NOT NULL, FK → yer.id | Noktanın bulunduğu konum                       |
+| ad               | text   | NOT NULL, UNIQUE      | Örn. "Kütüphane Danışma Bankosu"               |
+| calisma_saatleri | text   | NOT NULL              | Örn. "Hafta içi 08:30–17:30"                   |
+| telefon          | text   | —                     | Yalnızca kurumsal numara (seed'de bilerek boş) |
+| aciklama         | text   | —                     | Tarif: "Giriş katında, turnikelerin yanında."  |
+
+`esya.teslim_noktasi_id` (NULL olabilir, FK) bulunan eşyanın şu an beklediği noktayı tutar; aranan
+(kayıp, henüz bulunmamış) eşyada boş olmak zorundadır (`esya_nokta_durum_check`).
+
+### gorevli — teslim noktası görevlileri (Sprint 3)
+
+| Kolon             | Tip         | Kısıt                   | Açıklama                                  |
+| ----------------- | ----------- | ----------------------- | ----------------------------------------- |
+| user_id           | uuid        | PK, FK → auth.users.id  | Supabase Auth hesabı (davetle açılır)     |
+| ad                | text        | NOT NULL                |                                           |
+| teslim_noktasi_id | bigint      | FK → teslim_noktasi.id  | Görevlinin çalıştığı nokta (isteğe bağlı) |
+| eklenme_zamani    | timestamptz | NOT NULL, DEFAULT now() |                                           |
+
+Yetki `is_gorevli()` fonksiyonuyla bu tablodan okunur; `user_metadata` kullanılmaz.
+
+### bildirim — "Buldum" ve "Kayıp bildir" başvuruları (Sprint 3)
+
+| Kolon             | Tip         | Kısıt                                | Açıklama                                  |
+| ----------------- | ----------- | ------------------------------------ | ----------------------------------------- |
+| id                | bigint      | PK, identity                         | Arayüzde `B-0001`                         |
+| tur               | text        | NOT NULL, CHECK kayip/bulunan        |                                           |
+| kategori_id       | bigint      | NOT NULL, FK                         |                                           |
+| yer_id            | bigint      | NOT NULL, FK                         | Kaybolduğu / bulunduğu yer                |
+| teslim_noktasi_id | bigint      | FK; bulunan ⇔ dolu (CHECK)           | Bulan kişinin eşyayı bıraktığı nokta      |
+| baslik            | text        | NOT NULL, 2–120 karakter             |                                           |
+| aciklama          | text        | ≤ 1000                               | Herkese görünür (onaylanınca)             |
+| ayirt_edici       | text        | ≤ 500                                | **Gizli**: sahipliği doğrulamak için      |
+| olay_tarihi       | date        | NOT NULL                             | Bugünden sonra ya da 1 yıldan eski olamaz |
+| iletisim_eposta   | text        | ≤ 254; kayıpta zorunlu (fonksiyon)   | **Gizli**: yalnızca görevli görür         |
+| durum             | text        | beklemede / onaylandi / reddedildi   |                                           |
+| esya_id           | bigint      | UNIQUE, FK; onaylandi ⇔ dolu (CHECK) | Onaylanınca oluşan eşya kaydı             |
+| olusturma_zamani  | timestamptz | NOT NULL, DEFAULT now()              |                                           |
+| karar_zamani      | timestamptz | —                                    |                                           |
+
+### sahiplik_talebi — "Bu benim" talepleri (Sprint 3)
+
+| Kolon            | Tip         | Kısıt                                  | Açıklama                                         |
+| ---------------- | ----------- | -------------------------------------- | ------------------------------------------------ |
+| id               | bigint      | PK, identity                           | Arayüzde `T-0001`                                |
+| esya_id          | bigint      | NOT NULL, FK → esya.id                 | Yalnızca teslim bekleyen eşyaya açılır           |
+| iletisim_eposta  | text        | NOT NULL, ≤ 254                        | **Gizli**                                        |
+| aciklama         | text        | NOT NULL, 10–1000                      | Sahibin tarifi; ayırt edici özellikle kıyaslanır |
+| durum            | text        | beklemede / reddedildi / teslim_edildi |                                                  |
+| olusturma_zamani | timestamptz | NOT NULL, DEFAULT now()                |                                                  |
+| karar_zamani     | timestamptz | —                                      |                                                  |
+
+`bildirim` ve `sahiplik_talebi` tablolarını anon hiç okuyamaz ve doğrudan yazamaz; başvurular
+yalnızca doğrulama yapan `bildirim_gonder()` / `talep_gonder()` fonksiyonlarıyla bırakılır.
+
 ## Tasarım kararları
 
 - **3NF:** Kategori ve konum adları `esya` içinde tekrar edilmez, id ile bağlanır.
@@ -122,15 +191,20 @@ kısıtı olarak **Sprint 3'te** eklenecek (BL-S3-01).
 - **Durum ayrı tabloda değil:** Değerler sabit ve az olduğu için `text` + (Sprint 3'te) CHECK
   yeterli; ayrı tablo YAGNI olurdu.
 
-## View'lar (Sprint 2)
+## View'lar (Sprint 2–4)
 
-| View              | Kaynak                                        | Kullanıldığı yer                |
-| ----------------- | --------------------------------------------- | ------------------------------- |
-| `v_esya_detay`    | esya ⨝ kategori ⨝ yer (INNER) + teslim (LEFT) | Eşyalar ekranı, detay penceresi |
-| `v_kategori_ozet` | kategori ⟕ esya (LEFT) + `count … filter`     | Üstteki 4 istatistik            |
-| `v_teslim_detay`  | teslim ⨝ esya ⨝ kategori ⨝ yer (INNER)        | Teslim kayıtları ekranı         |
+| View                         | Kaynak                                           | Kullanıldığı yer                    |
+| ---------------------------- | ------------------------------------------------ | ----------------------------------- |
+| `v_esya_detay`               | esya ⨝ kategori ⨝ yer (INNER) + teslim (LEFT)    | Eşyalar ekranı, detay penceresi     |
+| `v_kategori_ozet`            | kategori ⟕ esya (LEFT) + `count … filter`        | Üstteki 4 istatistik                |
+| `v_teslim_detay`             | teslim ⨝ esya ⨝ kategori ⨝ yer (INNER)           | Teslim kayıtları ekranı             |
+| `v_teslim_noktasi_ozet` (S3) | teslim_noktasi ⨝ yer + esya (LEFT, `filter`)     | Teslim noktaları sayfası, yan sütun |
+| `v_bildirim_detay` (S3)      | bildirim ⨝ kategori ⨝ yer + nokta (LEFT)         | Görevli paneli (yalnızca görevli)   |
+| `v_talep_detay` (S3)         | talep ⨝ esya ⨝ kategori + nokta, bildirim (LEFT) | Görevli paneli (yalnızca görevli)   |
+| `v_rapor_konum` (S4)         | CTE: yer ⟕ esya, genel toplam içindeki pay       | Raporlar ekranı                     |
+| `v_rapor_kategori` (S4)      | kategori ⟕ esya ⟕ teslim; oran + ortalama gün    | Raporlar ekranı                     |
 
-Üçü de `with (security_invoker = true)` ile tanımlıdır: View'ı okuyan kişinin yetkisiyle çalışır,
+Hepsi `with (security_invoker = true)` ile tanımlıdır: View'ı okuyan kişinin yetkisiyle çalışır,
 tablolardaki RLS politikasını atlayamaz. Bu davranış `tests/sql/sprint2-views.test.js` içinde
 politikayı geçici kaldırıp View'ın 0 satır döndürdüğü gösterilerek test edilir.
 

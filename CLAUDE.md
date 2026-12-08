@@ -21,7 +21,7 @@ React/Vue/Tailwind/ORM/backend sunucusu **yok**.
 ## Akademik zorunluluklar
 
 Tam liste ve durum: `docs/REQUIREMENTS.md`. Sprint planı: `docs/jira/sprint-plan.md`.
-Mevcut sprint: **1–2 telafi (2 Aralık 2026)**; Sprint 3–4 yalnızca planlı, başlama.
+Mevcut sprint: **4** (8 Aralık 2026'da açıldı). Sprint 1–3 bitti; kalan: canlı yayın (BLT-58, onayla).
 
 ## Kurallar
 

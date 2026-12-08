@@ -119,3 +119,51 @@ Satır sayısı: 2
 | --- | --- |
 | Elektronik | 6 |
 | Kırtasiye | 5 |
+
+---
+
+# Sprint 4 sorguları — Supabase (8 Aralık 2026)
+
+> `009_sprint4_rapor.sql` uygulandıktan sonra SQL Editor'da çalıştırıldı. Çıktılar yerel PGlite
+> çıktısıyla aynı. Doğrulama: `sprint4_checks.sql` 7/7, `sprint3_checks.sql` 18/18 GEÇTİ.
+
+## q06_konum_yogunlugu_cte.sql
+
+Satır sayısı: 8
+
+| konum | bina | kayit | kayip | bulunan | yuzde |
+| --- | --- | --- | --- | --- | --- |
+| Ana giriş | Kampüs Girişi | 4 | 3 | 1 | 16.7 |
+| Bahçe | Merkez Avlu | 4 | 0 | 4 | 16.7 |
+| Derslik koridoru | B Blok | 4 | 1 | 3 | 16.7 |
+| Kütüphane | Kütüphane Binası | 4 | 0 | 4 | 16.7 |
+| Öğrenci kafeteryası | Sosyal Tesis | 3 | 0 | 3 | 12.5 |
+| Bilgisayar laboratuvarı | A Blok | 2 | 0 | 2 | 8.3 |
+| Konferans salonu | Kültür Merkezi | 2 | 1 | 1 | 8.3 |
+| Öğrenci işleri | İdari Bina | 1 | 1 | 0 | 4.2 |
+
+## q07_teslim_orani.sql
+
+Satır sayısı: 6
+
+| kategori | toplam | teslim_edilen | teslim_orani_yuzde |
+| --- | --- | --- | --- |
+| Çanta ve cüzdan | 3 | 2 | 66.7 |
+| Kırtasiye | 5 | 2 | 40.0 |
+| Elektronik | 6 | 2 | 33.3 |
+| Giyim ve aksesuar | 4 | 1 | 25.0 |
+| Kişisel eşya | 4 | 1 | 25.0 |
+| Diğer | 2 | 0 | 0.0 |
+
+## q08_ortalama_teslim_suresi.sql
+
+Satır sayısı: 6
+
+| kategori | teslim_sayisi | ortalama_gun | en_kisa_gun | en_uzun_gun |
+| --- | --- | --- | --- | --- |
+| Elektronik | 2 | 1.5 | 1 | 2 |
+| Kişisel eşya | 1 | 2.0 | 2 | 2 |
+| Kırtasiye | 2 | 3.0 | 1 | 5 |
+| Çanta ve cüzdan | 2 | 4.0 | 1 | 7 |
+| Giyim ve aksesuar | 1 | 5.0 | 5 | 5 |
+| Tümü | 8 | 3.0 | 1 | 7 |

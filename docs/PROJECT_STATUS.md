@@ -1,55 +1,40 @@
 # Proje durumu
 
-_Son güncelleme: 2 Aralık 2026, 02:45_
+_Son güncelleme: 8 Aralık 2026_
 
 ## Özet
 
-Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de canlı doğrulandı**
-(2 Aralık 2026). Jira ve daily kurulmadığı için sprintler süreç açısından henüz "bitti" değil.
+Sprint 1–3 bitti, Supabase'de doğrulandı ve Jira'da kayıtlı. Sprint 4'ün teknik kapsamı (rapor
+View'ları, Q06–Q08, Raporlar ekranı, ER/veri sözlüğü, ekran görüntüleri) bitti. **Kalan tek iş:
+canlı yayın (BLT-58 / BLT-59)** — Vercel hesabı ve GitHub push kullanıcı onayı bekliyor.
 
 ## Tamamlanan
 
-- **Sprint 3 teknik kapsamı:** görevli yazma politikaları, Kayıp bildir / Buldum / "Bu benim", görevli paneli
-  (onay, talep, teslim, ekle/düzenle/kaldır), `teslim_et` tek transaction, tutarlılık tetikleyicisi; Supabase'de
-  18/18; canlı uçtan uca deneme bir saat dilimi hatası buldu ve 008 ile düzeltildi
-
-- **Sade kurumsal arayüz** (D22) ve **görevli rolü** (006: `gorevli`, `is_gorevli()`; Supabase'de 11/11);
-  genel kayıt kapalı, görevli daveti gönderildi (canlı giriş, davet kabul edilince doğrulanacak)
-
-- **Sprint 3 (kısmi):** 004 CHECK kuralları, 005 `teslim_noktasi` + `v_teslim_noktasi_ozet`, Supabase'de
-  sprint3_checks 9/9; yeni uygulama düzeni (sol menü, kartlar, sağ sütun, mobil alt sekme), Teslim
-  Noktaları sayfası, detayda "Şu an nerede?" kartı · `test:live` 8/8 · E2E mock 40/40, canlı 38 + 2 atlandı
-
-- Proje iskeleti: Vite 8.4, supabase-js 2.120, Vitest 5.1, Playwright 1.65, ESLint 10, Prettier 3.10
-- SQL: 001 şema, 002 RLS, 003 View'lar, seed (46 satır), doğrulama SQL'leri, Q01–Q05
-- Uygulama: eşya listesi, arama/filtre/sıralama, detay penceresi, istatistikler, teslim kayıtları,
-  hakkında, yükleniyor/boş/hata durumları, responsive
-- **Supabase projesi `buluntu`** (Frankfurt `eu-central-1`, Free plan): 001 → 002 → seed →
-  sprint1_checks **15/15** → 003 → sprint2_checks **7/7** → Q01–Q05 (çıktılar yerelle aynı)
-- `.env.local` (URL + publishable key; Git dışında)
-- Testler: `test:live` **6/6** · canlı E2E **30 geçti, 2 bilerek atlandı** · unit+mock+SQL 65/65 ·
-  lint ✅ · build ✅
-- ER diyagramı, veri sözlüğü, sorgu belgeleri (`query-results-local.md`,
-  `query-results-supabase.md`), SQL çalışma rehberi, Jira rehberi, backlog, sprint planı, daily
-  rehberi, Sprint 1–2 raporları (Supabase kısmı işlendi)
-
-## Devam eden
-
-- **Sprint 3** (erken başladı, plan değişmedi — D18): teslim noktaları ve CHECK kuralları bitti;
-  sırada görevli girişi, yazma politikaları, Buldum / Kayıp bildir / Bu benim akışı
+- **Sprint 1 (2 Ara, telafi):** 4 tablo, PK/FK, 46 satır seed, RLS salt okuma, Supabase `buluntu`
+  (Frankfurt); sprint1_checks 15/15
+- **Sprint 2 (2 Ara, telafi):** Q01–Q05, 3 View (`security_invoker`), listeleme / filtre / detay /
+  teslim ekranları; sprint2_checks 7/7
+- **Sprint 3 (kod 2 Ara, Jira 8 Ara):** 004 CHECK, 005 teslim noktaları, 006 görevli + Auth, 007 yazma
+  politikaları / başvurular / `teslim_et` / tetikleyici, 008 tarih düzeltmesi; görevli paneli;
+  sprint3_checks 18/18
+- **Sprint 4 (8 Ara):** 009 `v_rapor_konum` (CTE), `v_rapor_kategori`; Q06–Q08; Raporlar ekranı;
+  ER diyagramı 8 tablo; sprint4_checks 7/7
+- **Testler (8 Ara):** `npm test` 107/107 · `test:live` 12/12 · E2E mock 52/52 · canlı E2E 38 + 14 atlandı
+- **Belgeler:** Sprint 1–4 raporları (ayrıntılı; Sprint 1'de sitenin amacı), ekran görüntüleri
+  (`docs/screenshots/sprint-1…4`), veri sözlüğü, sorgu belgeleri
+- **Jira (`buluntu.atlassian.net`, BLT):** Sprint 1 kapalı; Sprint 2, 3, 4 aktif (paralel, D31).
+  İnceleme'de: BLT-33, 34, 35 (Sprint 1–2 raporları, 2 Ara daily), BLT-60, 61 (Sprint 3–4 raporları),
+  BLT-62 (8 Ara daily). Hoca Member olarak ekli.
 
 ## Bekleyen
 
-| İş                                                                         | Durum                                                            |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Gerçek veriyle ekran görüntüleri                                           | Claude (Playwright) — sıradaki                                   |
-| Jira sitesi, issue'lar, sprintler                                          | 👤                                                               |
-| Daily formu                                                                | 👤                                                               |
-| Raporlardaki kalan `[BEKLİYOR]` alanları (Jira kodları, ekran görüntüleri) | Jira + ekran görüntüsü sonrası                                   |
-| " 2" ekli takip edilmeyen kopya dosyalar                                   | Kalacak (kullanıcı kararı, 2 Ara); dokunulmaz                    |
-| `npm run check` tam yeşil                                                  | " 2" kopyalar ve `NEXT_SESSION_PROMPT.md` format uyarısı veriyor |
-| GitHub repo + push                                                         | Kullanıcı onayı bekliyor                                         |
-| Sprint 1 / 2 tag'leri                                                      | Kullanıcı onayıyla                                               |
+| İş                                                       | Durum                                          |
+| -------------------------------------------------------- | ---------------------------------------------- |
+| Canlı yayın: Vercel + Supabase Site URL (BLT-58, BLT-59) | 👤 hesap açma ve onay                          |
+| GitHub repo + push, sprint tag'leri                      | 👤 onay                                        |
+| Sprintleri kapatma (2, 3, 4)                             | Hoca rapor kartlarını Done'a aldıktan sonra    |
+| Demo provası (5 dk)                                      | Yayından sonra (`docs/handover/DEMO_GUIDE.md`) |
+| " 2" ekli kopya dosyalar                                 | Kalacak (D16); dokunulmaz                      |
 
 ## Gerçek test sonuçları
 
@@ -57,10 +42,10 @@ Sprint 1 ve 2'nin kodu, SQL'i, testleri ve dokümanları hazır. **Supabase'de c
 
 ## Engeller
 
-1. ~~Hocanın e-postası bilinmiyor~~ → 2 Aralık 2026'da Jira'ya davet edildi (Member).
-2. Tek kişilik ekip için hoca onayı yok.
+1. Tek kişilik ekip için hoca onayı yok (raporlarda yazılı).
+2. Yayın için kullanıcı onayı.
 
 ## Sıradaki adım
 
-Gerçek veriyle ekran görüntüleri (`docs/screenshots/sprint-1`, `sprint-2`) → kopya dosyalar
-hakkında kullanıcı kararı → Jira kurulumu (👤).
+Kullanıcı onay verirse: GitHub'a push → Vercel'de proje → Supabase Auth Site URL → canlı adreste
+testler → BLT-58/59 Tamam → demo provası.

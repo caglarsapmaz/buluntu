@@ -63,3 +63,27 @@ test.describe('görevli girişi', () => {
     await expect(page.getByRole('alert')).toHaveText('E-posta ya da şifre hatalı.');
   });
 });
+
+test('raporlar sayfası View verisinden özet, konum ve kategori tablolarını gösteriyor', async ({
+  page,
+  api: _api,
+  consoleErrors,
+}) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Raporlar', exact: true }).click();
+  await expect(page).toHaveURL(/#\/raporlar$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Raporlar');
+  const stat = (name) => page.locator(`[data-rapor="${name}"]`);
+  await expect(stat('Toplam kayıt')).toHaveText('24');
+  await expect(stat('Teslim oranı')).toHaveText('%33,3');
+  await expect(stat('Ortalama teslim süresi')).toHaveText('3 gün');
+  await expect(stat('En yoğun konum')).toHaveText('Ana giriş');
+  await expect(
+    page.getByRole('table', { name: 'Konuma göre kayıtlar' }).locator('tbody tr')
+  ).toHaveCount(8);
+  const kategori = page.getByRole('table', { name: 'Kategoriye göre teslim' });
+  await expect(kategori.locator('tbody tr')).toHaveCount(6);
+  await expect(kategori.locator('tbody tr').first()).toContainText('Çanta ve cüzdan');
+  await expect(kategori).toContainText('Teslim yok');
+  expect(consoleErrors).toEqual([]);
+});

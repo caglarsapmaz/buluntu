@@ -1,0 +1,82 @@
+[
+  {
+    "yer_id": 5,
+    "konum": "Ana giriş",
+    "bina": "Kampüs Girişi",
+    "toplam": 4,
+    "kayip_sayisi": 3,
+    "bulunan_sayisi": 1,
+    "teslim_edilen": 1,
+    "yuzde": 16.7
+  },
+  {
+    "yer_id": 7,
+    "konum": "Bahçe",
+    "bina": "Merkez Avlu",
+    "toplam": 4,
+    "kayip_sayisi": 0,
+    "bulunan_sayisi": 4,
+    "teslim_edilen": 0,
+    "yuzde": 16.7
+  },
+  {
+    "yer_id": 6,
+    "konum": "Derslik koridoru",
+    "bina": "B Blok",
+    "toplam": 4,
+    "kayip_sayisi": 1,
+    "bulunan_sayisi": 3,
+    "teslim_edilen": 2,
+    "yuzde": 16.7
+  },
+  {
+    "yer_id": 1,
+    "konum": "Kütüphane",
+    "bina": "Kütüphane Binası",
+    "toplam": 4,
+    "kayip_sayisi": 0,
+    "bulunan_sayisi": 4,
+    "teslim_edilen": 1,
+    "yuzde": 16.7
+  },
+  {
+    "yer_id": 2,
+    "konum": "Öğrenci kafeteryası",
+    "bina": "Sosyal Tesis",
+    "toplam": 3,
+    "kayip_sayisi": 0,
+    "bulunan_sayisi": 3,
+    "teslim_edilen": 1,
+    "yuzde": 12.5
+  },
+  {
+    "yer_id": 3,
+    "konum": "Bilgisayar laboratuvarı",
+    "bina": "A Blok",
+    "toplam": 2,
+    "kayip_sayisi": 0,
+    "bulunan_sayisi": 2,
+    "teslim_edilen": 2,
+    "yuzde": 8.3
+  },
+  {
+    "yer_id": 4,
+    "konum": "Konferans salonu",
+    "bina": "Kültür Merkezi",
+    "toplam": 2,
+    "kayip_sayisi": 1,
+    "bulunan_sayisi": 1,
+    "teslim_edilen": 0,
+    "yuzde": 8.3
+  },
+  {
+    "yer_id": 8,
+    "konum": "Öğrenci işleri",
+    "bina": "İdari Bina",
+    "toplam": 1,
+    "kayip_sayisi": 1,
+    "bulunan_sayisi": 0,
+    "teslim_edilen": 1,
+    "yuzde": 4.2
+  }
+]

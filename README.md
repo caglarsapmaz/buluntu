@@ -14,12 +14,12 @@ aracılığıyla okunur.
 
 ## Durum
 
-| Sprint          | Hedef                                         | Durum                                                                  |
-| --------------- | --------------------------------------------- | ---------------------------------------------------------------------- |
-| 1 · Temel       | 4 tablo, örnek veri, Supabase bağlantısı      | Supabase'de çalıştırıldı ve doğrulandı (2 Aralık 2026) · Jira bekliyor |
-| 2 · Görmek      | JOIN sorguları, View'lar, listeleme ekranları | Supabase'de çalıştırıldı ve doğrulandı (2 Aralık 2026) · Jira bekliyor |
-| 3 · Değiştirmek | CHECK, Auth, ekle/güncelle/sil                | Planlandı                                                              |
-| 4 · Parlatmak   | Rapor ekranı, Q06–Q08, deployment, demo       | Planlandı                                                              |
+| Sprint          | Hedef                                         | Durum                                                              |
+| --------------- | --------------------------------------------- | ------------------------------------------------------------------ |
+| 1 · Temel       | 4 tablo, örnek veri, Supabase bağlantısı      | Bitti, Supabase'de doğrulandı (2 Aralık 2026) · Jira: BLT Sprint 1 |
+| 2 · Görmek      | JOIN sorguları, View'lar, listeleme ekranları | Bitti, Supabase'de doğrulandı (2 Aralık 2026) · Jira: BLT Sprint 2 |
+| 3 · Değiştirmek | CHECK, Auth, ekle/güncelle/sil                | Bitti, Supabase'de doğrulandı (kod 2 Ara, Jira 8 Ara)              |
+| 4 · Parlatmak   | Rapor ekranı, Q06–Q08, deployment, demo       | Rapor ekranı ve Q06–Q08 bitti (8 Ara) · yayın onay bekliyor        |
 
 Ayrıntı: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) ·
 gereksinimler: [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md)

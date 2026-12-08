@@ -1,4 +1,4 @@
-// Q01–Q05 ve View'ları PGlite üzerinde çalıştırıp gerçek çıktıyı Markdown'a yazar.
+// Q01–Q08 ve View'ları PGlite üzerinde çalıştırıp gerçek çıktıyı Markdown'a yazar.
 // Kullanım: npm run db:results > docs/database/query-results-local.md
 import { readdirSync } from 'node:fs';
 import { createDatabase, readSql } from '../tests/helpers/pglite.js';
@@ -35,7 +35,7 @@ for (const f of readdirSync(dir).sort()) {
   console.log(`## ${f}\n\nSatır sayısı: ${rows.length}\n`);
   console.log(table(rows));
 }
-for (const v of ['v_kategori_ozet', 'v_teslim_detay']) {
+for (const v of ['v_kategori_ozet', 'v_teslim_detay', 'v_rapor_konum', 'v_rapor_kategori']) {
   const { rows } = await db.query(`select * from ${v} order by 1`);
   console.log(`## ${v}\n\nSatır sayısı: ${rows.length}\n`);
   console.log(table(rows));
