@@ -2,17 +2,17 @@
 
 _Son oturum: 8 Aralık 2026_
 
-- **Sprint / aşama:** Sprint 4 (Jira'da 8 Aralık'ta açıldı); Sprint 1–3 bitti
-- **Son tamamlanan:** 009 + Q06–Q08 + Raporlar ekranı (Supabase 7/7); ER diyagramı 8 tablo; ekran
-  görüntüleri; Sprint 1–4 raporları; Jira'da BLT-36…62 (Sprint 3–4 işleri, rapor kartları, daily)
+- **Sprint / aşama:** Sprint 4 bitti; proje yayında (https://buluntu.vercel.app)
+- **Son tamamlanan:** GitHub push (private), Vercel yayını, Supabase Auth Site URL, og:image, yayındaki
+  adrese E2E 38 + 14, Jira BLT-58/59/37 Tamam
 - **Üzerinde çalışılan:** Yok
 - **Yarım kalan:** Yok
-- **Son başarılı testler:** `npm test` 107/107, `test:live` 12/12, E2E mock 52/52, canlı 38 + 14 atlandı
+- **Son başarılı testler:** `npm test` 107/107, `test:live` 12/12, E2E mock 52/52, yayındaki adres 38 + 14 atlandı
 - **Çözülmemiş hata:** `npm run check` → `format:check` yalnızca takip edilmeyen " 2" kopyalar ve
   `NEXT_SESSION_PROMPT.md` yüzünden uyarı veriyor (D16)
-- **Onay bekleyen:** GitHub repo + push; Vercel (hesap); sprint tag'leri
-- **Kullanıcıdan beklenen:** Sohbette paylaşılan görevli şifresini değiştirmek; veritabanı şifresinin
-  parola yöneticisine kaydı
-- **Not:** Dev sunucusu (`npm run dev`) açıkken Playwright çalışmaz (Vite 8 command-lock).
-  Jira'da Sprint 2–4 paralel aktif; rapor kartları hoca Done'a alınca sprintler kapatılır.
+- **Onay bekleyen:** Sprint tag'leri; repoyu herkese açma / hocayı ekleme
+- **Kullanıcıdan beklenen:** Görevli şifresini değiştirmek; veritabanı şifresini parola yöneticisine
+  kaydetmek; demo provası
+- **Not:** `main`'e push = otomatik yayın. Dev sunucusu açıkken Playwright çalışmaz (Vite 8
+  command-lock). Yayındaki adrese test: `E2E_LIVE=1 E2E_BASE_URL=https://buluntu.vercel.app npx playwright test`
 - **Sonraki görev:** TASK_QUEUE.md #1

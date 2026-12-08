@@ -2,6 +2,19 @@
 
 Yalnızca gerçekten çalıştırılmış testler yazılır. Çalıştırılmayanlar "ÇALIŞMADI" olarak işaretlenir.
 
+## 8 Aralık 2026 — Yayın (https://buluntu.vercel.app)
+
+| İşlem                                                           | Sonuç                                                                             |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Vercel production deploy (`main`)                               | ✅ READY; `buluntu.vercel.app` atandı                                             |
+| `/` ve `/og-image.png`                                          | ✅ 200 (`text/html`, `image/png`); og:image etiketi HTML'de                       |
+| `E2E_LIVE=1 E2E_BASE_URL=https://buluntu.vercel.app` Playwright | ✅ 38 geçti, 14 atlandı (gönderim testleri yalnızca mock)                         |
+| `npm run test:live`                                             | ✅ 12/12                                                                          |
+| Performans (curl, 3 ölçüm)                                      | Sunucu yanıtı 0,19–0,26 sn · JS 76 KB + CSS 6 KB (gzip)                           |
+| Supabase Auth                                                   | Site URL → `https://buluntu.vercel.app`; Redirect URL'ler: canlı + localhost:5190 |
+
+Davetle görevli girişi canlı adreste **denenmedi** (yeni davet gerekir).
+
 ## 8 Aralık 2026 — Sprint 4 (rapor View'ları, Q06–Q08, Raporlar ekranı)
 
 ### Supabase (`buluntu`, eu-central-1)
