@@ -1,107 +1,291 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
-<rect width="1160" height="560" fill="#F5F4EF"/>
-<text x="40" y="46" font-size="22" font-weight="700" fill="#254438">Buluntu · ER diyagramı</text>
-<text x="1120" y="46" font-size="13" fill="#5B635D" text-anchor="end">PostgreSQL · Supabase · Sprint 1 şeması</text>
-<rect x="40" y="80" width="290" height="128" fill="#FAFAF6" stroke="#222A24" stroke-width="1.5"/>
-<rect x="40" y="80" width="290" height="38" fill="#254438"/>
-<text x="54" y="105" font-size="16" font-weight="700" fill="#F5F4EF">kategori</text>
-<text x="52" y="137" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
-<text x="106" y="137" font-size="14" font-weight="600" fill="#222A24">id</text>
-<text x="318" y="137" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
-<line x1="40" y1="146" x2="330" y2="146" stroke="#D6D8D0"/>
-<text x="52" y="165" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace">UQ</text>
-<text x="106" y="165" font-size="14" font-weight="400" fill="#222A24">ad</text>
-<text x="318" y="165" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
-<line x1="40" y1="174" x2="330" y2="174" stroke="#D6D8D0"/>
-<text x="52" y="193" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="106" y="193" font-size="14" font-weight="400" fill="#222A24">aciklama</text>
-<text x="318" y="193" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
-<rect x="40" y="330" width="290" height="128" fill="#FAFAF6" stroke="#222A24" stroke-width="1.5"/>
-<rect x="40" y="330" width="290" height="38" fill="#254438"/>
-<text x="54" y="355" font-size="16" font-weight="700" fill="#F5F4EF">yer</text>
-<text x="52" y="387" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
-<text x="106" y="387" font-size="14" font-weight="600" fill="#222A24">id</text>
-<text x="318" y="387" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
-<line x1="40" y1="396" x2="330" y2="396" stroke="#D6D8D0"/>
-<text x="52" y="415" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace">UQ¹</text>
-<text x="106" y="415" font-size="14" font-weight="400" fill="#222A24">ad</text>
-<text x="318" y="415" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
-<line x1="40" y1="424" x2="330" y2="424" stroke="#D6D8D0"/>
-<text x="52" y="443" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace">UQ¹</text>
-<text x="106" y="443" font-size="14" font-weight="400" fill="#222A24">bina</text>
-<text x="318" y="443" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
-<rect x="430" y="80" width="290" height="296" fill="#FAFAF6" stroke="#222A24" stroke-width="1.5"/>
-<rect x="430" y="80" width="290" height="38" fill="#254438"/>
-<text x="444" y="105" font-size="16" font-weight="700" fill="#F5F4EF">esya</text>
-<text x="442" y="137" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
-<text x="496" y="137" font-size="14" font-weight="600" fill="#222A24">id</text>
-<text x="708" y="137" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
-<line x1="430" y1="146" x2="720" y2="146" stroke="#D6D8D0"/>
-<text x="442" y="165" font-size="11" font-weight="700" fill="#C6A05B" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
-<text x="496" y="165" font-size="14" font-weight="400" fill="#222A24">kategori_id</text>
-<text x="708" y="165" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
-<line x1="430" y1="174" x2="720" y2="174" stroke="#D6D8D0"/>
-<text x="442" y="193" font-size="11" font-weight="700" fill="#C6A05B" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
-<text x="496" y="193" font-size="14" font-weight="400" fill="#222A24">yer_id</text>
-<text x="708" y="193" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
-<line x1="430" y1="202" x2="720" y2="202" stroke="#D6D8D0"/>
-<text x="442" y="221" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="496" y="221" font-size="14" font-weight="400" fill="#222A24">baslik</text>
-<text x="708" y="221" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
-<line x1="430" y1="230" x2="720" y2="230" stroke="#D6D8D0"/>
-<text x="442" y="249" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="496" y="249" font-size="14" font-weight="400" fill="#222A24">aciklama</text>
-<text x="708" y="249" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
-<line x1="430" y1="258" x2="720" y2="258" stroke="#D6D8D0"/>
-<text x="442" y="277" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="496" y="277" font-size="14" font-weight="400" fill="#222A24">bildirim_turu</text>
-<text x="708" y="277" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
-<line x1="430" y1="286" x2="720" y2="286" stroke="#D6D8D0"/>
-<text x="442" y="305" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="496" y="305" font-size="14" font-weight="400" fill="#222A24">durum</text>
-<text x="708" y="305" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
-<line x1="430" y1="314" x2="720" y2="314" stroke="#D6D8D0"/>
-<text x="442" y="333" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="496" y="333" font-size="14" font-weight="400" fill="#222A24">olay_tarihi</text>
-<text x="708" y="333" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">date</text>
-<line x1="430" y1="342" x2="720" y2="342" stroke="#D6D8D0"/>
-<text x="442" y="361" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="496" y="361" font-size="14" font-weight="400" fill="#222A24">kayit_zamani</text>
-<text x="708" y="361" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz ?</text>
-<rect x="830" y="80" width="290" height="156" fill="#FAFAF6" stroke="#222A24" stroke-width="1.5"/>
-<rect x="830" y="80" width="290" height="38" fill="#254438"/>
-<text x="844" y="105" font-size="16" font-weight="700" fill="#F5F4EF">teslim</text>
-<text x="842" y="137" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
-<text x="896" y="137" font-size="14" font-weight="600" fill="#222A24">id</text>
-<text x="1108" y="137" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
-<line x1="830" y1="146" x2="1120" y2="146" stroke="#D6D8D0"/>
-<text x="842" y="165" font-size="11" font-weight="700" fill="#C6A05B" font-family="IBM Plex Mono, Menlo, monospace">FK,UQ</text>
-<text x="896" y="165" font-size="14" font-weight="400" fill="#222A24">esya_id</text>
-<text x="1108" y="165" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
-<line x1="830" y1="174" x2="1120" y2="174" stroke="#D6D8D0"/>
-<text x="842" y="193" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="896" y="193" font-size="14" font-weight="400" fill="#222A24">teslim_tarihi</text>
-<text x="1108" y="193" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz</text>
-<line x1="830" y1="202" x2="1120" y2="202" stroke="#D6D8D0"/>
-<text x="842" y="221" font-size="11" font-weight="700" fill="#254438" font-family="IBM Plex Mono, Menlo, monospace"></text>
-<text x="896" y="221" font-size="14" font-weight="400" fill="#222A24">teslim_notu</text>
-<text x="1108" y="221" font-size="12" fill="#5B635D" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
-<path d="M330 132.0 H375 V160.0 H430" fill="none" stroke="#222A24" stroke-width="1.5"/>
-<circle cx="330" cy="132.0" r="3.5" fill="#222A24"/>
-<path d="M421 154.0 L430 160.0 L421 166.0" fill="none" stroke="#222A24" stroke-width="1.5"/>
-<text x="338" y="125.0" font-size="13" font-weight="700" fill="#254438">1</text>
-<text x="420" y="151.0" font-size="13" font-weight="700" fill="#254438" text-anchor="end">N</text>
-<path d="M330 382.0 H395 V188.0 H430" fill="none" stroke="#222A24" stroke-width="1.5"/>
-<circle cx="330" cy="382.0" r="3.5" fill="#222A24"/>
-<path d="M421 182.0 L430 188.0 L421 194.0" fill="none" stroke="#222A24" stroke-width="1.5"/>
-<text x="338" y="375.0" font-size="13" font-weight="700" fill="#254438">1</text>
-<text x="420" y="179.0" font-size="13" font-weight="700" fill="#254438" text-anchor="end">N</text>
-<path d="M720 132.0 H775 V160.0 H830" fill="none" stroke="#222A24" stroke-width="1.5"/>
-<circle cx="720" cy="132.0" r="3.5" fill="#222A24"/>
-<path d="M821 154.0 L830 160.0 L821 166.0" fill="none" stroke="#222A24" stroke-width="1.5"/>
-<text x="728" y="125.0" font-size="13" font-weight="700" fill="#254438">1</text>
-<text x="820" y="151.0" font-size="13" font-weight="700" fill="#254438" text-anchor="end">0..1</text>
-<text x="40" y="490" font-size="13" fill="#5B635D">PK birincil anahtar · FK yabancı anahtar · UQ benzersiz · UQ¹ (ad, bina) birlikte benzersiz</text>
-<text x="40" y="512" font-size="13" fill="#5B635D">? NULL olabilir; diğer tüm kolonlar NOT NULL · id kolonları GENERATED ALWAYS AS IDENTITY</text>
-<text x="40" y="534" font-size="13" fill="#5B635D">kategori 1:N esya · yer 1:N esya · esya 1:0..1 teslim (teslim.esya_id UNIQUE)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1150" viewBox="0 0 1460 1150" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<rect width="1460" height="1150" fill="#F6F6F3"/>
+<text x="40" y="46" font-size="22" font-weight="700" fill="#22402F">Buluntu · ER diyagramı</text>
+<text x="1420" y="46" font-size="13" fill="#5A625C" text-anchor="end">PostgreSQL · Supabase · 8 tablo (Sprint 1–4)</text>
+<path d="M330 131.0 H715 V157.0 H760" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="330" cy="131.0" r="3.5" fill="#1B211D"/>
+<path d="M751 151.0 L760 157.0 L751 163.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="336" y="125.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="750" y="149.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">N</text>
+<path d="M330 311.0 H730 V183.0 H760" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="330" cy="311.0" r="3.5" fill="#1B211D"/>
+<path d="M751 177.0 L760 183.0 L751 189.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="336" y="305.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="750" y="175.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">N</text>
+<path d="M330 311.0 H360 V547.0 H400" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="330" cy="311.0" r="3.5" fill="#1B211D"/>
+<path d="M391 541.0 L400 547.0 L391 553.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="336" y="305.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="390" y="539.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">N</text>
+<path d="M690 521.0 H745 V209.0 H760" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="690" cy="521.0" r="3.5" fill="#1B211D"/>
+<path d="M751 203.0 L760 209.0 L751 215.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="696" y="515.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="750" y="201.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">0..N</text>
+<path d="M690 521.0 H745 V663.0 H760" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="690" cy="521.0" r="3.5" fill="#1B211D"/>
+<path d="M751 657.0 L760 663.0 L751 669.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="696" y="515.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="750" y="655.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">0..N</text>
+<path d="M1050 131.0 H1075 V157.0 H1120" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="1050" cy="131.0" r="3.5" fill="#1B211D"/>
+<path d="M1111 151.0 L1120 157.0 L1111 163.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="1056" y="125.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="1110" y="149.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">0..1</text>
+<path d="M1050 131.0 H1088 V337.0 H1120" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="1050" cy="131.0" r="3.5" fill="#1B211D"/>
+<path d="M1111 331.0 L1120 337.0 L1111 343.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="1056" y="125.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="1110" y="329.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">N</text>
+<path d="M1050 131.0 H1101 V847.0 H1120" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<circle cx="1050" cy="131.0" r="3.5" fill="#1B211D"/>
+<path d="M1111 841.0 L1120 847.0 L1111 853.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="1056" y="125.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="1110" y="839.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">0..1</text>
+<path d="M330 131.0 H345 V1010 H1080 V613.0 H1120" fill="none" stroke="#1B211D" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="330" cy="131.0" r="3.5" fill="#1B211D"/>
+<path d="M1111 607.0 L1120 613.0 L1111 619.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="336" y="125.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="1110" y="605.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">N</text>
+<path d="M330 311.0 H375 V1025 H1092 V639.0 H1120" fill="none" stroke="#1B211D" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="330" cy="311.0" r="3.5" fill="#1B211D"/>
+<path d="M1111 633.0 L1120 639.0 L1111 645.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="336" y="305.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="1110" y="631.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">N</text>
+<path d="M690 521.0 H705 V1040 H1106 V665.0 H1120" fill="none" stroke="#1B211D" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="690" cy="521.0" r="3.5" fill="#1B211D"/>
+<path d="M1111 659.0 L1120 665.0 L1111 671.0" fill="none" stroke="#1B211D" stroke-width="1.4"/>
+<text x="696" y="515.0" font-size="12" font-weight="700" fill="#22402F">1</text>
+<text x="1110" y="657.0" font-size="12" font-weight="700" fill="#22402F" text-anchor="end">0..N</text>
+<rect x="40" y="80" width="290" height="122" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="40" y="80" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="40" y="112" width="290" height="6" fill="#22402F"/>
+<text x="54" y="105" font-size="16" font-weight="700" fill="#F6F6F3">kategori</text>
+<text x="50" y="136" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
+<text x="102" y="136" font-size="13.5" font-weight="600" fill="#1B211D">id</text>
+<text x="320" y="136" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="40" y1="144" x2="330" y2="144" stroke="#E0E3DC"/>
+<text x="50" y="162" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">UQ</text>
+<text x="102" y="162" font-size="13.5" font-weight="400" fill="#1B211D">ad</text>
+<text x="320" y="162" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="40" y1="170" x2="330" y2="170" stroke="#E0E3DC"/>
+<text x="50" y="188" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="102" y="188" font-size="13.5" font-weight="400" fill="#1B211D">aciklama</text>
+<text x="320" y="188" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<rect x="40" y="260" width="290" height="122" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="40" y="260" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="40" y="292" width="290" height="6" fill="#22402F"/>
+<text x="54" y="285" font-size="16" font-weight="700" fill="#F6F6F3">yer</text>
+<text x="50" y="316" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
+<text x="102" y="316" font-size="13.5" font-weight="600" fill="#1B211D">id</text>
+<text x="320" y="316" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="40" y1="324" x2="330" y2="324" stroke="#E0E3DC"/>
+<text x="50" y="342" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">UQ¹</text>
+<text x="102" y="342" font-size="13.5" font-weight="400" fill="#1B211D">ad</text>
+<text x="320" y="342" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="40" y1="350" x2="330" y2="350" stroke="#E0E3DC"/>
+<text x="50" y="368" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">UQ¹</text>
+<text x="102" y="368" font-size="13.5" font-weight="400" fill="#1B211D">bina</text>
+<text x="320" y="368" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<rect x="400" y="470" width="290" height="200" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="400" y="470" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="400" y="502" width="290" height="6" fill="#22402F"/>
+<text x="414" y="495" font-size="16" font-weight="700" fill="#F6F6F3">teslim_noktasi</text>
+<text x="410" y="526" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
+<text x="462" y="526" font-size="13.5" font-weight="600" fill="#1B211D">id</text>
+<text x="680" y="526" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="400" y1="534" x2="690" y2="534" stroke="#E0E3DC"/>
+<text x="410" y="552" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="462" y="552" font-size="13.5" font-weight="400" fill="#1B211D">yer_id</text>
+<text x="680" y="552" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="400" y1="560" x2="690" y2="560" stroke="#E0E3DC"/>
+<text x="410" y="578" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">UQ</text>
+<text x="462" y="578" font-size="13.5" font-weight="400" fill="#1B211D">ad</text>
+<text x="680" y="578" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="400" y1="586" x2="690" y2="586" stroke="#E0E3DC"/>
+<text x="410" y="604" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="462" y="604" font-size="13.5" font-weight="400" fill="#1B211D">calisma_saatleri</text>
+<text x="680" y="604" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="400" y1="612" x2="690" y2="612" stroke="#E0E3DC"/>
+<text x="410" y="630" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="462" y="630" font-size="13.5" font-weight="400" fill="#1B211D">telefon</text>
+<text x="680" y="630" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<line x1="400" y1="638" x2="690" y2="638" stroke="#E0E3DC"/>
+<text x="410" y="656" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="462" y="656" font-size="13.5" font-weight="400" fill="#1B211D">aciklama</text>
+<text x="680" y="656" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<rect x="760" y="80" width="290" height="304" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="760" y="80" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="760" y="112" width="290" height="6" fill="#22402F"/>
+<text x="774" y="105" font-size="16" font-weight="700" fill="#F6F6F3">esya</text>
+<text x="770" y="136" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
+<text x="822" y="136" font-size="13.5" font-weight="600" fill="#1B211D">id</text>
+<text x="1040" y="136" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="760" y1="144" x2="1050" y2="144" stroke="#E0E3DC"/>
+<text x="770" y="162" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="822" y="162" font-size="13.5" font-weight="400" fill="#1B211D">kategori_id</text>
+<text x="1040" y="162" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="760" y1="170" x2="1050" y2="170" stroke="#E0E3DC"/>
+<text x="770" y="188" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="822" y="188" font-size="13.5" font-weight="400" fill="#1B211D">yer_id</text>
+<text x="1040" y="188" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="760" y1="196" x2="1050" y2="196" stroke="#E0E3DC"/>
+<text x="770" y="214" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="822" y="214" font-size="13.5" font-weight="400" fill="#1B211D">teslim_noktasi_id</text>
+<text x="1040" y="214" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint ?</text>
+<line x1="760" y1="222" x2="1050" y2="222" stroke="#E0E3DC"/>
+<text x="770" y="240" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="240" font-size="13.5" font-weight="400" fill="#1B211D">baslik</text>
+<text x="1040" y="240" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="760" y1="248" x2="1050" y2="248" stroke="#E0E3DC"/>
+<text x="770" y="266" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="266" font-size="13.5" font-weight="400" fill="#1B211D">aciklama</text>
+<text x="1040" y="266" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<line x1="760" y1="274" x2="1050" y2="274" stroke="#E0E3DC"/>
+<text x="770" y="292" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="292" font-size="13.5" font-weight="400" fill="#1B211D">bildirim_turu</text>
+<text x="1040" y="292" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="760" y1="300" x2="1050" y2="300" stroke="#E0E3DC"/>
+<text x="770" y="318" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="318" font-size="13.5" font-weight="400" fill="#1B211D">durum</text>
+<text x="1040" y="318" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="760" y1="326" x2="1050" y2="326" stroke="#E0E3DC"/>
+<text x="770" y="344" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="344" font-size="13.5" font-weight="400" fill="#1B211D">olay_tarihi</text>
+<text x="1040" y="344" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">date</text>
+<line x1="760" y1="352" x2="1050" y2="352" stroke="#E0E3DC"/>
+<text x="770" y="370" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="370" font-size="13.5" font-weight="400" fill="#1B211D">kayit_zamani</text>
+<text x="1040" y="370" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz ?</text>
+<rect x="760" y="560" width="290" height="148" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="760" y="560" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="760" y="592" width="290" height="6" fill="#22402F"/>
+<text x="774" y="585" font-size="16" font-weight="700" fill="#F6F6F3">gorevli</text>
+<text x="770" y="616" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">PK,FK</text>
+<text x="822" y="616" font-size="13.5" font-weight="600" fill="#1B211D">user_id</text>
+<text x="1040" y="616" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">uuid</text>
+<line x1="760" y1="624" x2="1050" y2="624" stroke="#E0E3DC"/>
+<text x="770" y="642" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="642" font-size="13.5" font-weight="400" fill="#1B211D">ad</text>
+<text x="1040" y="642" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="760" y1="650" x2="1050" y2="650" stroke="#E0E3DC"/>
+<text x="770" y="668" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="822" y="668" font-size="13.5" font-weight="400" fill="#1B211D">teslim_noktasi_id</text>
+<text x="1040" y="668" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint ?</text>
+<line x1="760" y1="676" x2="1050" y2="676" stroke="#E0E3DC"/>
+<text x="770" y="694" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="822" y="694" font-size="13.5" font-weight="400" fill="#1B211D">eklenme_zamani</text>
+<text x="1040" y="694" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz</text>
+<rect x="1120" y="80" width="290" height="148" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="1120" y="80" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="1120" y="112" width="290" height="6" fill="#22402F"/>
+<text x="1134" y="105" font-size="16" font-weight="700" fill="#F6F6F3">teslim</text>
+<text x="1130" y="136" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
+<text x="1182" y="136" font-size="13.5" font-weight="600" fill="#1B211D">id</text>
+<text x="1400" y="136" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="1120" y1="144" x2="1410" y2="144" stroke="#E0E3DC"/>
+<text x="1130" y="162" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK,UQ</text>
+<text x="1182" y="162" font-size="13.5" font-weight="400" fill="#1B211D">esya_id</text>
+<text x="1400" y="162" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="1120" y1="170" x2="1410" y2="170" stroke="#E0E3DC"/>
+<text x="1130" y="188" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="188" font-size="13.5" font-weight="400" fill="#1B211D">teslim_tarihi</text>
+<text x="1400" y="188" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz</text>
+<line x1="1120" y1="196" x2="1410" y2="196" stroke="#E0E3DC"/>
+<text x="1130" y="214" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="214" font-size="13.5" font-weight="400" fill="#1B211D">teslim_notu</text>
+<text x="1400" y="214" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<rect x="1120" y="260" width="290" height="226" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="1120" y="260" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="1120" y="292" width="290" height="6" fill="#22402F"/>
+<text x="1134" y="285" font-size="16" font-weight="700" fill="#F6F6F3">sahiplik_talebi</text>
+<text x="1130" y="316" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
+<text x="1182" y="316" font-size="13.5" font-weight="600" fill="#1B211D">id</text>
+<text x="1400" y="316" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="1120" y1="324" x2="1410" y2="324" stroke="#E0E3DC"/>
+<text x="1130" y="342" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="1182" y="342" font-size="13.5" font-weight="400" fill="#1B211D">esya_id</text>
+<text x="1400" y="342" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="1120" y1="350" x2="1410" y2="350" stroke="#E0E3DC"/>
+<text x="1130" y="368" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="368" font-size="13.5" font-weight="400" fill="#1B211D">iletisim_eposta</text>
+<text x="1400" y="368" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="1120" y1="376" x2="1410" y2="376" stroke="#E0E3DC"/>
+<text x="1130" y="394" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="394" font-size="13.5" font-weight="400" fill="#1B211D">aciklama</text>
+<text x="1400" y="394" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="1120" y1="402" x2="1410" y2="402" stroke="#E0E3DC"/>
+<text x="1130" y="420" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="420" font-size="13.5" font-weight="400" fill="#1B211D">durum</text>
+<text x="1400" y="420" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="1120" y1="428" x2="1410" y2="428" stroke="#E0E3DC"/>
+<text x="1130" y="446" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="446" font-size="13.5" font-weight="400" fill="#1B211D">olusturma_zamani</text>
+<text x="1400" y="446" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz</text>
+<line x1="1120" y1="454" x2="1410" y2="454" stroke="#E0E3DC"/>
+<text x="1130" y="472" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="472" font-size="13.5" font-weight="400" fill="#1B211D">karar_zamani</text>
+<text x="1400" y="472" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz ?</text>
+<rect x="1120" y="510" width="290" height="408" fill="#FFFFFF" stroke="#1B211D" stroke-width="1.4" rx="4"/>
+<rect x="1120" y="510" width="290" height="38" fill="#22402F" rx="4"/>
+<rect x="1120" y="542" width="290" height="6" fill="#22402F"/>
+<text x="1134" y="535" font-size="16" font-weight="700" fill="#F6F6F3">bildirim</text>
+<text x="1130" y="566" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace">PK</text>
+<text x="1182" y="566" font-size="13.5" font-weight="600" fill="#1B211D">id</text>
+<text x="1400" y="566" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="1120" y1="574" x2="1410" y2="574" stroke="#E0E3DC"/>
+<text x="1130" y="592" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="592" font-size="13.5" font-weight="400" fill="#1B211D">tur</text>
+<text x="1400" y="592" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="1120" y1="600" x2="1410" y2="600" stroke="#E0E3DC"/>
+<text x="1130" y="618" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="1182" y="618" font-size="13.5" font-weight="400" fill="#1B211D">kategori_id</text>
+<text x="1400" y="618" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="1120" y1="626" x2="1410" y2="626" stroke="#E0E3DC"/>
+<text x="1130" y="644" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="1182" y="644" font-size="13.5" font-weight="400" fill="#1B211D">yer_id</text>
+<text x="1400" y="644" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint</text>
+<line x1="1120" y1="652" x2="1410" y2="652" stroke="#E0E3DC"/>
+<text x="1130" y="670" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK</text>
+<text x="1182" y="670" font-size="13.5" font-weight="400" fill="#1B211D">teslim_noktasi_id</text>
+<text x="1400" y="670" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint ?</text>
+<line x1="1120" y1="678" x2="1410" y2="678" stroke="#E0E3DC"/>
+<text x="1130" y="696" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="696" font-size="13.5" font-weight="400" fill="#1B211D">baslik</text>
+<text x="1400" y="696" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="1120" y1="704" x2="1410" y2="704" stroke="#E0E3DC"/>
+<text x="1130" y="722" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="722" font-size="13.5" font-weight="400" fill="#1B211D">aciklama</text>
+<text x="1400" y="722" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<line x1="1120" y1="730" x2="1410" y2="730" stroke="#E0E3DC"/>
+<text x="1130" y="748" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="748" font-size="13.5" font-weight="400" fill="#1B211D">ayirt_edici</text>
+<text x="1400" y="748" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<line x1="1120" y1="756" x2="1410" y2="756" stroke="#E0E3DC"/>
+<text x="1130" y="774" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="774" font-size="13.5" font-weight="400" fill="#1B211D">olay_tarihi</text>
+<text x="1400" y="774" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">date</text>
+<line x1="1120" y1="782" x2="1410" y2="782" stroke="#E0E3DC"/>
+<text x="1130" y="800" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="800" font-size="13.5" font-weight="400" fill="#1B211D">iletisim_eposta</text>
+<text x="1400" y="800" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text ?</text>
+<line x1="1120" y1="808" x2="1410" y2="808" stroke="#E0E3DC"/>
+<text x="1130" y="826" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="826" font-size="13.5" font-weight="400" fill="#1B211D">durum</text>
+<text x="1400" y="826" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">text</text>
+<line x1="1120" y1="834" x2="1410" y2="834" stroke="#E0E3DC"/>
+<text x="1130" y="852" font-size="10.5" font-weight="700" fill="#7C9A86" font-family="IBM Plex Mono, Menlo, monospace">FK,UQ</text>
+<text x="1182" y="852" font-size="13.5" font-weight="400" fill="#1B211D">esya_id</text>
+<text x="1400" y="852" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">bigint ?</text>
+<line x1="1120" y1="860" x2="1410" y2="860" stroke="#E0E3DC"/>
+<text x="1130" y="878" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="878" font-size="13.5" font-weight="400" fill="#1B211D">olusturma_zamani</text>
+<text x="1400" y="878" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz</text>
+<line x1="1120" y1="886" x2="1410" y2="886" stroke="#E0E3DC"/>
+<text x="1130" y="904" font-size="10.5" font-weight="700" fill="#22402F" font-family="IBM Plex Mono, Menlo, monospace"></text>
+<text x="1182" y="904" font-size="13.5" font-weight="400" fill="#1B211D">karar_zamani</text>
+<text x="1400" y="904" font-size="11.5" fill="#5A625C" text-anchor="end" font-family="IBM Plex Mono, Menlo, monospace">timestamptz ?</text>
+<text x="40" y="1088" font-size="12.5" fill="#5A625C">PK birincil anahtar · FK yabancı anahtar · UQ benzersiz · UQ¹ (ad, bina) birlikte benzersiz · ? NULL olabilir</text>
+<text x="40" y="1108" font-size="12.5" fill="#5A625C">Kesikli çizgi: bildirim → kategori / yer / teslim_noktasi · gorevli.user_id → auth.users (Supabase Auth)</text>
+<text x="40" y="1128" font-size="12.5" fill="#5A625C">esya 1:0..1 teslim (teslim.esya_id UNIQUE) · onaylanan bildirim 1:0..1 esya (bildirim.esya_id UNIQUE)</text>
 </svg>

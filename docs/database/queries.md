@@ -1,7 +1,7 @@
 # SQL sorguları
 
-Final teslim için 8 sorgu gerekiyor (PDF s.23). Q01–Q05 Sprint 2'de yazıldı ve test edildi;
-Q06–Q08 Sprint 4 backlog'unda.
+Final teslim için 8 sorgu gerekiyor (PDF s.23). Q01–Q05 Sprint 2'de, Q06–Q08 Sprint 4'te yazıldı ve
+test edildi (`tests/sql/sprint2-queries.test.js`, `tests/sql/sprint4-rapor.test.js`).
 
 **Sonuç durumu:**
 
@@ -11,16 +11,16 @@ Q06–Q08 Sprint 4 backlog'unda.
 - **Supabase:** 2 Aralık 2026'da SQL Editor'da çalıştırıldı; çıktılar yerelle aynı:
   [`query-results-supabase.md`](query-results-supabase.md). Ekran görüntüsü henüz alınmadı.
 
-| No  | Konu                   | Dosya                                                         | Durum              |
-| --- | ---------------------- | ------------------------------------------------------------- | ------------------ |
-| Q01 | INNER JOIN             | `supabase/queries/q01_esya_listesi_inner_join.sql`            | Yerelde doğrulandı |
-| Q02 | LEFT JOIN              | `supabase/queries/q02_teslim_durumu_left_join.sql`            | Yerelde doğrulandı |
-| Q03 | GROUP BY + HAVING      | `supabase/queries/q03_kategori_sayilari_group_having.sql`     | Yerelde doğrulandı |
-| Q04 | CASE WHEN              | `supabase/queries/q04_durum_etiketleri_case.sql`              | Yerelde doğrulandı |
-| Q05 | Alt sorgu              | `supabase/queries/q05_ortalama_ustu_kategoriler_subquery.sql` | Yerelde doğrulandı |
-| Q06 | CTE (WITH)             | Sprint 4                                                      | Planlandı          |
-| Q07 | Aggregate oran         | Sprint 4                                                      | Planlandı          |
-| Q08 | Tarih farkı ortalaması | Sprint 4                                                      | Planlandı          |
+| No  | Konu                        | Dosya                                                         | Durum                            |
+| --- | --------------------------- | ------------------------------------------------------------- | -------------------------------- |
+| Q01 | INNER JOIN                  | `supabase/queries/q01_esya_listesi_inner_join.sql`            | Yerelde doğrulandı               |
+| Q02 | LEFT JOIN                   | `supabase/queries/q02_teslim_durumu_left_join.sql`            | Yerelde doğrulandı               |
+| Q03 | GROUP BY + HAVING           | `supabase/queries/q03_kategori_sayilari_group_having.sql`     | Yerelde doğrulandı               |
+| Q04 | CASE WHEN                   | `supabase/queries/q04_durum_etiketleri_case.sql`              | Yerelde doğrulandı               |
+| Q05 | Alt sorgu                   | `supabase/queries/q05_ortalama_ustu_kategoriler_subquery.sql` | Yerelde doğrulandı               |
+| Q06 | CTE (WITH)                  | `supabase/queries/q06_konum_yogunlugu_cte.sql`                | Yerelde + Supabase'de doğrulandı |
+| Q07 | LEFT JOIN + oran            | `supabase/queries/q07_teslim_orani.sql`                       | Yerelde + Supabase'de doğrulandı |
+| Q08 | GROUPING SETS + tarih farkı | `supabase/queries/q08_ortalama_teslim_suresi.sql`             | Yerelde + Supabase'de doğrulandı |
 
 ---
 
@@ -66,8 +66,28 @@ Q06–Q08 Sprint 4 backlog'unda.
 
 ---
 
-## Sprint 4 planı
+## Q06 · CTE (WITH) — konum yoğunluğu
 
-- **Q06 · CTE:** `with konum_sayilari as (…)` ile konum başına kayıp/bulunan dağılımı → konum raporu.
-- **Q07 · Teslim oranı:** Kategori bazında `teslim_edilen / toplam` yüzdesi (`round`, `nullif` ile 0'a bölme koruması).
-- **Q08 · Ortalama teslim süresi:** `avg(teslim_tarihi::date - olay_tarihi)` gün cinsinden.
+- **Amaç:** Her konumda kaç kayıt olduğunu ve tüm kayıtlar içindeki payını bulmak.
+- **Nasıl:** `konum_sayilari` CTE'si konum başına kayıp/bulunan sayar, `genel` CTE'si toplamı bulur;
+  son sorgu ikisini `cross join` ile birleştirip yüzdeyi hesaplar.
+- **Gerçek (yerel ve Supabase):** Ana giriş, Bahçe, Derslik koridoru, Kütüphane 4'er kayıt (%16,7);
+  en az: Öğrenci işleri 1 (%4,2).
+- **Uygulamada:** Raporlar ekranındaki "Konuma göre kayıtlar" tablosu (`v_rapor_konum`).
+
+## Q07 · LEFT JOIN + oran — kategori bazında teslim oranı
+
+- **Amaç:** Her kategoride kayıtların yüzde kaçının sahibine ulaştığını bulmak.
+- **Nasıl:** `kategori ⟕ esya ⟕ teslim`; `count(t.id) / nullif(count(e.id), 0)` sıfıra bölmeyi önler,
+  LEFT JOIN teslimi olmayan kategoriyi 0 ile getirir.
+- **Gerçek:** Çanta ve cüzdan %66,7 · Kırtasiye %40 · Elektronik %33,3 · Giyim / Kişisel eşya %25 · Diğer %0.
+- **Uygulamada:** Raporlar ekranındaki teslim oranı çubukları (`v_rapor_kategori`).
+
+## Q08 · GROUPING SETS — ortalama teslim süresi
+
+- **Amaç:** Olay gününden teslime kadar geçen ortalama gün sayısını kategori bazında ve genel olarak
+  tek sorguda bulmak.
+- **Nasıl:** `(teslim_tarihi at time zone 'Europe/Istanbul')::date - olay_tarihi` gün farkı;
+  `group by grouping sets ((k.ad), ())` kategori satırlarına ek olarak "Tümü" satırını üretir.
+- **Gerçek:** Tümü 8 teslim, ortalama 3,0 gün (en kısa 1, en uzun 7) · en hızlı Elektronik 1,5 gün.
+- **Uygulamada:** Raporlar ekranındaki "Ortalama teslim süresi".
