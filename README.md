@@ -6,6 +6,8 @@
 > Eğitim amaçlı bir prototiptir; üniversitenin resmî sistemi değildir. Tüm eşya, konum ve teslim
 > kayıtları kurgusaldır.
 
+**Canlı:** https://buluntu.vercel.app
+
 Kampüste kaybolan ve bulunan eşyaları kategori, konum ve durum bilgileriyle listeler; sahibine
 teslim edilen eşyaların kaydını tutar. Veriler Supabase üzerindeki PostgreSQL'den, View'lar
 aracılığıyla okunur.
@@ -19,7 +21,7 @@ aracılığıyla okunur.
 | 1 · Temel       | 4 tablo, örnek veri, Supabase bağlantısı      | Bitti, Supabase'de doğrulandı (2 Aralık 2026) · Jira: BLT Sprint 1 |
 | 2 · Görmek      | JOIN sorguları, View'lar, listeleme ekranları | Bitti, Supabase'de doğrulandı (2 Aralık 2026) · Jira: BLT Sprint 2 |
 | 3 · Değiştirmek | CHECK, Auth, ekle/güncelle/sil                | Bitti, Supabase'de doğrulandı (kod 2 Ara, Jira 8 Ara)              |
-| 4 · Parlatmak   | Rapor ekranı, Q06–Q08, deployment, demo       | Rapor ekranı ve Q06–Q08 bitti (8 Ara) · yayın onay bekliyor        |
+| 4 · Parlatmak   | Rapor ekranı, Q06–Q08, deployment, demo       | Bitti, yayında (8 Aralık 2026)                                     |
 
 Ayrıntı: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) ·
 gereksinimler: [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md)
@@ -73,7 +75,8 @@ Son sonuçlar: [`docs/handover/TEST_RESULTS.md`](docs/handover/TEST_RESULTS.md).
 ## Deployment
 
 Vercel'de statik site: Framework **Vite**, build `npm run build`, çıktı `dist`, iki ortam
-değişkeni. Ayrıntı: [`docs/SETUP.md`](docs/SETUP.md) (C bölümü). Henüz yayınlanmadı.
+değişkeni. Ayrıntı: [`docs/SETUP.md`](docs/SETUP.md) (C bölümü). Yayında: https://buluntu.vercel.app
+(`main` dalına her push otomatik yayınlanır). Supabase Auth Site URL bu adres.
 
 ## Belgeler
 

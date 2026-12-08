@@ -26,14 +26,14 @@ Sırayla. Her biri bitince işaretle.
 
 ## Onay gerekenler (Claude izin bekliyor)
 
-- [ ] GitHub'da `caglarsapmaz/buluntu` reposunu oluşturup push etmek (public mi private mi?).
-- [ ] Vercel'e deploy (Sprint 4'te zorunlu; şimdi isteğe bağlı).
+- [x] GitHub'da `caglarsapmaz/buluntu` reposu (private) oluşturuldu ve push edildi (8 Ara).
+- [x] Vercel'e deploy: https://buluntu.vercel.app (8 Ara).
 
 ## Kayıt
 
-| Bilgi               | Değer |
-| ------------------- | ----- |
-| Jira site           |       |
-| Supabase proje kodu |       |
-| GitHub repo         |       |
-| Vercel adresi       |       |
+| Bilgi               | Değer                                     |
+| ------------------- | ----------------------------------------- |
+| Jira site           | buluntu.atlassian.net (BLT)               |
+| Supabase proje kodu |                                           |
+| GitHub repo         | github.com/caglarsapmaz/buluntu (private) |
+| Vercel adresi       | https://buluntu.vercel.app                |

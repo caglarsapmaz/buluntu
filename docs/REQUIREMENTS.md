@@ -50,6 +50,6 @@ Durum: ✅ Tamamlandı ve doğrulandı · 🟡 Tamamlandı, harici doğrulama be
 
 ## Demo (15 puan)
 
-| Gereksinim      | Durum | Not                                                                               |
-| --------------- | ----- | --------------------------------------------------------------------------------- |
-| 5 dk canlı demo | 📅    | Senaryo taslağı `docs/handover/DEMO_GUIDE.md`; canlı adres (BLT-58) onay bekliyor |
+| Gereksinim      | Durum | Not                                                                                       |
+| --------------- | ----- | ----------------------------------------------------------------------------------------- |
+| 5 dk canlı demo | 🟡    | https://buluntu.vercel.app yayında; senaryo `docs/handover/DEMO_GUIDE.md`, prova edilmedi |

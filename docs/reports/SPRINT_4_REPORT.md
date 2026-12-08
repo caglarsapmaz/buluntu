@@ -2,16 +2,16 @@
 
 **Proje:** Buluntu — Kampüs Kayıp Eşya Yönetim Sistemi · **Ders:** Veri Tabanı 2
 **Ekip:** Çağlar Sapmaz (tek kişi) · **Product Owner:** öğretim görevlisi
-**Çalışma tarihi:** 8 Aralık 2026 · **Jira:** `BLT Sprint 4` (8 Aralık'ta açıldı, aktif), epic
+**Çalışma tarihi:** 8 Aralık 2026 · **Jira:** `BLT Sprint 4` (8 Aralık'ta açıldı), epic
 BLT-37, story'ler BLT-53, BLT-56, BLT-58
 **Sprint hedefi:** View'lardan beslenen rapor ekranı, son sorgular (Q06–Q08), canlı yayın ve demo.
 
 ## 1. Sprint hedefi tuttu mu?
 
-**Kısmen.** Rapor View'ları, Q06–Q08 ve Raporlar ekranı bitti; Supabase'de `sprint4_checks.sql`
-**7/7 GEÇTİ** ve Q06–Q08'in Supabase çıktıları yerel PGlite ile birebir aynı. **Canlı yayın (US11,
-BLT-58) henüz yapılmadı:** Vercel'de proje açmak ve kodu GitHub'a göndermek benim onayımı gerektiren
-adımlar; sprint içinde tamamlanacak.
+**Evet.** Rapor View'ları, Q06–Q08 ve Raporlar ekranı bitti; Supabase'de `sprint4_checks.sql`
+**7/7 GEÇTİ** ve Q06–Q08'in Supabase çıktıları yerel PGlite ile birebir aynı. Uygulama aynı gün
+**yayına alındı: https://buluntu.vercel.app** ve canlı adreste uçtan uca testlerden geçti. Yalnızca
+5 dakikalık demonun provası kaldı.
 
 ## 2. Bu sprintte ne yaptım?
 
@@ -72,7 +72,22 @@ kategoriler için süreci hızlandırabilir.
 - **Ekran görüntüleri:** Sprint 1–4 ekranları canlı Supabase verisiyle alındı (`docs/screenshots/`).
 - Sprint 1–2 raporları ayrıntılandırıldı, Sprint 3 raporu yazıldı.
 
-### 2.5 Testler
+### 2.5 Canlı yayın (BLT-58, BLT-59)
+
+- Kod GitHub'da `caglarsapmaz/buluntu` (private) reposuna gönderildi; Vercel projesi `buluntu` bu
+  repoya bağlandı. `main` dalına her gönderim otomatik yayınlanıyor.
+- Supabase adresi ve publishable key Vercel'de ortam değişkeni olarak tanımlandı (Production +
+  Preview). Secret / service_role anahtarı kullanılmadı.
+- Supabase Auth: Site URL `https://buluntu.vercel.app` yapıldı (davet ve şifre bağlantıları buraya
+  gelir); yerel geliştirme için `http://localhost:5190/**` yönlendirme izni bırakıldı.
+- Bağlantı paylaşıldığında önizleme çıksın diye **og:image** paylaşım görseli (1200×630) ve Open
+  Graph / Twitter etiketleri eklendi. Görsel `scripts/og-image.js` ile sitenin yazı tiplerinden
+  üretiliyor.
+- Performans: sunucu yanıtı 0,19–0,26 sn; sıkıştırılmış JS 76 KB + CSS 6 KB. Grafik kütüphanesi ya da
+  çerçeve olmadığı için paket küçük.
+- Playwright'a `E2E_BASE_URL` seçeneği eklendi; aynı testler yayındaki adrese karşı çalıştırılabiliyor.
+
+### 2.6 Testler
 
 - `sprint4-rapor` (PGlite, 5 test): `sprint4_checks.sql`'in tüm kontrolleri; Q06'da en yoğun konumlar
   ve payları; Q07'de en yüksek oran ve teslimi olmayan kategorinin 0 çıkması; Q08'de kategori
@@ -84,29 +99,30 @@ kategoriler için süreci hızlandırabilir.
 
 ## 3. Jira işleri
 
-| Kod    | İş                                                                    | Durum        |
-| ------ | --------------------------------------------------------------------- | ------------ |
-| BLT-37 | Epic: Raporlama ve Final Teslim                                       | Devam ediyor |
-| BLT-53 | Story: Kategori ve konuma göre dağılımı görmek (5 SP)                 | ✅ Tamam     |
-| BLT-54 | Q06 (CTE), Q07 (teslim oranı) ve rapor View'ları (009)                | ✅           |
-| BLT-55 | Raporlar ekranı (View'lardan beslenir)                                | ✅           |
-| BLT-56 | Story: Ortalama teslim süresini görmek (2 SP)                         | ✅ Tamam     |
-| BLT-57 | Q08 ortalama teslim süresi (GROUPING SETS)                            | ✅           |
-| BLT-58 | Story: Uygulamayı canlı adresten açmak (3 SP)                         | ⏳ Yapılacak |
-| BLT-59 | Vercel deployment, final testler, performans kontrolü, demo senaryosu | ⏳ Yapılacak |
+| Kod    | İş                                                                    | Durum    |
+| ------ | --------------------------------------------------------------------- | -------- |
+| BLT-37 | Epic: Raporlama ve Final Teslim                                       | ✅ Tamam |
+| BLT-53 | Story: Kategori ve konuma göre dağılımı görmek (5 SP)                 | ✅ Tamam |
+| BLT-54 | Q06 (CTE), Q07 (teslim oranı) ve rapor View'ları (009)                | ✅       |
+| BLT-55 | Raporlar ekranı (View'lardan beslenir)                                | ✅       |
+| BLT-56 | Story: Ortalama teslim süresini görmek (2 SP)                         | ✅ Tamam |
+| BLT-57 | Q08 ortalama teslim süresi (GROUPING SETS)                            | ✅       |
+| BLT-58 | Story: Uygulamayı canlı adresten açmak (3 SP)                         | ✅ Tamam |
+| BLT-59 | Vercel deployment, final testler, performans kontrolü, demo senaryosu | ✅       |
 
 ## 4. Testler ve doğrulama (8 Aralık 2026)
 
-| Ne                              | Sonuç                                                             |
-| ------------------------------- | ----------------------------------------------------------------- |
-| 009 (Supabase SQL Editor)       | ✅ hatasız; SQL SHA-256 ile doğrulandı                            |
-| `sprint4_checks.sql` (Supabase) | ✅ 7/7 GEÇTİ                                                      |
-| `sprint3_checks.sql` (yeniden)  | ✅ 18/18 GEÇTİ                                                    |
-| Q06–Q08 Supabase SQL Editor     | ✅ çıktılar yerel PGlite ile birebir aynı                         |
-| `npm test` (unit + mock + SQL)  | ✅ 107/107                                                        |
-| `npm run test:live`             | ✅ 12/12                                                          |
-| Playwright E2E (sahte API)      | ✅ 52/52                                                          |
-| E2E gerçek Supabase             | ✅ 38 geçti, 14 atlandı (gönderim testleri yalnızca sahte API'de) |
+| Ne                                       | Sonuç                                                             |
+| ---------------------------------------- | ----------------------------------------------------------------- |
+| 009 (Supabase SQL Editor)                | ✅ hatasız; SQL SHA-256 ile doğrulandı                            |
+| `sprint4_checks.sql` (Supabase)          | ✅ 7/7 GEÇTİ                                                      |
+| `sprint3_checks.sql` (yeniden)           | ✅ 18/18 GEÇTİ                                                    |
+| Q06–Q08 Supabase SQL Editor              | ✅ çıktılar yerel PGlite ile birebir aynı                         |
+| `npm test` (unit + mock + SQL)           | ✅ 107/107                                                        |
+| `npm run test:live`                      | ✅ 12/12                                                          |
+| Playwright E2E (sahte API)               | ✅ 52/52                                                          |
+| E2E gerçek Supabase                      | ✅ 38 geçti, 14 atlandı (gönderim testleri yalnızca sahte API'de) |
+| E2E yayındaki adres (buluntu.vercel.app) | ✅ 38 geçti, 14 atlandı                                           |
 
 ## 5. Demo (ekran görüntüleri, 8 Aralık 2026, canlı veri)
 
@@ -146,9 +162,9 @@ Tam dosyalar: `supabase/migrations/009_sprint4_rapor.sql`, `supabase/queries/q06
 
 ## 7. Bitmeyen işler
 
-- **BLT-58 / BLT-59 — canlı yayın:** Vercel'de proje açılması ve depoya erişim izni benim onayımla
-  yapılacak. Yayından sonra Supabase Auth'taki Site URL gerçek adrese çevrilecek, canlı adreste son
-  testler çalıştırılacak ve demo senaryosu (`docs/handover/DEMO_GUIDE.md`) prova edilecek.
+- **Demo provası:** Senaryo yazıldı (`docs/handover/DEMO_GUIDE.md`), henüz prova edilmedi.
+- **Görevli girişi canlı adreste denenmedi:** Site URL değiştiği için yeni bir davet gerekiyor;
+  giriş yerelde ve canlı Supabase'de daha önce doğrulanmıştı.
 
 ## 8. Retro
 
@@ -159,4 +175,4 @@ Tam dosyalar: `supabase/migrations/009_sprint4_rapor.sql`, `supabase/queries/q06
 
 ## 9. Sonraki adım
 
-Canlı yayın (BLT-58), final testler ve 5 dakikalık demo.
+5 dakikalık demonun provası ve hocanın rapor kartlarını incelemesinden sonra sprintlerin kapatılması.
