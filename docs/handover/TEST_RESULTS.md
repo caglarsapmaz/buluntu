@@ -2,6 +2,16 @@
 
 Yalnızca gerçekten çalıştırılmış testler yazılır. Çalıştırılmayanlar "ÇALIŞMADI" olarak işaretlenir.
 
+## 9 Aralık 2026 — RLS kontrolü (`supabase/tests/rls_checks.sql`)
+
+| İşlem                                          | Sonuç                                                                                                          |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Supabase SQL Editor (canlı, salt okuma)        | ✅ **18/18 GEÇTİ**: 8 tablo RLS açık + politika, 8 View `security_invoker`, anon yazma 0                       |
+| `tests/sql/rls.test.js` (PGlite)               | ✅ 3/3                                                                                                         |
+| Negatif deneme (yalnızca yerel, geçici PGlite) | RLS kapatılan tablo, `security_invoker` kaldırılan View ve anon'a verilen yazma yetkisi KALDI olarak yakalandı |
+
+Sorgu SQL Editor'da "RLS kontrolü (tablo, View, anon)" adıyla kayıtlı; Q01–Q08 de aynı yerde.
+
 ## 8 Aralık 2026 — Yayın (https://buluntu.vercel.app)
 
 | İşlem                                                           | Sonuç                                                                             |

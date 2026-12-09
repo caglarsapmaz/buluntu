@@ -23,6 +23,7 @@ Supabase → **SQL Editor → New query** içine dosyayı yapıştır → **Run*
 | 13   | `supabase/tests/sprint3_checks.sql`                  | 3      | Doğrulama: 18 satırın hepsi `GEÇTİ` olmalı                                                                                                                              |
 | 14   | `supabase/migrations/009_sprint4_rapor.sql`          | 4      | Rapor View'ları: `v_rapor_konum` (CTE), `v_rapor_kategori`                                                                                                              |
 | 15   | `supabase/tests/sprint4_checks.sql`                  | 4      | Doğrulama: 7 satırın hepsi `GEÇTİ` olmalı                                                                                                                               |
+| 16   | `supabase/tests/rls_checks.sql`                      | 4      | RLS kontrolü: 8 tablo (RLS + politika), 8 View (`security_invoker`), anon yazma izni yok; 18 satırın hepsi `GEÇTİ` olmalı                                               |
 
 Migration dosyaları `if not exists` / `create or replace` / `drop policy if exists` kullandığı için
 yanlışlıkla iki kez çalıştırılırsa hata vermez ve veri silmez.

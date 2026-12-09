@@ -10,20 +10,20 @@ Durum: ✅ Tamamlandı ve doğrulandı · 🟡 Tamamlandı, harici doğrulama be
 
 ## Veritabanı (35 puan)
 
-| Gereksinim                 | Sprint    | Dosya                    | Durum | Doğrulama                                              |
-| -------------------------- | --------- | ------------------------ | ----- | ------------------------------------------------------ |
-| En az 4 tablo, PK ve FK    | 1         | migrations/001           | ✅    | yerel ✅ · Supabase sprint1_checks 15/15 (2 Ara)       |
-| En az 2 CHECK kuralı       | 3         | migrations/004, 005, 007 | ✅    | yerel ✅ · Supabase sprint3_checks 18/18 (BLT-42)      |
-| 30+ satır örnek veri (46)  | 1         | supabase/seed.sql        | ✅    | sprint1_checks #6: Supabase'de 46 ✅                   |
-| 8 sorgu: JOIN              | 2         | queries/q01, q02         | ✅    | yerel ✅ · Supabase SQL Editor ✅ (çıktı yerelle aynı) |
-| GROUP BY + HAVING          | 2         | queries/q03              | ✅    | aynı                                                   |
-| CASE WHEN                  | 2         | queries/q04              | ✅    | aynı                                                   |
-| Alt sorgu                  | 2         | queries/q05              | ✅    | aynı                                                   |
-| CTE (WITH)                 | 4         | queries/q06              | ✅    | yerel ✅ · Supabase ✅ (çıktı yerelle aynı, BLT-54)    |
-| Q07, Q08                   | 4         | queries/q07, q08         | ✅    | yerel ✅ · Supabase ✅ (BLT-54, BLT-57)                |
-| En az 2 View (3 var)       | 2         | migrations/003           | ✅    | yerel ✅ · Supabase sprint2_checks 7/7                 |
-| Her tabloda RLS + politika | 1 (erken) | migrations/002           | ✅    | yerel ✅ · `test:live` 6/6 (anon yazma reddi canlı)    |
-| Yazma politikaları (Auth)  | 3         | migrations/006, 007      | ✅    | yerel ✅ · Supabase 18/18 · `test:live` (BLT-40)       |
+| Gereksinim                 | Sprint    | Dosya                    | Durum | Doğrulama                                                         |
+| -------------------------- | --------- | ------------------------ | ----- | ----------------------------------------------------------------- |
+| En az 4 tablo, PK ve FK    | 1         | migrations/001           | ✅    | yerel ✅ · Supabase sprint1_checks 15/15 (2 Ara)                  |
+| En az 2 CHECK kuralı       | 3         | migrations/004, 005, 007 | ✅    | yerel ✅ · Supabase sprint3_checks 18/18 (BLT-42)                 |
+| 30+ satır örnek veri (46)  | 1         | supabase/seed.sql        | ✅    | sprint1_checks #6: Supabase'de 46 ✅                              |
+| 8 sorgu: JOIN              | 2         | queries/q01, q02         | ✅    | yerel ✅ · Supabase SQL Editor ✅ (çıktı yerelle aynı)            |
+| GROUP BY + HAVING          | 2         | queries/q03              | ✅    | aynı                                                              |
+| CASE WHEN                  | 2         | queries/q04              | ✅    | aynı                                                              |
+| Alt sorgu                  | 2         | queries/q05              | ✅    | aynı                                                              |
+| CTE (WITH)                 | 4         | queries/q06              | ✅    | yerel ✅ · Supabase ✅ (çıktı yerelle aynı, BLT-54)               |
+| Q07, Q08                   | 4         | queries/q07, q08         | ✅    | yerel ✅ · Supabase ✅ (BLT-54, BLT-57)                           |
+| En az 2 View (3 var)       | 2         | migrations/003           | ✅    | yerel ✅ · Supabase sprint2_checks 7/7                            |
+| Her tabloda RLS + politika | 1 (erken) | migrations/002           | ✅    | yerel ✅ · `test:live` 6/6 · `rls_checks.sql` canlı 18/18 (9 Ara) |
+| Yazma politikaları (Auth)  | 3         | migrations/006, 007      | ✅    | yerel ✅ · Supabase 18/18 · `test:live` (BLT-40)                  |
 
 ## Uygulama (20 puan)
 
